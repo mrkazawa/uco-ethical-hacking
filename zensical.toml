@@ -1,0 +1,122 @@
+[project]
+site_name = "EHE Cyber Range"
+site_description = "A playful, hands-on companion to Ethical Hacking Essentials v2 — simulations, labs and boss fights. Universitas Ciputra."
+site_author = "Yustus Eko Oktian"
+site_url = "http://localhost:8080/"
+copyright = "Learning companion for EHE v2. Built for authorized, educational use only."
+
+nav = [
+  { "Start here" = "index.md" },
+  { "How to play & the rules" = "rules.md" },
+  { "Modules" = [
+    { "01 · Information Security" = "modules/m01.md" },
+    { "02 · Ethical Hacking Basics" = "modules/m02.md" },
+    { "03 · Malware" = "modules/m03.md" },
+    { "04 · Hacking Phases" = "modules/m04.md" },
+    { "05 · Password Cracking" = "modules/m05.md" },
+    { "06 · Social Engineering" = "modules/m06.md" },
+    { "07 · Network Attacks" = "modules/m07.md" },
+    { "08 · Web App Attacks" = "modules/m08.md" },
+    { "09 · Wireless Attacks" = "modules/m09.md" },
+    { "10 · Mobile, IoT & OT" = "modules/m10.md" },
+    { "11 · Cloud & Containers" = "modules/m11.md" },
+    { "12 · Penetration Testing" = "modules/m12.md" },
+  ] },
+  { "Flashcards" = "glossary.md" },
+  { "Capture the Flag" = "ctf.md" },
+  { "Agent profile" = "profile.md" },
+]
+
+extra_css = ["assets/ehe/ehe.css"]
+
+extra_javascript = [
+  "assets/ehe/core.js",
+  "assets/ehe/hash.js",
+  "assets/ehe/widgets.js",
+  "assets/ehe/sims-m01.js",
+  "assets/ehe/sims-m03.js",
+  "assets/ehe/sims-m04.js",
+  "assets/ehe/sims-m05-06.js",
+  "assets/ehe/sims-m07-08.js",
+  "assets/ehe/sims-m09-11.js",
+  "assets/ehe/data/m01.js",
+  "assets/ehe/data/m02.js",
+  "assets/ehe/data/m03.js",
+  "assets/ehe/data/m04.js",
+  "assets/ehe/data/m05.js",
+  "assets/ehe/data/m06.js",
+  "assets/ehe/data/m07.js",
+  "assets/ehe/data/m08.js",
+  "assets/ehe/data/m09.js",
+  "assets/ehe/data/m10.js",
+  "assets/ehe/data/m11.js",
+  "assets/ehe/data/m12.js",
+  "assets/ehe/pages.js",
+]
+
+[project.theme]
+language = "en"
+features = [
+  "announce.dismiss",
+  "content.code.annotate",
+  "content.code.copy",
+  "content.tabs.link",
+  "content.tooltips",
+  "navigation.instant",
+  "navigation.instant.prefetch",
+  "navigation.tracking",
+  "navigation.top",
+  "navigation.footer",
+  "navigation.indexes",
+  "navigation.sections",
+  "search.highlight",
+  "search.suggest",
+  "toc.follow",
+]
+
+[project.theme.icon]
+logo = "material/shield-lock"
+
+[project.theme.font]
+text = "Inter"
+code = "JetBrains Mono"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+primary = "green"
+accent = "teal"
+toggle.icon = "material/weather-sunny"
+toggle.name = "Switch to light mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+primary = "green"
+accent = "teal"
+toggle.icon = "material/weather-night"
+toggle.name = "Switch to dark mode"
+
+[project.markdown_extensions]
+abbr = {}
+admonition = {}
+attr_list = {}
+def_list = {}
+footnotes = {}
+md_in_html = {}
+toc.permalink = true
+pymdownx.betterem = {}
+pymdownx.caret = {}
+pymdownx.details = {}
+pymdownx.emoji.emoji_generator = "zensical.extensions.emoji.to_svg"
+pymdownx.emoji.emoji_index = "zensical.extensions.emoji.twemoji"
+pymdownx.highlight.anchor_linenums = true
+pymdownx.highlight.line_spans = "__span"
+pymdownx.highlight.pygments_lang_class = true
+pymdownx.inlinehilite = {}
+pymdownx.keys = {}
+pymdownx.mark = {}
+pymdownx.superfences = {}
+pymdownx.tabbed.alternate_style = true
+pymdownx.tasklist.custom_checkbox = true
+pymdownx.tilde = {}
