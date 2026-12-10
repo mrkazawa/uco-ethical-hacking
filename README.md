@@ -33,9 +33,10 @@ docker rm -f ehe
 
 `.github/workflows/deploy.yml` runs on every push to `main`:
 
-1. **GitHub Pages** — builds the site with Zensical and deploys it. One-time setup:
-   repo **Settings → Pages → Source: GitHub Actions**. (Assets use relative paths, so the
-   site works under a project sub-path like `https://<user>.github.io/<repo>/`.)
+1. **GitHub Pages** — builds the site with Zensical and pushes it to the `gh-pages` branch.
+   One-time setup: repo **Settings → Pages → Source: Deploy from a branch → `gh-pages` / `(root)`**.
+   (Assets use relative paths, so the site works under a project sub-path like
+   `https://<user>.github.io/<repo>/`.)
 2. **Docker Hub** — pushes `yoktian/ehe-cyber-range:latest`. Enable it by adding repo
    **variable `DOCKERHUB_USERNAME`** and **secret `DOCKERHUB_TOKEN`** (a Docker Hub access
    token) under Settings → Secrets and variables → Actions. Without them, the image job is
