@@ -13,7 +13,7 @@ Every lab, mission and boss fight awards XP the first time you clear it. XP move
 </div>
 <div class="ehe-tile" markdown>
 ### 🚩 Flags
-Finishing a hard challenge reveals a `EHE{...}` flag. Paste flags into the [Capture the Flag](ctf.md) board for bonus XP and a filled-in badge wall.
+Finishing a hard challenge reveals a `EHE{...}` flag. Paste flags into the [Flag Board](ctf.md) for bonus XP and a filled-in badge wall.
 </div>
 <div class="ehe-tile" markdown>
 ### 💾 Your save

@@ -46,7 +46,7 @@ A reshuffled quiz against a themed boss. Drain its HP with correct answers; wron
 
 - Use the **☀️/🌙 toggle** (top bar) for light/dark. Everything is keyboard-accessible.
 - Stuck on a quiz? The **Briefing** above it has every fact you need — the questions never go beyond the book.
-- Collect flags on the [Capture the Flag](ctf.md) board; drill vocabulary on the [Flashcards](glossary.md) page.
+- Collect flags on the [Flag Board](ctf.md); drill vocabulary on the [Flashcards](glossary.md) page.
 - Track your rank and print your certificate on your [Agent profile](profile.md).
 
 **New here? Start with [Module 01 · Information Security Fundamentals](modules/m01.md).**

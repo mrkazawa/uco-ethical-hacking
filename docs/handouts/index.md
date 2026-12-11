@@ -18,10 +18,17 @@ against real (deliberately vulnerable) software**, safely on your own laptop.
 
 Tools are all free and open source: **Docker**, a web browser + its **DevTools**, **Nmap**,
 **Wireshark**, **John the Ripper**, **Trivy**. (Burp Suite Community or OWASP ZAP are optional.)
+Set F adds **VirtualBox**, **Kali Linux** and **Metasploitable 2** — also free and open source.
+
+Two hands-on tracks:
+
+- **Sets A–E** run in **Docker** (web targets) — quick to start, no VM needed.
+- **Set F** is a full **VM pentest lab** (Kali + Metasploitable 2) for the system-hacking phases.
 
 ## How the CTF works
 
-1. Set up the lab and sign the rules of engagement: **[Lab setup & rules](setup.md)**.
+1. Set up the lab and sign the rules of engagement: **[Docker lab setup](setup.md)** for Sets A–E,
+   **[VM lab setup](vm-lab.md)** for Set F.
 2. Work through the challenge sets below. Each challenge says which **EHE module** it trains.
 3. Submit each **flag** (Juice Shop shows one when you solve a challenge) or the **answer**
    requested, plus a one-paragraph *blue-team* note: how would a defender detect or fix it?
@@ -56,12 +63,19 @@ Tools are all free and open source: **Docker**, a web browser + its **DevTools**
 | E2 | Audit the box | Docker → lab | 11 · Container security | 100 |
 | E3 | Read your own footprints | Docker logs | 12 · Pentesting, 01 · Incident response | 200 |
 | E4 | The report | none | 12 · Pentesting | 300 |
+| **Set F · System hacking (VM lab: Kali + Metasploitable 2)** ||||
+| F1 | Map and scan the target | Nmap → VM | 04 · Recon + Vuln scanning | 150 |
+| F2 | Gain access | Metasploit → VM | 04 · Gaining access | 250 |
+| F3 | Escalate privileges | VM | 04 · Privilege escalation | 250 |
+| F4 | Maintain access | VM | 04 · Maintaining access | 200 |
+| F5 | Covering tracks, then catching them | VM logs | 04 · Covering tracks, 01 · IR | 200 |
+| F6 | Post-attack: clean up and report | VM | 12 · Pentesting (post-attack) | 300 |
 
-Total: **3,250 points**.
+Total: **4,600 points**.
 
 !!! note "What about Modules 03, 09 and 10?"
     Malware (03), wireless (09) and mobile/IoT/OT (10) need live malware or real radios and devices,
-    which this course keeps off student laptops. Train those in the site's simulations:
+    which this course keeps off student machines. Train those in the site's simulations:
     [Module 03](../modules/m03.md), [Module 09](../modules/m09.md), [Module 10](../modules/m10.md).
 
 ## Challenge sets
@@ -71,3 +85,4 @@ Total: **3,250 points**.
 - [Set C · Network](set-c-network.md)
 - [Set D · Web application](set-d-web.md)
 - [Set E · Cloud, containers & response](set-e-cloud-response.md)
+- [Set F · System hacking (VM track)](set-f-system-hacking.md) — needs the [VM lab](vm-lab.md)

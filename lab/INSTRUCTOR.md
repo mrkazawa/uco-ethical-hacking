@@ -35,10 +35,16 @@ E4 report has its own rubric on its handout. Suggested pacing:
 
 | Session | Sets |
 |---|---|
-| 1 | Setup, rules, A1–A5 |
+| 1 | Docker setup, rules, A1–A5 |
 | 2 | B1–B3, C1–C2 |
 | 3 | D1–D6 |
 | 4 | E1–E3, start E4 (due a week later) |
+| 5 | VM lab setup, F1–F3 |
+| 6 | F4–F6 (F6 report due a week later) |
+
+**Set F (VM track)** is optional/advanced. Sets A–E need only Docker; Set F adds VirtualBox + two
+VMs (Kali, Metasploitable 2), all free/FOSS. Run it only if students have machines that can host two
+VMs (~6 GB RAM free, virtualization enabled in BIOS). If not, Sets A–E already cover Modules 2,4,5,6,7,8,11,12.
 
 ## Safety checks
 
@@ -47,6 +53,7 @@ E4 report has its own rubric on its handout. Suggested pacing:
 - The lab must never run on shared or campus servers. `127.0.0.1` port bindings keep it local, so don't let
   students change them to `0.0.0.0`.
 - Modules 03, 09, 10 (malware, wireless, mobile/IoT/OT) are intentionally **not** hands-on. Use the site's simulations.
+- **Set F:** confirm Metasploitable 2 has **no bridged/NAT adapter** before students attack — check each VM's network settings. The target must sit on the host-only network only. Have students show you the `clean` snapshot and the signed VM rules-of-engagement first. Collect the F6 cleanup confirmation (persistence removed / snapshot restored).
 
 ## Known lab quirks
 
