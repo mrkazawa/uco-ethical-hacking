@@ -1,0 +1,30 @@
+# EHE CTF Lab — deliberately vulnerable targets for classroom practice.
+#
+# SAFETY: every port is bound to 127.0.0.1, so the targets are reachable ONLY
+# from the student's own computer — never from the campus network or the internet.
+# Do not change 127.0.0.1 to 0.0.0.0. Do not deploy this to a server.
+#
+#   docker compose -f lab/docker-compose.yml up -d     # start
+#   docker compose -f lab/docker-compose.yml down -v   # stop + reset everything
+#
+# Targets:
+#   http://127.0.0.1:3000  OWASP Juice Shop (CTF mode: flags appear when you solve a challenge)
+#   http://127.0.0.1:4280  DVWA (Damn Vulnerable Web Application)
+
+name: ehe-ctf-lab
+
+services:
+  juice-shop:
+    image: bkimminich/juice-shop:v20.5.0
+    environment:
+      NODE_ENV: ctf                      # show a flag in the notification when a challenge is solved
+      CTF_KEY: ${CTF_KEY:-change-me-per-class}   # instructor secret: makes flags unique to your class
+    ports:
+      - "127.0.0.1:3000:3000"
+    restart: unless-stopped
+
+  dvwa:
+    image: vulnerables/web-dvwa:latest  # last published 2018; the standard single-container DVWA
+    ports:
+      - "127.0.0.1:4280:80"
+    restart: unless-stopped

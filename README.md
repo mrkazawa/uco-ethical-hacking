@@ -42,6 +42,18 @@ docker rm -f ehe
    token) under Settings → Secrets and variables → Actions. Without them, the image job is
    skipped and only Pages runs.
 
+## CTF lab (hands-on, real tools)
+
+The site's **CTF Lab Handouts** section has 20 challenges mapped to EHE modules, run against
+OWASP Juice Shop and DVWA on the student's own laptop. Ports are bound to `127.0.0.1` only.
+
+```bash
+docker compose -f lab/docker-compose.yml up -d     # Juice Shop :3000, DVWA :4280
+docker compose -f lab/docker-compose.yml down -v   # stop and reset
+```
+
+Instructor notes (class `CTF_KEY`, grading, safety checks): [`lab/INSTRUCTOR.md`](lab/INSTRUCTOR.md).
+
 ## What's inside
 
 | | |
