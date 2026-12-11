@@ -4,9 +4,16 @@
 > scanning → gaining access → maintaining access → covering tracks — against one real target, then
 > closes it out the way EHE Module 12 requires. Do [Set A](set-a-recon.md) first: its recon skills apply here.
 
-!!! danger "Set up and isolate the lab first"
-    Complete **[VM lab setup](vm-lab.md)** and sign the rules of engagement. Your only target is the
-    **Metasploitable 2 host-only IP** on your own computer. Nothing else is in scope.
+!!! danger "Set up and isolate the lab first — pick one path"
+    - 🐳 **[Docker system-hacking lab](docker-syslab.md)** — *recommended, easy.* Kali + target
+      containers on an isolated network. No VM, no hardware. Covers **F1, F2, F5, F6**.
+    - 🖥️ **[VM lab (Kali + Metasploitable 2)](vm-lab.md)** — *advanced.* Full VMs; needed for the
+      **F3** and **F4** phases (a container shares the host kernel, so privilege escalation and
+      persistence belong on a real VM).
+
+    Either way, sign the rules of engagement, and your **only** target is the lab's own target on
+    your own computer. In the Docker lab the target's hostname is simply `target`; in the VM lab it's
+    the Metasploitable 2 host-only IP.
 
 !!! note "How these challenges work"
     Each one gives you the **objective**, the **EHE concept**, and a pointer to the **official docs**
@@ -61,6 +68,7 @@ change, or removing the service) would have stopped you?
 
 ## F3 · Escalate privileges · 250 pts
 **EHE:** Module 4 — gaining access (privilege escalation: horizontal vs vertical)
+**Lab:** VM track only (see the [Docker lab scope](docker-syslab.md#scope-which-challenges-this-lab-fits))
 
 If your F2 access is not already the superuser, raise it. If it is, document *how* a lower-privileged
 user on this host could have reached root.
@@ -81,6 +89,7 @@ user on this host could have reached root.
 
 ## F4 · Maintain access · 200 pts
 **EHE:** Module 4 — maintaining access (backdoors / persistence)
+**Lab:** VM track only (a container is ephemeral; see the [Docker lab scope](docker-syslab.md#scope-which-challenges-this-lab-fits))
 
 EHE's fourth phase is keeping access across reboots. On this **authorized** target, set up **one**
 persistence mechanism, document it, then **note how you will remove it in F6**.

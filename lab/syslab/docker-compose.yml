@@ -1,0 +1,42 @@
+# EHE system-hacking lab — fully digital, no VM, no hardware.
+#
+# A Kali attacker container and a Metasploitable 2 target container share ONE
+# Docker network that is `internal: true` — so they can reach EACH OTHER but
+# NOT the internet or your host. Nothing is published to a host port.
+#
+#   docker compose -f lab/syslab/docker-compose.yml build        # one-time, downloads Kali tools
+#   docker compose -f lab/syslab/docker-compose.yml up -d         # start both boxes
+#   docker compose -f lab/syslab/docker-compose.yml exec attacker bash   # get a shell on Kali
+#       # from there, your target is the hostname:  target
+#   docker compose -f lab/syslab/docker-compose.yml down          # stop (images stay)
+#
+# SAFETY: the target is deliberately vulnerable. The internal network keeps it
+# off every real network. Do not add `ports:` to the target. Do not remove
+# `internal: true`.
+
+name: ehe-syslab
+
+services:
+  target:
+    image: tleemcjr/metasploitable2:latest   # community Metasploitable 2 (unofficial; pinned by name)
+    container_name: ehe-syslab-target
+    hostname: target
+    command: ["sh", "-c", "/bin/services.sh ; tail -f /dev/null"]
+    networks: [labnet]
+    restart: unless-stopped
+
+  attacker:
+    build: ./attacker
+    image: ehe-syslab-attacker:latest
+    container_name: ehe-syslab-attacker
+    hostname: attacker
+    cap_add:
+      - NET_RAW      # raw sockets for SYN scans / ping
+      - NET_ADMIN
+    stdin_open: true
+    tty: true
+    networks: [labnet]
+
+networks:
+  labnet:
+    internal: true   # <-- no route to the internet or the host. Keep this.

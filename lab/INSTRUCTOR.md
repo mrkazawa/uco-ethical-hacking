@@ -42,9 +42,17 @@ E4 report has its own rubric on its handout. Suggested pacing:
 | 5 | VM lab setup, F1–F3 |
 | 6 | F4–F6 (F6 report due a week later) |
 
-**Set F (VM track)** is optional/advanced. Sets A–E need only Docker; Set F adds VirtualBox + two
-VMs (Kali, Metasploitable 2), all free/FOSS. Run it only if students have machines that can host two
-VMs (~6 GB RAM free, virtualization enabled in BIOS). If not, Sets A–E already cover Modules 2,4,5,6,7,8,11,12.
+**Set F (system hacking)** has two paths, both free/FOSS:
+
+- **Docker lab (`lab/syslab/`, recommended):** Kali + Metasploitable 2 containers on an `internal`
+  Docker network — no VM, no hardware. Covers F1, F2, F5, F6. One `docker compose build` + `up -d`.
+  This is the default for students who can't run VMs.
+- **VM lab (`handouts/vm-lab.md`, advanced):** full Kali + Metasploitable 2 VMs. Needed for **F3**
+  (privilege escalation) and **F4** (persistence), which don't belong on a shared-kernel container.
+  Needs ~6 GB free RAM and virtualization enabled in BIOS.
+
+Sets A–E alone already cover Modules 2, 4 (partially), 5, 6, 7, 8, 11, 12. Set F deepens Module 4's
+hacking phases and Module 12's post-attack report.
 
 ## Safety checks
 
@@ -53,7 +61,13 @@ VMs (~6 GB RAM free, virtualization enabled in BIOS). If not, Sets A–E already
 - The lab must never run on shared or campus servers. `127.0.0.1` port bindings keep it local, so don't let
   students change them to `0.0.0.0`.
 - Modules 03, 09, 10 (malware, wireless, mobile/IoT/OT) are intentionally **not** hands-on. Use the site's simulations.
-- **Set F:** confirm Metasploitable 2 has **no bridged/NAT adapter** before students attack — check each VM's network settings. The target must sit on the host-only network only. Have students show you the `clean` snapshot and the signed VM rules-of-engagement first. Collect the F6 cleanup confirmation (persistence removed / snapshot restored).
+- **Set F — Docker lab:** confirm students did **not** add `ports:` to the target or remove
+  `internal: true`. The `internal` network is what keeps the vulnerable target off every real
+  network. No kernel-exploit / container-escape attempts (shared host kernel) — those phases are VM-only.
+- **Set F — VM lab:** confirm Metasploitable 2 has **no bridged/NAT adapter** before students attack —
+  check each VM's network settings. The target must sit on the host-only network only. Have students
+  show you the `clean` snapshot and the signed VM rules-of-engagement first. Collect the F6 cleanup
+  confirmation (persistence removed / snapshot restored).
 
 ## Known lab quirks
 

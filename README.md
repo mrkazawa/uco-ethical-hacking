@@ -52,6 +52,15 @@ docker compose -f lab/docker-compose.yml up -d     # Juice Shop :3000, DVWA :428
 docker compose -f lab/docker-compose.yml down -v   # stop and reset
 ```
 
+**Set F · system hacking** adds a fully-digital lab in [`lab/syslab/`](lab/syslab/): a Kali attacker
+and a Metasploitable 2 target on an **isolated internal Docker network** (no VM, no hardware).
+
+```bash
+docker compose -f lab/syslab/docker-compose.yml build   # one-time, builds the Kali attacker
+docker compose -f lab/syslab/docker-compose.yml up -d
+docker compose -f lab/syslab/docker-compose.yml exec attacker bash   # target hostname: target
+```
+
 Instructor notes (class `CTF_KEY`, grading, safety checks): [`lab/INSTRUCTOR.md`](lab/INSTRUCTOR.md).
 
 ## What's inside

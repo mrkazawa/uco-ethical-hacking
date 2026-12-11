@@ -18,17 +18,21 @@ against real (deliberately vulnerable) software**, safely on your own laptop.
 
 Tools are all free and open source: **Docker**, a web browser + its **DevTools**, **Nmap**,
 **Wireshark**, **John the Ripper**, **Trivy**. (Burp Suite Community or OWASP ZAP are optional.)
-Set F adds **VirtualBox**, **Kali Linux** and **Metasploitable 2** — also free and open source.
+Set F uses **Kali Linux** and **Metasploitable 2** (free and open source): either as containers
+(just Docker) or as VMs (adds **VirtualBox**) for the privilege-escalation and persistence phases.
 
 Two hands-on tracks:
 
 - **Sets A–E** run in **Docker** (web targets) — quick to start, no VM needed.
-- **Set F** is a full **VM pentest lab** (Kali + Metasploitable 2) for the system-hacking phases.
+- **Set F** (system hacking) has two paths: a **[Docker-only lab](docker-syslab.md)** (Kali + target
+  containers on an isolated network — no VM, no hardware, recommended) or a full **[VM lab](vm-lab.md)**
+  for the privilege-escalation and persistence phases.
 
 ## How the CTF works
 
 1. Set up the lab and sign the rules of engagement: **[Docker lab setup](setup.md)** for Sets A–E,
-   **[VM lab setup](vm-lab.md)** for Set F.
+   and for Set F either the **[Docker system-hacking lab](docker-syslab.md)** (easy) or the
+   **[VM lab](vm-lab.md)** (advanced).
 2. Work through the challenge sets below. Each challenge says which **EHE module** it trains.
 3. Submit each **flag** (Juice Shop shows one when you solve a challenge) or the **answer**
    requested, plus a one-paragraph *blue-team* note: how would a defender detect or fix it?
@@ -63,7 +67,7 @@ Two hands-on tracks:
 | E2 | Audit the box | Docker → lab | 11 · Container security | 100 |
 | E3 | Read your own footprints | Docker logs | 12 · Pentesting, 01 · Incident response | 200 |
 | E4 | The report | none | 12 · Pentesting | 300 |
-| **Set F · System hacking (VM lab: Kali + Metasploitable 2)** ||||
+| **Set F · System hacking (Kali + Metasploitable 2: Docker lab or VM lab)** ||||
 | F1 | Map and scan the target | Nmap → VM | 04 · Recon + Vuln scanning | 150 |
 | F2 | Gain access | Metasploit → VM | 04 · Gaining access | 250 |
 | F3 | Escalate privileges | VM | 04 · Privilege escalation | 250 |

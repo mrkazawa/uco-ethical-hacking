@@ -27,6 +27,7 @@ nav = [
   { "CTF Lab Handouts" = [
     "handouts/index.md",
     { "Docker lab setup & rules" = "handouts/setup.md" },
+    { "Docker system-hacking lab (easy)" = "handouts/docker-syslab.md" },
     { "VM lab setup (Kali + Metasploitable)" = "handouts/vm-lab.md" },
     { "Set A · Recon" = "handouts/set-a-recon.md" },
     { "Set B · Passwords & people" = "handouts/set-b-passwords.md" },
