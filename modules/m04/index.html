@@ -1,0 +1,2388 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A playful, hands-on companion to Ethical Hacking Essentials v2 — simulations, labs and boss fights. Universitas Ciputra.">
+      
+      
+        <meta name="author" content="Yustus Eko Oktian">
+      
+      
+        <link rel="canonical" href="http://localhost:8080/modules/m04/">
+      
+      
+      
+      
+        <link rel="prev" href="../m03/">
+      
+      
+        <link rel="next" href="../m05/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="zensical-0.1.6">
+    
+    
+      
+        <title>04 · Ethical Hacking Phases - EHE Cyber Range</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.66234c7e.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/ehe/ehe.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="green" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="EHE Cyber Range" class="md-header__button md-logo" aria-label="EHE Cyber Range" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 1 3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5zm0 6c1.4 0 2.8 1.1 2.8 2.5V11c.6 0 1.2.6 1.2 1.3v3.5c0 .6-.6 1.2-1.3 1.2H9.2c-.6 0-1.2-.6-1.2-1.3v-3.5c0-.6.6-1.2 1.2-1.2V9.5C9.2 8.1 10.6 7 12 7m0 1.2c-.8 0-1.5.5-1.5 1.3V11h3V9.5c0-.8-.7-1.3-1.5-1.3"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            EHE Cyber Range
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              04 · Ethical Hacking Phases
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="green" data-md-color-accent="teal"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="green" data-md-color-accent="teal"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="EHE Cyber Range" class="md-nav__button md-logo" aria-label="EHE Cyber Range" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 1 3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5zm0 6c1.4 0 2.8 1.1 2.8 2.5V11c.6 0 1.2.6 1.2 1.3v3.5c0 .6-.6 1.2-1.3 1.2H9.2c-.6 0-1.2-.6-1.2-1.3v-3.5c0-.6.6-1.2 1.2-1.2V9.5C9.2 8.1 10.6 7 12 7m0 1.2c-.8 0-1.5.5-1.5 1.3V11h3V9.5c0-.8-.7-1.3-1.5-1.3"/></svg>
+
+    </a>
+    EHE Cyber Range
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Start here
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../rules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  How to play & the rules
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Modules
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Modules
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../m01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  01 · Information Security
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../m02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  02 · Ethical Hacking Basics
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../m03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  03 · Malware
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  04 · Hacking Phases
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  04 · Hacking Phases
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#briefing" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🎬 Briefing
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🎬 Briefing">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-big-picture-five-phases-one-story" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🗺️ The big picture: five phases, one story
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-1-reconnaissance-quiet-or-loud" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🥷 Phase 1 · Reconnaissance: quiet or loud?
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#passive" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🔇 Passive
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#active" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        📣 Active
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="📣 Active">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#footprinting-toolkit" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🧰 Footprinting toolkit
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#scanning-tcp-flags-and-the-syn-scan" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        📡 Scanning: TCP flags and the SYN scan
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#enumeration-in-one-breath" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        📋 Enumeration in one breath
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-2-vulnerability-scanning" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🔬 Phase 2 · Vulnerability scanning
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cve" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🏷️ CVE
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cvss" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        📏 CVSS
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#nvd" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🏛️ NVD
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cwe" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🧱 CWE
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-3-gaining-access" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🔓 Phase 3 · Gaining access
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-4-maintaining-access" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🏠 Phase 4 · Maintaining access
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-5-covering-tracks" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🧹 Phase 5 · Covering tracks
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#labs" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🧪 Labs
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🧪 Labs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#lab-41-osint-detective" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Lab 4.1 · OSINT Detective
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lab-42-nmap-night-raid" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Lab 4.2 · Nmap Night Raid
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lab-43-log-tamper-detective" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Lab 4.3 · Log Tamper Detective
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#missions" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🎯 Missions
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🎯 Missions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mission-1-which-phase-is-this" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🧩 Mission 1: Which phase is this?
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mission-2-quiet-or-loud" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🔇 Mission 2: Quiet or loud?
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mission-3-nmap-option-sorter" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🗺️ Mission 3: Nmap option sorter
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mission-4-cvss-triage-desk" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🚑 Mission 4: CVSS triage desk
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mission-5-which-vulnerability-scan" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🔭 Mission 5: Which vulnerability scan?
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mission-6-rebuild-the-attack-timeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        ⏱️ Mission 6: Rebuild the attack timeline
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mission-7-the-7-steps-of-exploitation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🪜 Mission 7: The 7 steps of exploitation
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mission-8-operation-warung-digital" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🏪 Mission 8: Operation Warung Digital
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#boss-fight" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        👾 Boss fight
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#field-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        📝 Field notes
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../m05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  05 · Password Cracking
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../m06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  06 · Social Engineering
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../m07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  07 · Network Attacks
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../m08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  08 · Web App Attacks
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../m09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  09 · Wireless Attacks
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../m10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  10 · Mobile, IoT & OT
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../m11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  11 · Cloud & Containers
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../m12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  12 · Penetration Testing
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Flashcards
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ctf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Flag Board (in-browser)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../handouts/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  CTF Lab Handouts
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  CTF Lab Handouts
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../handouts/setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Docker lab setup & rules
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../handouts/docker-syslab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Docker system-hacking lab (easy)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../handouts/vm-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VM lab setup (Kali + Metasploitable)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../handouts/set-a-recon/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Set A · Recon
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../handouts/set-b-passwords/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Set B · Passwords & people
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../handouts/set-c-network/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Set C · Network
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../handouts/set-d-web/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Set D · Web application
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../handouts/set-e-cloud-response/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Set E · Cloud, containers & response
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../handouts/set-f-system-hacking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Set F · System hacking (VM)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../profile/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Agent profile
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#briefing" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🎬 Briefing
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🎬 Briefing">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-big-picture-five-phases-one-story" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🗺️ The big picture: five phases, one story
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-1-reconnaissance-quiet-or-loud" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🥷 Phase 1 · Reconnaissance: quiet or loud?
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#passive" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🔇 Passive
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#active" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        📣 Active
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="📣 Active">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#footprinting-toolkit" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🧰 Footprinting toolkit
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#scanning-tcp-flags-and-the-syn-scan" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        📡 Scanning: TCP flags and the SYN scan
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#enumeration-in-one-breath" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        📋 Enumeration in one breath
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-2-vulnerability-scanning" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🔬 Phase 2 · Vulnerability scanning
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cve" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🏷️ CVE
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cvss" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        📏 CVSS
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#nvd" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🏛️ NVD
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cwe" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🧱 CWE
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-3-gaining-access" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🔓 Phase 3 · Gaining access
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-4-maintaining-access" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🏠 Phase 4 · Maintaining access
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-5-covering-tracks" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🧹 Phase 5 · Covering tracks
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#labs" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🧪 Labs
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🧪 Labs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#lab-41-osint-detective" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Lab 4.1 · OSINT Detective
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lab-42-nmap-night-raid" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Lab 4.2 · Nmap Night Raid
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lab-43-log-tamper-detective" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Lab 4.3 · Log Tamper Detective
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#missions" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🎯 Missions
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🎯 Missions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mission-1-which-phase-is-this" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🧩 Mission 1: Which phase is this?
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mission-2-quiet-or-loud" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🔇 Mission 2: Quiet or loud?
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mission-3-nmap-option-sorter" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🗺️ Mission 3: Nmap option sorter
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mission-4-cvss-triage-desk" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🚑 Mission 4: CVSS triage desk
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mission-5-which-vulnerability-scan" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🔭 Mission 5: Which vulnerability scan?
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mission-6-rebuild-the-attack-timeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        ⏱️ Mission 6: Rebuild the attack timeline
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mission-7-the-7-steps-of-exploitation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🪜 Mission 7: The 7 steps of exploitation
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mission-8-operation-warung-digital" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🏪 Mission 8: Operation Warung Digital
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#boss-fight" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        👾 Boss fight
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#field-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        📝 Field notes
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+
+<h1 id="module-04-ethical-hacking-phases">🕵️ Module 04 · Ethical Hacking Phases<a class="headerlink" href="#module-04-ethical-hacking-phases" title="Permanent link">&para;</a></h1>
+<div class="ehe-hero">
+<p><strong>Mission brief.</strong> PT Warung Nusantara has a web shop, a mail server, cloud storage and a remote-desktop door that staff use from home. Somebody is going to knock on that door. You will learn the five phases an attacker walks through, so you can spot every step and slam the door at each one. Today you play both sides: the sneaky intruder (in a safe simulator) and the defender who catches them.</p>
+<div class="ehe-chips"><span>⏱ ~60 min</span><span>🎮 16 activities</span><span>🏆 up to ~800 XP</span><span>📖 Book: Module 04</span></div>
+</div>
+<h2 id="briefing">🎬 Briefing<a class="headerlink" href="#briefing" title="Permanent link">&para;</a></h2>
+<h3 id="the-big-picture-five-phases-one-story">🗺️ The big picture: five phases, one story<a class="headerlink" href="#the-big-picture-five-phases-one-story" title="Permanent link">&para;</a></h3>
+<p>The book follows one running example: an attacker finds an open <strong>RDP port (3389)</strong>, scans it for weaknesses, brute-forces it, hides inside, and covers up. Press play and watch all five phases in one go.</p>
+<div data-widget="flow" data-id="m04-rdp-story"></div>
+
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Phase</th>
+<th>One-line goal</th>
+<th>Example from the story</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>🕵️ Reconnaissance</td>
+<td>Learn everything about the target</td>
+<td>Nmap finds 3389 open</td>
+</tr>
+<tr>
+<td>2</td>
+<td>🔬 Vulnerability scanning</td>
+<td>Find what is actually exploitable</td>
+<td>OpenVAS: RDP potentially insecure</td>
+</tr>
+<tr>
+<td>3</td>
+<td>🔓 Gaining access</td>
+<td>Break in, take control</td>
+<td>Metasploit + leaked credentials</td>
+</tr>
+<tr>
+<td>4</td>
+<td>🏠 Maintaining access</td>
+<td>Stay in</td>
+<td>RAT or a persistent admin account</td>
+</tr>
+<tr>
+<td>5</td>
+<td>🧹 Covering tracks</td>
+<td>Erase the evidence</td>
+<td><code>auditpol</code>, log tampering</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">Memory trick</p>
+<p><strong>R</strong>econ, <strong>V</strong>uln scan, <strong>G</strong>ain, <strong>M</strong>aintain, <strong>C</strong>over: "<strong>R</strong>ed <strong>V</strong>elvet <strong>G</strong>ets <strong>M</strong>ore <strong>C</strong>ream". Silly, but you will not forget the order.</p>
+</div>
+<h3 id="phase-1-reconnaissance-quiet-or-loud">🥷 Phase 1 · Reconnaissance: quiet or loud?<a class="headerlink" href="#phase-1-reconnaissance-quiet-or-loud" title="Permanent link">&para;</a></h3>
+<p>Reconnaissance builds a "blueprint of the target's security profile". It has two flavours and three techniques.</p>
+<div class="ehe-grid">
+<div class="ehe-tile">
+<h3 id="passive">🔇 Passive<a class="headerlink" href="#passive" title="Permanent link">&para;</a></h3>
+<p>No direct interaction, so the target cannot easily notice. Uses OSINT, paid databases, partner intelligence sharing, archived info and social networking sites.</p>
+</div>
+<div class="ehe-tile">
+<h3 id="active">📣 Active<a class="headerlink" href="#active" title="Permanent link">&para;</a></h3>
+<p>Direct interaction. The target may notice and traces may be left. Think DNS interrogation, social engineering, port scanning and user service enumeration.</p>
+</div>
+</div>
+<p>The <strong>three techniques</strong> of recon:</p>
+<ul>
+<li>👣 <strong>Footprinting</strong>: org info (structure, employees, locations), network info (IP ranges, domain names, subnets), system info (OS, apps, services).</li>
+<li>📡 <strong>Scanning</strong>: live hosts, open ports, running services, OS.</li>
+<li>📋 <strong>Enumeration</strong>: usernames, machine names, shares, services. An active, direct connection that can be illegal without permission.</li>
+</ul>
+<h4 id="footprinting-toolkit">🧰 Footprinting toolkit<a class="headerlink" href="#footprinting-toolkit" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>Google hacking</strong>: the syntax is <code>operator:search_term</code> with <strong>no space</strong> after the colon. Handy operators: <code>site:</code>, <code>inurl:</code>, <code>intitle:</code>, <code>intext:</code>, <code>cache:</code>, <code>link:</code>, <code>related:</code>, <code>info:</code>, <code>filetype:</code>. The <strong>GHDB</strong> (Google Hacking Database) collects ready-made dorks.</li>
+<li><strong>Netcraft</strong> and <strong>DNSDumpster</strong> for sub-domains, <strong>archive.org</strong> for pages the company deleted, <strong>Sherlock</strong> for finding a username across social platforms.</li>
+<li><strong>Whois</strong> (TCP port <strong>43</strong>, data kept by the Regional Internet Registries) returns registrar, owner contact, name servers, NetRange and dates.</li>
+<li><strong>DNS records</strong>: pick the record, learn the secret.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Record</th>
+<th>What it tells you</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A / AAAA</td>
+<td>IPv4 / IPv6 address</td>
+</tr>
+<tr>
+<td>MX</td>
+<td>Mail server</td>
+</tr>
+<tr>
+<td>NS</td>
+<td>Name server</td>
+</tr>
+<tr>
+<td>CNAME</td>
+<td>Alias (canonical name)</td>
+</tr>
+<tr>
+<td>SOA</td>
+<td>Authority for the domain</td>
+</tr>
+<tr>
+<td>PTR</td>
+<td>IP address to hostname</td>
+</tr>
+<tr>
+<td>HINFO</td>
+<td>CPU type and OS</td>
+</tr>
+<tr>
+<td>TXT</td>
+<td>Free text</td>
+</tr>
+</tbody>
+</table>
+<div data-widget="flow" data-id="m04-footprint"></div>
+
+<div class="admonition example">
+<p class="admonition-title">Think like a defender</p>
+<p>A dork like <code>intitle:intranet inurl:intranet intext:"human resources"</code> can turn up an employee directory. That directory feeds social engineering later (Module 06!).</p>
+</div>
+<h3 id="scanning-tcp-flags-and-the-syn-scan">📡 Scanning: TCP flags and the SYN scan<a class="headerlink" href="#scanning-tcp-flags-and-the-syn-scan" title="Permanent link">&para;</a></h3>
+<p>TCP has <strong>six</strong> control flags, <strong>1 bit</strong> each. <strong>SYN, ACK, FIN, RST</strong> open, maintain and close connections; <strong>PSH</strong> and <strong>URG</strong> give extra instructions.</p>
+<div data-widget="flow" data-id="m04-handshake"></div>
+
+<p>Nmap's SYN scan (<code>nmap -sS</code>) is the <strong>half-open</strong> scan: it does not fully establish the connection, so it is stealthier. The replies tell the story: <strong>SYN-ACK = open</strong>, <strong>RST = closed</strong>.</p>
+<div data-widget="flow" data-id="m04-synscan"></div>
+
+<table>
+<thead>
+<tr>
+<th>Job</th>
+<th>Options</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Host discovery</td>
+<td><code>-sn -PE</code> (ICMP), <code>-sn -PR</code> (ARP), <code>-sn -PU</code> (UDP), <code>-sn -PS</code> (TCP), <code>-sn -PO</code> (IP protocol)</td>
+</tr>
+<tr>
+<td>Port scanning</td>
+<td><code>-sX</code> Xmas, <code>-sF</code> FIN, <code>-sN</code> NULL, <code>-sT</code> TCP connect, <code>-sS</code> half-open</td>
+</tr>
+<tr>
+<td>Service versions</td>
+<td><code>-sV</code></td>
+</tr>
+<tr>
+<td>OS fingerprinting</td>
+<td><code>-O</code></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Book quirk</p>
+<p>One sentence in the book says <code>-O</code> detects service versions. That is a typo: <code>-sV</code> finds service versions and <code>-O</code> is OS detection.</p>
+</div>
+<h3 id="enumeration-in-one-breath">📋 Enumeration in one breath<a class="headerlink" href="#enumeration-in-one-breath" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>NetBIOS</strong>: 16-character names; <strong>UDP 137, UDP 138, TCP 139</strong>. <code>nbtstat -a</code> lists a remote name table, <code>-c</code> shows the name cache.</li>
+<li><strong>SNMP</strong>: runs on UDP; agents on devices, a management station, <strong>traps</strong> for abnormal events; <strong>SnmpWalk</strong> pulls OIDs from the MIB.</li>
+<li>Also: default passwords, brute-forcing Active Directory, DNS zone transfers.</li>
+</ul>
+<details class="question">
+<summary>Think about it</summary>
+<p>Why would a company want to use <strong>split DNS</strong> and limit zone transfers? Which recon technique does that frustrate?</p>
+</details>
+<h3 id="phase-2-vulnerability-scanning">🔬 Phase 2 · Vulnerability scanning<a class="headerlink" href="#phase-2-vulnerability-scanning" title="Permanent link">&para;</a></h3>
+<p>Vulnerability scanning checks whether a system is exploitable by finding and classifying weaknesses. It has limits: it only sees what is detectable <em>now</em>, does not measure the strength of your controls, and needs humans to judge <strong>false positives and false negatives</strong>.</p>
+<div class="ehe-grid">
+<div class="ehe-tile">
+<h3 id="cve">🏷️ CVE<a class="headerlink" href="#cve" title="Permanent link">&para;</a></h3>
+<p>A dictionary of standard vulnerability IDs, assigned by CNAs.</p>
+</div>
+<div class="ehe-tile">
+<h3 id="cvss">📏 CVSS<a class="headerlink" href="#cvss" title="Permanent link">&para;</a></h3>
+<p>The score (managed by FIRST.Org). Groups: Base, Threat, Environmental, Supplemental.</p>
+</div>
+<div class="ehe-tile">
+<h3 id="nvd">🏛️ NVD<a class="headerlink" href="#nvd" title="Permanent link">&para;</a></h3>
+<p>U.S. government repository built on SCAP; adds CVSS, CWE and CPE to CVEs.</p>
+</div>
+<div class="ehe-tile">
+<h3 id="cwe">🧱 CWE<a class="headerlink" href="#cwe" title="Permanent link">&para;</a></h3>
+<p>MITRE's catalog of weakness types.</p>
+</div>
+</div>
+<p><strong>Severity ranges:</strong> None 0.0 · Low 0.1-3.9 · Medium 4.0-6.9 · High 7.0-8.9 · Critical 9.0-10.0.</p>
+<p>Scan types: external, internal, network-based, host-based, database, credentialed, non-credentialed, application and cloud-based. Tools: <strong>Nessus</strong>, <strong>Nmap</strong>, OpenVAS, GFI LanGuard, Nikto, InsightVM, Acunetix.</p>
+<h3 id="phase-3-gaining-access">🔓 Phase 3 · Gaining access<a class="headerlink" href="#phase-3-gaining-access" title="Permanent link">&para;</a></h3>
+<p>The attacker takes control. Techniques: cracking passwords, exploiting vulnerabilities, <strong>privilege escalation</strong> (horizontal = same level, vertical = higher level), network-level attacks (sniffing, session hijacking, DoS), social engineering, web, wireless, mobile/IoT/OT and cloud attacks. Tools: <strong>Exploit Database</strong> and <strong>Metasploit</strong>.</p>
+<p>Defenders answer with MFA, patching, <strong>least privilege</strong>, firewalls and IDPS, defense in depth, browser isolation, and user training.</p>
+<h3 id="phase-4-maintaining-access">🏠 Phase 4 · Maintaining access<a class="headerlink" href="#phase-4-maintaining-access" title="Permanent link">&para;</a></h3>
+<p>Four techniques to stay hidden inside:</p>
+<ul>
+<li>⌨️ <strong>Keyloggers</strong> (example: REFOG Personal Monitor)</li>
+<li>👁️ <strong>Spyware</strong> (example: Spyrix Personal Monitor)</li>
+<li>🕳️ <strong>Rootkits</strong> (example: FudModule), which gain root and hide by changing drivers and kernel modules</li>
+<li>🖼️ <strong>Steganography</strong>, which hides the <em>existence</em> of a message. Snow tucks data into spaces and tabs at line ends.</li>
+</ul>
+<h3 id="phase-5-covering-tracks">🧹 Phase 5 · Covering tracks<a class="headerlink" href="#phase-5-covering-tracks" title="Permanent link">&para;</a></h3>
+<p>Log manipulation (including <strong>log masking</strong> with fake entries), registry manipulation, disabling auditing (<code>auditpol</code>), hiding files (reveal with <code>dir /a</code> on Windows, <code>ls -a</code> on Linux/macOS), timestamp changes, clearing command history, and encryption/tunneling.</p>
+<p>The defender's toolbox: logging on all critical systems, <strong>append-only</strong> and immutable logging, a separate log server in the <strong>DMZ</strong>, centralized log management, <strong>FIM</strong>, <strong>SIEM</strong>, IDS/IPS and <strong>UEBA</strong>.</p>
+<h2 id="labs">🧪 Labs<a class="headerlink" href="#labs" title="Permanent link">&para;</a></h2>
+<blockquote>
+<p>🔒 Everything in this section is simulated in your browser. The real techniques are only legal with <strong>written authorization</strong> from the owner of the systems.</p>
+</blockquote>
+<h3 id="lab-41-osint-detective">Lab 4.1 · OSINT Detective<a class="headerlink" href="#lab-41-osint-detective" title="Permanent link">&para;</a></h3>
+<p>You are a junior analyst profiling a fictional company. Use <code>whois</code>, <code>nslookup</code>/<code>dig</code>, a Google-dork <code>search</code>, <code>wayback</code> and <code>harvest</code> to build a profile of the target, and hunt for the flag hidden in a TXT record.</p>
+<div data-widget="recon" data-id="m04-recon"></div>
+
+<details class="success">
+<summary>Debrief</summary>
+<ul>
+<li>All of that was <strong>passive</strong> footprinting: the target never saw a probe from you.</li>
+<li>DNS records leak mail servers, name servers and even free-text clues. Countermeasures: split DNS, restricting zone transfers, sanitizing registrar details, Whois privacy.</li>
+<li>Deleted pages live on at archive.org. Countermeasure: request removal and keep sensitive documents off public sites.</li>
+</ul>
+</details>
+<h3 id="lab-42-nmap-night-raid">Lab 4.2 · Nmap Night Raid<a class="headerlink" href="#lab-42-nmap-night-raid" title="Permanent link">&para;</a></h3>
+<p>Scan a virtual lab subnet with <code>nmap -sn</code>, <code>-sS</code>, <code>-sT</code>, <code>-sU</code>, <code>-sV</code>, <code>-O</code> and <code>-p</code>. Watch the packets: SYN, then SYN-ACK (open) or RST (closed). Finish the objectives and find the banner flag.</p>
+<div data-widget="nmap" data-id="m04-nmap"></div>
+
+<details class="success">
+<summary>Debrief</summary>
+<ul>
+<li><code>-sS</code> is half-open: SYN-ACK means open, RST means closed.</li>
+<li><code>-sV</code> finds service versions; <code>-O</code> is OS fingerprinting (remember the book typo).</li>
+<li>Countermeasures: firewalls and IDPS, minimizing open ports, blocking unneeded services, port knocking, NAT, egress filtering.</li>
+</ul>
+</details>
+<h3 id="lab-43-log-tamper-detective">Lab 4.3 · Log Tamper Detective<a class="headerlink" href="#lab-43-log-tamper-detective" title="Permanent link">&para;</a></h3>
+<p>Now you wear the blue hat. A log file has been doctored. Find the gaps, the suspicious timestamp jump and the cleared events, then choose the right countermeasure.</p>
+<div data-widget="logtamper" data-id="m04-logs"></div>
+
+<details class="success">
+<summary>Debrief</summary>
+<ul>
+<li>Covering tracks includes deleting entries, editing timestamps and disabling logging.</li>
+<li>Fixes: append-only logs, a separate log server in the DMZ, backups to unalterable media.</li>
+<li>Detection: FIM, SIEM, IDS/IPS and UEBA.</li>
+</ul>
+</details>
+<h2 id="missions">🎯 Missions<a class="headerlink" href="#missions" title="Permanent link">&para;</a></h2>
+<h3 id="mission-1-which-phase-is-this">🧩 Mission 1: Which phase is this?<a class="headerlink" href="#mission-1-which-phase-is-this" title="Permanent link">&para;</a></h3>
+<p>Fourteen actions, five phases. Drag each to its home.</p>
+<div data-widget="classify" data-id="m04-phase-class"></div>
+
+<h3 id="mission-2-quiet-or-loud">🔇 Mission 2: Quiet or loud?<a class="headerlink" href="#mission-2-quiet-or-loud" title="Permanent link">&para;</a></h3>
+<p>Which recon moves keep you invisible?</p>
+<div data-widget="classify" data-id="m04-recon-class"></div>
+
+<h3 id="mission-3-nmap-option-sorter">🗺️ Mission 3: Nmap option sorter<a class="headerlink" href="#mission-3-nmap-option-sorter" title="Permanent link">&para;</a></h3>
+<p>Match each option to what it does.</p>
+<div data-widget="classify" data-id="m04-nmap-class"></div>
+
+<h3 id="mission-4-cvss-triage-desk">🚑 Mission 4: CVSS triage desk<a class="headerlink" href="#mission-4-cvss-triage-desk" title="Permanent link">&para;</a></h3>
+<p>Sort the scores into the right bins.</p>
+<div data-widget="classify" data-id="m04-cvss-class"></div>
+
+<h3 id="mission-5-which-vulnerability-scan">🔭 Mission 5: Which vulnerability scan?<a class="headerlink" href="#mission-5-which-vulnerability-scan" title="Permanent link">&para;</a></h3>
+<p>External, credentialed, database or cloud?</p>
+<div data-widget="classify" data-id="m04-scantype-class"></div>
+
+<h3 id="mission-6-rebuild-the-attack-timeline">⏱️ Mission 6: Rebuild the attack timeline<a class="headerlink" href="#mission-6-rebuild-the-attack-timeline" title="Permanent link">&para;</a></h3>
+<div data-widget="order" data-id="m04-phases-order"></div>
+
+<h3 id="mission-7-the-7-steps-of-exploitation">🪜 Mission 7: The 7 steps of exploitation<a class="headerlink" href="#mission-7-the-7-steps-of-exploitation" title="Permanent link">&para;</a></h3>
+<div data-widget="order" data-id="m04-exploit-order"></div>
+
+<h3 id="mission-8-operation-warung-digital">🏪 Mission 8: Operation Warung Digital<a class="headerlink" href="#mission-8-operation-warung-digital" title="Permanent link">&para;</a></h3>
+<p>A full pen-test story. Choose wisely, and keep the paperwork in order.</p>
+<div data-widget="scenario" data-id="m04-scenario"></div>
+
+<h2 id="boss-fight">👾 Boss fight<a class="headerlink" href="#boss-fight" title="Permanent link">&para;</a></h2>
+<blockquote>
+<p>"Five phases, zero footprints. You will never catch me." — <strong>The Five-Phase Phantom</strong> 👻</p>
+</blockquote>
+<div data-widget="quiz" data-id="m04-quiz"></div>
+
+<h2 id="field-notes">📝 Field notes<a class="headerlink" href="#field-notes" title="Permanent link">&para;</a></h2>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Pick one phase and describe, in two sentences, how a company could spot an attacker in it.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Why does a SYN scan return different replies for open and closed ports, and why is it called half-open?</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> If you were Pak Hendra, which three countermeasures would you apply first to the exposed RDP service, and why?</li>
+</ul>
+<p><strong>Key terms:</strong> review them in the <a href="../../glossary/">Flashcards</a>.</p>
+
+
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../m03/" class="md-footer__link md-footer__link--prev" aria-label="Previous: 03 · Malware">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                03 · Malware
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../m05/" class="md-footer__link md-footer__link--next" aria-label="Next: 05 · Password Cracking">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                05 · Password Cracking
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Learning companion for EHE v2. Built for authorized, educational use only.
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["announce.dismiss","content.code.annotate","content.code.copy","content.tabs.link","content.tooltips","navigation.instant","navigation.instant.prefetch","navigation.tracking","navigation.top","navigation.footer","navigation.indexes","navigation.sections","search.highlight","search.suggest","toc.follow"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.6e080b7b.min.js"></script>
+      
+      
+        <script src="../../assets/ehe/core.js"></script>
+      
+        <script src="../../assets/ehe/hash.js"></script>
+      
+        <script src="../../assets/ehe/widgets.js"></script>
+      
+        <script src="../../assets/ehe/sims-m01.js"></script>
+      
+        <script src="../../assets/ehe/sims-m03.js"></script>
+      
+        <script src="../../assets/ehe/sims-m04.js"></script>
+      
+        <script src="../../assets/ehe/sims-m05-06.js"></script>
+      
+        <script src="../../assets/ehe/sims-m07-08.js"></script>
+      
+        <script src="../../assets/ehe/sims-m09-11.js"></script>
+      
+        <script src="../../assets/ehe/data/m01.js"></script>
+      
+        <script src="../../assets/ehe/data/m02.js"></script>
+      
+        <script src="../../assets/ehe/data/m03.js"></script>
+      
+        <script src="../../assets/ehe/data/m04.js"></script>
+      
+        <script src="../../assets/ehe/data/m05.js"></script>
+      
+        <script src="../../assets/ehe/data/m06.js"></script>
+      
+        <script src="../../assets/ehe/data/m07.js"></script>
+      
+        <script src="../../assets/ehe/data/m08.js"></script>
+      
+        <script src="../../assets/ehe/data/m09.js"></script>
+      
+        <script src="../../assets/ehe/data/m10.js"></script>
+      
+        <script src="../../assets/ehe/data/m11.js"></script>
+      
+        <script src="../../assets/ehe/data/m12.js"></script>
+      
+        <script src="../../assets/ehe/pages.js"></script>
+      
+    
+  </body>
+</html>

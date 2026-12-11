@@ -1,0 +1,2168 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A playful, hands-on companion to Ethical Hacking Essentials v2 — simulations, labs and boss fights. Universitas Ciputra.">
+      
+      
+        <meta name="author" content="Yustus Eko Oktian">
+      
+      
+        <link rel="canonical" href="http://localhost:8080/modules/m07/">
+      
+      
+      
+      
+        <link rel="prev" href="../m06/">
+      
+      
+        <link rel="next" href="../m08/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="zensical-0.1.6">
+    
+    
+      
+        <title>07 · Network Level Attacks - EHE Cyber Range</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.66234c7e.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/ehe/ehe.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="green" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="EHE Cyber Range" class="md-header__button md-logo" aria-label="EHE Cyber Range" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 1 3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5zm0 6c1.4 0 2.8 1.1 2.8 2.5V11c.6 0 1.2.6 1.2 1.3v3.5c0 .6-.6 1.2-1.3 1.2H9.2c-.6 0-1.2-.6-1.2-1.3v-3.5c0-.6.6-1.2 1.2-1.2V9.5C9.2 8.1 10.6 7 12 7m0 1.2c-.8 0-1.5.5-1.5 1.3V11h3V9.5c0-.8-.7-1.3-1.5-1.3"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            EHE Cyber Range
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              07 · Network Level Attacks
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="green" data-md-color-accent="teal"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="green" data-md-color-accent="teal"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="EHE Cyber Range" class="md-nav__button md-logo" aria-label="EHE Cyber Range" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 1 3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5zm0 6c1.4 0 2.8 1.1 2.8 2.5V11c.6 0 1.2.6 1.2 1.3v3.5c0 .6-.6 1.2-1.3 1.2H9.2c-.6 0-1.2-.6-1.2-1.3v-3.5c0-.6.6-1.2 1.2-1.2V9.5C9.2 8.1 10.6 7 12 7m0 1.2c-.8 0-1.5.5-1.5 1.3V11h3V9.5c0-.8-.7-1.3-1.5-1.3"/></svg>
+
+    </a>
+    EHE Cyber Range
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Start here
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../rules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  How to play & the rules
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Modules
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Modules
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../m01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  01 · Information Security
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../m02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  02 · Ethical Hacking Basics
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../m03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  03 · Malware
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../m04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  04 · Hacking Phases
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../m05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  05 · Password Cracking
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../m06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  06 · Social Engineering
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  07 · Network Attacks
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  07 · Network Attacks
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#briefing" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🎬 Briefing
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🎬 Briefing">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sniffing-the-art-of-listening" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        👂 Sniffing: the art of listening
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mac-flooding" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🌊 MAC flooding
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dhcp-starvation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🍽️ DHCP starvation
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#arp-spoofing" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🎭 ARP spoofing
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mac-spoofing-dns-poisoning" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🪞 MAC spoofing &amp; DNS poisoning
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fighting-back-against-sniffers" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🛡️ Fighting back against sniffers
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#denial-of-service-the-digital-traffic-jam" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        💥 Denial of service: the digital traffic jam
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#session-hijacking-borrowing-someones-identity" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🎣 Session hijacking: borrowing someone's identity
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1-tracking" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1️⃣ Tracking
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-desynchronizing" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2️⃣ Desynchronizing
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-injecting" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3️⃣ Injecting
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#labs" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🧪 Labs
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🧪 Labs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#lab-71-syn-flood-survival" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Lab 7.1 · SYN flood survival
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lab-72-mini-wireshark" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Lab 7.2 · Mini Wireshark
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#missions" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🎯 Missions
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🎯 Missions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mission-1-sniff-proof-or-sniff-bait" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Mission 1 · Sniff-proof or sniff-bait?
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mission-2-name-that-flood" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Mission 2 · Name that flood
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mission-3-which-family" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Mission 3 · Which family?
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mission-4-the-sniffers-game-plan" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Mission 4 · The sniffer's game plan
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mission-5-arp-spoofing-in-four-moves" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Mission 5 · ARP spoofing in four moves
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mission-6-three-phases-of-a-hijack" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Mission 6 · Three phases of a hijack
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mission-7-the-cafe-wi-fi-incident" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Mission 7 · The Café Wi-Fi Incident
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#boss-fight" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        👾 Boss fight
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#field-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        📝 Field notes
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../m08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  08 · Web App Attacks
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../m09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  09 · Wireless Attacks
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../m10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  10 · Mobile, IoT & OT
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../m11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  11 · Cloud & Containers
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../m12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  12 · Penetration Testing
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Flashcards
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ctf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Flag Board (in-browser)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../handouts/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  CTF Lab Handouts
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  CTF Lab Handouts
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../handouts/setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Docker lab setup & rules
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../handouts/docker-syslab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Docker system-hacking lab (easy)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../handouts/vm-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VM lab setup (Kali + Metasploitable)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../handouts/set-a-recon/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Set A · Recon
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../handouts/set-b-passwords/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Set B · Passwords & people
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../handouts/set-c-network/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Set C · Network
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../handouts/set-d-web/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Set D · Web application
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../handouts/set-e-cloud-response/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Set E · Cloud, containers & response
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../handouts/set-f-system-hacking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Set F · System hacking (VM)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../profile/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Agent profile
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#briefing" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🎬 Briefing
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🎬 Briefing">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sniffing-the-art-of-listening" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        👂 Sniffing: the art of listening
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mac-flooding" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🌊 MAC flooding
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dhcp-starvation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🍽️ DHCP starvation
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#arp-spoofing" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🎭 ARP spoofing
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mac-spoofing-dns-poisoning" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🪞 MAC spoofing &amp; DNS poisoning
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fighting-back-against-sniffers" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🛡️ Fighting back against sniffers
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#denial-of-service-the-digital-traffic-jam" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        💥 Denial of service: the digital traffic jam
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#session-hijacking-borrowing-someones-identity" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🎣 Session hijacking: borrowing someone's identity
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1-tracking" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1️⃣ Tracking
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-desynchronizing" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2️⃣ Desynchronizing
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-injecting" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3️⃣ Injecting
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#labs" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🧪 Labs
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🧪 Labs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#lab-71-syn-flood-survival" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Lab 7.1 · SYN flood survival
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lab-72-mini-wireshark" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Lab 7.2 · Mini Wireshark
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#missions" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🎯 Missions
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🎯 Missions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mission-1-sniff-proof-or-sniff-bait" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Mission 1 · Sniff-proof or sniff-bait?
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mission-2-name-that-flood" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Mission 2 · Name that flood
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mission-3-which-family" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Mission 3 · Which family?
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mission-4-the-sniffers-game-plan" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Mission 4 · The sniffer's game plan
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mission-5-arp-spoofing-in-four-moves" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Mission 5 · ARP spoofing in four moves
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mission-6-three-phases-of-a-hijack" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Mission 6 · Three phases of a hijack
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mission-7-the-cafe-wi-fi-incident" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Mission 7 · The Café Wi-Fi Incident
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#boss-fight" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        👾 Boss fight
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#field-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        📝 Field notes
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+
+<h1 id="module-07-network-level-attacks-and-countermeasures">🌐 Module 07 · Network Level Attacks and Countermeasures<a class="headerlink" href="#module-07-network-level-attacks-and-countermeasures" title="Permanent link">&para;</a></h1>
+<div class="ehe-hero">
+<p><strong>Mission brief.</strong> Somewhere in the café next door, a stranger's laptop is whispering lies to your network: "I am the gateway", "I am Alice", "I have the session ID". Your job is to understand the three classic network-level tricks (<strong>sniffing</strong>, <strong>denial of service</strong> and <strong>session hijacking</strong>) well enough to catch them in the act and shut them down.</p>
+<div class="ehe-chips"><span>⏱ ~60 min</span><span>🎮 16 activities</span><span>🏆 700+ XP</span><span>📖 Book: Module 07</span></div>
+</div>
+<h2 id="briefing">🎬 Briefing<a class="headerlink" href="#briefing" title="Permanent link">&para;</a></h2>
+<h3 id="sniffing-the-art-of-listening">👂 Sniffing: the art of listening<a class="headerlink" href="#sniffing-the-art-of-listening" title="Permanent link">&para;</a></h3>
+<p><strong>Packet sniffing</strong> means capturing all the packets that flow through a network, with software or hardware. Admins use it to troubleshoot. Attackers use it quietly to read what they should not. A sniffer only sees packets inside <strong>its own subnet</strong>, and it needs the NIC in <strong>promiscuous mode</strong> (default filtering switched off).</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>🔌 Hub (shared Ethernet)</th>
+<th>🔀 Switch (switched Ethernet)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Delivery</td>
+<td>Sends to <strong>all</strong> devices</td>
+<td>Uses MAC addresses to deliver to the <strong>intended</strong> device only</td>
+</tr>
+<tr>
+<td>Sniffing</td>
+<td>Passive sniffing works, hard to detect</td>
+<td>Promiscuous mode alone is not enough</td>
+</tr>
+<tr>
+<td>To sniff anyway</td>
+<td>n/a</td>
+<td><strong>ARP spoofing</strong> or <strong>MAC flooding</strong></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">Passive vs active</p>
+<p><strong>Passive</strong> sniffing injects no traffic (stealthy, hub networks, often via physical access or a Trojan with built-in sniffing). <strong>Active</strong> sniffing injects traffic such as ARP into a switched LAN. It is harder to perform and easier to detect.</p>
+</div>
+<div class="ehe-grid">
+<div class="ehe-tile">
+<h3 id="mac-flooding">🌊 MAC flooding<a class="headerlink" href="#mac-flooding" title="Permanent link">&para;</a></h3>
+<p>Fill the switch's fixed-size MAC table (stored in <strong>CAM</strong>) with fake MACs until it goes <strong>fail-open</strong> and acts like a hub. Tool: <code>macof</code> from dsniff (about 131,000 entries per minute).</p>
+</div>
+<div class="ehe-tile">
+<h3 id="dhcp-starvation">🍽️ DHCP starvation<a class="headerlink" href="#dhcp-starvation" title="Permanent link">&para;</a></h3>
+<p>Spoofed-MAC DHCP requests drain the IP pool so real users get nothing. Tools: <strong>Yersinia</strong>, <strong>Dhcpig</strong>.</p>
+</div>
+<div class="ehe-tile">
+<h3 id="arp-spoofing">🎭 ARP spoofing<a class="headerlink" href="#arp-spoofing" title="Permanent link">&para;</a></h3>
+<p>ARP is <strong>stateless</strong>: it never checks who is talking. Forged replies poison caches and put the attacker in the middle.</p>
+</div>
+<div class="ehe-tile">
+<h3 id="mac-spoofing-dns-poisoning">🪞 MAC spoofing &amp; DNS poisoning<a class="headerlink" href="#mac-spoofing-dns-poisoning" title="Permanent link">&para;</a></h3>
+<p>Copy someone's MAC to receive their traffic. Or plant forged DNS answers so www.google.com leads to a look-alike like www.goggle.com.</p>
+</div>
+</div>
+<p>The attacker's six-step routine, in the book's words, is: connect a laptop to a switch, learn the topology (Nmap, Wireshark, Angry IP Scanner), pick a victim, send fake ARP messages, receive the diverted traffic (a classic <strong>MITM</strong>), and extract passwords and card data.</p>
+<div data-widget="flow" data-id="m07-arp-flow"></div>
+
+<div data-widget="flow" data-id="m07-macflood-flow"></div>
+
+<div data-widget="flow" data-id="m07-dhcp-flow"></div>
+
+<div class="admonition warning">
+<p class="admonition-title">Real-world: protocols that betray you</p>
+<p>Vulnerable: <strong>Telnet</strong> (port 23) and <strong>Rlogin</strong> (auto-authenticates by client IP), <strong>HTTP</strong>, <strong>SNMPv1/v2c</strong>, <strong>POP, IMAP, SMTP</strong>, <strong>NNTP</strong>, <strong>FTP</strong>. The reason attackers sniff them is mostly to grab passwords.</p>
+</div>
+<h3 id="fighting-back-against-sniffers">🛡️ Fighting back against sniffers<a class="headerlink" href="#fighting-back-against-sniffers" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Restrict physical access to network media, use <strong>end-to-end encryption</strong> (HTTPS, SSH, SFTP/SCP, SNMPv3, VPN, IPSec, SSL/TLS).</li>
+<li>Permanently add the gateway MAC to the ARP cache, use static IPs and ARP tables, use <strong>switches not hubs</strong>.</li>
+<li>Segment with <strong>VLANs</strong>, adopt <strong>Zero Trust</strong>, use <strong>DNSSEC</strong>, encrypt Wi-Fi with WPA3.</li>
+<li><strong>Detect sniffers:</strong> the <em>Ping</em> method (right IP, wrong MAC: only a promiscuous NIC answers), the <em>DNS</em> method (sniffers do reverse DNS lookups), the <em>ARP</em> method. Tools: <strong>XArp</strong>, Sniffdet, NTOPNG, tcpdump, WinDump.</li>
+</ul>
+<details class="question">
+<summary>Think about it</summary>
+<p>Why does a <em>switch</em> make passive sniffing so much harder, and why does that push attackers toward noisy active attacks like ARP spoofing?</p>
+</details>
+<h3 id="denial-of-service-the-digital-traffic-jam">💥 Denial of service: the digital traffic jam<a class="headerlink" href="#denial-of-service-the-digital-traffic-jam" title="Permanent link">&para;</a></h3>
+<p>A <strong>DoS</strong> attack aims at <em>unavailability</em>, not theft. Picture someone blocking all of a caterer's phone lines: the food is fine, but nobody can order. It targets <strong>bandwidth</strong> (flood with traffic) or <strong>connectivity</strong> (flood with connection requests, exhaust OS resources). A <strong>DDoS</strong> does this from many compromised machines (a <strong>botnet</strong>): the target is the <em>primary victim</em>, the zombies are <em>secondary victims</em>, and a <strong>C&amp;C</strong> server gives orders. It is larger, costlier, longer-lasting and harder to mitigate than a single-source DoS.</p>
+<table>
+<thead>
+<tr>
+<th>Technique</th>
+<th>One-line summary</th>
+<th>Book detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🌐 <strong>HTTP flood</strong></td>
+<td>Mimics legitimate requests, Layer 7</td>
+<td>Oct 2023: 398 million requests/s via HTTP/2 <strong>Rapid Reset</strong></td>
+</tr>
+<tr>
+<td>📦 <strong>UDP flood</strong></td>
+<td>Spoofed UDP to random ports</td>
+<td>Server replies <em>Destination Unreachable</em>; game servers lag</td>
+</tr>
+<tr>
+<td>🏓 <strong>ICMP flood</strong></td>
+<td>Piles of Echo Requests</td>
+<td>Default threshold <strong>1000 packets/s</strong>; 2024 Cloudflare 5.6 Tbps multi-vector attack</td>
+</tr>
+<tr>
+<td>🤝 <strong>SYN flood</strong></td>
+<td>Handshake never completed</td>
+<td>Half-open entries held <strong>at least 75 s</strong> in the listen queue</td>
+</tr>
+<tr>
+<td>🧩 <strong>Fragmentation</strong></td>
+<td>Floods of TCP/UDP fragments</td>
+<td>Reassembly eats resources; fragments often uninspected</td>
+</tr>
+<tr>
+<td>📣 <strong>DNS amplification</strong></td>
+<td>Small spoofed query, huge reply</td>
+<td>Aimed at the victim through open resolvers</td>
+</tr>
+</tbody>
+</table>
+<p>Tools: <strong>LOIC</strong> (TCP, UDP or HTTP floods), also HOIC, Slowloris and others. Countermeasures: <strong>TCP SYN cookies</strong>, keep software updated and scan for anomalies, disable unused services, block inbound packets from reflection-server ports, stop spoofed packets at the ISP, deny external ICMP at the firewall, secure remote admin with VPN and MFA. Protection tools: Anti DDoS Guardian, Cloudflare, Akamai, Imperva, F5.</p>
+<div data-widget="flow" data-id="m07-dnsamp-flow"></div>
+
+<h3 id="session-hijacking-borrowing-someones-identity">🎣 Session hijacking: borrowing someone's identity<a class="headerlink" href="#session-hijacking-borrowing-someones-identity" title="Permanent link">&para;</a></h3>
+<p>After login, the server sends a <strong>session ID token</strong> and trusts it for the rest of the session. Hijack the token and you <em>are</em> the user. It succeeds because of things like: no account lockout for bad IDs, weak or short ID generation, insecure transmission, indefinite timeouts ("remember me"), and no encryption.</p>
+<div class="ehe-grid">
+<div class="ehe-tile">
+<h3 id="1-tracking">1️⃣ Tracking<a class="headerlink" href="#1-tracking" title="Permanent link">&para;</a></h3>
+<p>Capture TCP sequence and acknowledgment numbers (Wireshark, Nmap).</p>
+</div>
+<div class="ehe-tile">
+<h3 id="2-desynchronizing">2️⃣ Desynchronizing<a class="headerlink" href="#2-desynchronizing" title="Permanent link">&para;</a></h3>
+<p>Spoofed packets push SEQ and ACK out of step.</p>
+</div>
+<div class="ehe-tile">
+<h3 id="3-injecting">3️⃣ Injecting<a class="headerlink" href="#3-injecting" title="Permanent link">&para;</a></h3>
+<p>Act as MITM or take over the session directly.</p>
+</div>
+</div>
+<ul>
+<li><strong>Spoofing vs hijacking:</strong> spoofing starts a <em>new</em> session pretending to be the victim; hijacking takes over an <em>existing</em> authenticated one.</li>
+<li><strong>Passive</strong> hijacking only watches (defence: OTP such as <strong>S/KEY</strong>, <strong>Kerberos</strong>); <strong>active</strong> hijacking takes control.</li>
+<li><strong>Network level</strong> hijacking works on TCP/UDP packets; <strong>application level</strong> steals, guesses or brute-forces session IDs (up to 1,000 per second on DSL).</li>
+<li>Methods: <strong>session sniffing</strong>, <strong>MITM</strong>, <strong>session replay</strong>, <strong>session fixation</strong>. Tool example: <strong>Caido</strong>.</li>
+</ul>
+<div data-widget="flow" data-id="m07-hijack-flow"></div>
+
+<div data-widget="flow" data-id="m07-fixation-flow"></div>
+
+<div class="admonition example">
+<p class="admonition-title">Café Wi-Fi story</p>
+<p>An attacker with Wireshark sits on a café's unencrypted Wi-Fi and spots an e-commerce session ID in plaintext. He pastes it into his own browser and now sees the victim's saved cards and purchases.</p>
+</div>
+<p><strong>Defences:</strong> HTTPS with <strong>HSTS</strong>, <strong>Secure</strong> and <strong>HttpOnly</strong> cookie flags, long random session keys, generate the ID after login, never put it in the URL, timeouts, logout, <strong>CSP</strong> headers, IPsec. <strong>Detection:</strong> sudden network spikes, ACK storms, mismatched MACs and frequent ARP updates (the <em>forced ARP entry</em> method); Wireshark and IDS/IPS signatures.</p>
+<h2 id="labs">🧪 Labs<a class="headerlink" href="#labs" title="Permanent link">&para;</a></h2>
+<blockquote>
+<p>🔒 Everything here is <strong>simulated in your browser</strong>. The real techniques are only legal on systems where you hold <strong>written authorization</strong>.</p>
+</blockquote>
+<h3 id="lab-71-syn-flood-survival">Lab 7.1 · SYN flood survival<a class="headerlink" href="#lab-71-syn-flood-survival" title="Permanent link">&para;</a></h3>
+<p>You are the server. Launch the flood, watch honest users time out as the backlog queue fills, then switch on defences (SYN cookies, rate limiting, bigger backlog) and compare.</p>
+<div data-widget="synflood" data-id="m07-syn"></div>
+
+<details class="success">
+<summary>Debrief</summary>
+<ul>
+<li>A SYN flood never sends the final ACK, so half-open entries clog the <strong>listen queue</strong> (held at least 75 s per the book).</li>
+<li><strong>TCP SYN cookie protection</strong> is the book's named countermeasure; a bigger queue only postpones the problem.</li>
+<li>Spoofed source addresses make blocking individual IPs useless.</li>
+</ul>
+</details>
+<h3 id="lab-72-mini-wireshark">Lab 7.2 · Mini Wireshark<a class="headerlink" href="#lab-72-mini-wireshark" title="Permanent link">&para;</a></h3>
+<p>Capture traffic on a hub, on a switch, and after ARP spoofing. Filter, inspect, and compare cleartext HTTP/FTP/Telnet credentials with HTTPS. A flag hides in one of the packets.</p>
+<div data-widget="sniffer" data-id="m07-sniff"></div>
+
+<details class="success">
+<summary>Debrief</summary>
+<ul>
+<li>A switch hides other people's traffic; <strong>ARP spoofing</strong> or <strong>MAC flooding</strong> brings it back for the attacker.</li>
+<li>Cleartext protocols (Telnet, HTTP, FTP) leak credentials; <strong>SSH, HTTPS, SFTP</strong> do not.</li>
+<li>Countermeasures: encryption end to end, static ARP, and detection with XArp.</li>
+</ul>
+</details>
+<h2 id="missions">🎯 Missions<a class="headerlink" href="#missions" title="Permanent link">&para;</a></h2>
+<h3 id="mission-1-sniff-proof-or-sniff-bait">Mission 1 · Sniff-proof or sniff-bait?<a class="headerlink" href="#mission-1-sniff-proof-or-sniff-bait" title="Permanent link">&para;</a></h3>
+<p>Decide which protocols are open books and which are the safe replacements.</p>
+<div data-widget="classify" data-id="m07-protocols"></div>
+
+<h3 id="mission-2-name-that-flood">Mission 2 · Name that flood<a class="headerlink" href="#mission-2-name-that-flood" title="Permanent link">&para;</a></h3>
+<p>Match each clue to the DoS technique it describes.</p>
+<div data-widget="classify" data-id="m07-dos-match"></div>
+
+<h3 id="mission-3-which-family">Mission 3 · Which family?<a class="headerlink" href="#mission-3-which-family" title="Permanent link">&para;</a></h3>
+<p>Sniffing, DoS or hijacking? Sort the tools and ideas.</p>
+<div data-widget="classify" data-id="m07-family"></div>
+
+<h3 id="mission-4-the-sniffers-game-plan">Mission 4 · The sniffer's game plan<a class="headerlink" href="#mission-4-the-sniffers-game-plan" title="Permanent link">&para;</a></h3>
+<div data-widget="order" data-id="m07-sniffer-steps"></div>
+
+<h3 id="mission-5-arp-spoofing-in-four-moves">Mission 5 · ARP spoofing in four moves<a class="headerlink" href="#mission-5-arp-spoofing-in-four-moves" title="Permanent link">&para;</a></h3>
+<div data-widget="order" data-id="m07-arp-steps"></div>
+
+<h3 id="mission-6-three-phases-of-a-hijack">Mission 6 · Three phases of a hijack<a class="headerlink" href="#mission-6-three-phases-of-a-hijack" title="Permanent link">&para;</a></h3>
+<div data-widget="order" data-id="m07-hijack-phases"></div>
+
+<h3 id="mission-7-the-cafe-wi-fi-incident">Mission 7 · The Café Wi-Fi Incident<a class="headerlink" href="#mission-7-the-cafe-wi-fi-incident" title="Permanent link">&para;</a></h3>
+<p>You are Dina, junior analyst at PT Nusantara Retail. Make the calls and keep the network standing.</p>
+<div data-widget="scenario" data-id="m07-scenario"></div>
+
+<h2 id="boss-fight">👾 Boss fight<a class="headerlink" href="#boss-fight" title="Permanent link">&para;</a></h2>
+<p><em>"I see every packet. I hear every password. Come closer, little cleartext..."</em> — <strong>The Packet Phantom</strong> 👻</p>
+<div data-widget="quiz" data-id="m07-quiz"></div>
+
+<h2 id="field-notes">📝 Field notes<a class="headerlink" href="#field-notes" title="Permanent link">&para;</a></h2>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Explain in your own words why a switch alone is not a full defence against sniffing.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Which three controls would you deploy first against a SYN flood against your campus portal, and why?</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Why does generating a fresh session ID after login defeat session fixation?</li>
+</ul>
+<p><strong>Key terms:</strong> <a href="../../glossary/">Flashcards</a></p>
+
+
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../m06/" class="md-footer__link md-footer__link--prev" aria-label="Previous: 06 · Social Engineering">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                06 · Social Engineering
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../m08/" class="md-footer__link md-footer__link--next" aria-label="Next: 08 · Web App Attacks">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                08 · Web App Attacks
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Learning companion for EHE v2. Built for authorized, educational use only.
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["announce.dismiss","content.code.annotate","content.code.copy","content.tabs.link","content.tooltips","navigation.instant","navigation.instant.prefetch","navigation.tracking","navigation.top","navigation.footer","navigation.indexes","navigation.sections","search.highlight","search.suggest","toc.follow"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.6e080b7b.min.js"></script>
+      
+      
+        <script src="../../assets/ehe/core.js"></script>
+      
+        <script src="../../assets/ehe/hash.js"></script>
+      
+        <script src="../../assets/ehe/widgets.js"></script>
+      
+        <script src="../../assets/ehe/sims-m01.js"></script>
+      
+        <script src="../../assets/ehe/sims-m03.js"></script>
+      
+        <script src="../../assets/ehe/sims-m04.js"></script>
+      
+        <script src="../../assets/ehe/sims-m05-06.js"></script>
+      
+        <script src="../../assets/ehe/sims-m07-08.js"></script>
+      
+        <script src="../../assets/ehe/sims-m09-11.js"></script>
+      
+        <script src="../../assets/ehe/data/m01.js"></script>
+      
+        <script src="../../assets/ehe/data/m02.js"></script>
+      
+        <script src="../../assets/ehe/data/m03.js"></script>
+      
+        <script src="../../assets/ehe/data/m04.js"></script>
+      
+        <script src="../../assets/ehe/data/m05.js"></script>
+      
+        <script src="../../assets/ehe/data/m06.js"></script>
+      
+        <script src="../../assets/ehe/data/m07.js"></script>
+      
+        <script src="../../assets/ehe/data/m08.js"></script>
+      
+        <script src="../../assets/ehe/data/m09.js"></script>
+      
+        <script src="../../assets/ehe/data/m10.js"></script>
+      
+        <script src="../../assets/ehe/data/m11.js"></script>
+      
+        <script src="../../assets/ehe/data/m12.js"></script>
+      
+        <script src="../../assets/ehe/pages.js"></script>
+      
+    
+  </body>
+</html>

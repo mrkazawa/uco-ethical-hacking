@@ -1,0 +1,2225 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A playful, hands-on companion to Ethical Hacking Essentials v2 — simulations, labs and boss fights. Universitas Ciputra.">
+      
+      
+        <meta name="author" content="Yustus Eko Oktian">
+      
+      
+        <link rel="canonical" href="http://localhost:8080/modules/m06/">
+      
+      
+      
+      
+        <link rel="prev" href="../m05/">
+      
+      
+        <link rel="next" href="../m07/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="zensical-0.1.6">
+    
+    
+      
+        <title>06 · Social Engineering - EHE Cyber Range</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.66234c7e.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/ehe/ehe.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="green" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="EHE Cyber Range" class="md-header__button md-logo" aria-label="EHE Cyber Range" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 1 3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5zm0 6c1.4 0 2.8 1.1 2.8 2.5V11c.6 0 1.2.6 1.2 1.3v3.5c0 .6-.6 1.2-1.3 1.2H9.2c-.6 0-1.2-.6-1.2-1.3v-3.5c0-.6.6-1.2 1.2-1.2V9.5C9.2 8.1 10.6 7 12 7m0 1.2c-.8 0-1.5.5-1.5 1.3V11h3V9.5c0-.8-.7-1.3-1.5-1.3"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            EHE Cyber Range
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              06 · Social Engineering
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="green" data-md-color-accent="teal"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="green" data-md-color-accent="teal"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="EHE Cyber Range" class="md-nav__button md-logo" aria-label="EHE Cyber Range" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 1 3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5zm0 6c1.4 0 2.8 1.1 2.8 2.5V11c.6 0 1.2.6 1.2 1.3v3.5c0 .6-.6 1.2-1.3 1.2H9.2c-.6 0-1.2-.6-1.2-1.3v-3.5c0-.6.6-1.2 1.2-1.2V9.5C9.2 8.1 10.6 7 12 7m0 1.2c-.8 0-1.5.5-1.5 1.3V11h3V9.5c0-.8-.7-1.3-1.5-1.3"/></svg>
+
+    </a>
+    EHE Cyber Range
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Start here
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../rules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  How to play & the rules
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Modules
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Modules
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../m01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  01 · Information Security
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../m02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  02 · Ethical Hacking Basics
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../m03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  03 · Malware
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../m04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  04 · Hacking Phases
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../m05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  05 · Password Cracking
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  06 · Social Engineering
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  06 · Social Engineering
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#briefing" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🎬 Briefing
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🎬 Briefing">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#why-people-are-the-weak-spot" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🧠 Why people are the weak spot
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#favourite-targets" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🎯 Favourite targets
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#impact" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        💥 Impact
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#why-companies-are-vulnerable" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🕳️ Why companies are vulnerable
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#human-based-tricks" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🗣️ Human-based tricks
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🗣️ Human-based tricks">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#impersonation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🎭 Impersonation
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vishing" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        ☎️ Vishing
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-rest-of-the-toolbox" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🧰 The rest of the toolbox
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#computer-based-tricks" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        💻 Computer-based tricks
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mobile-based-tricks" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        📱 Mobile-based tricks
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#insiders-and-identity-theft" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🧑‍💼 Insiders and identity theft
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#countermeasures" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🛡️ Countermeasures
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🛡️ Countermeasures">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-12-phishing-red-flags" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🚩 The 12 phishing red flags
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#labs" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🧪 Labs
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🧪 Labs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#lab-61-phishing-inbox-triage" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Lab 6.1 · Phishing Inbox Triage
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#missions" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🎯 Missions
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🎯 Missions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mission-1-human-computer-or-mobile" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🧠 Mission 1: Human, computer or mobile?
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mission-2-which-kind-of-phish" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🎣 Mission 2: Which kind of phish?
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mission-3-spot-the-trick" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🪤 Mission 3: Spot the trick
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mission-4-red-flag-or-smart-move" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🚩 Mission 4: Red flag or smart move?
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mission-5-the-phishing-kill-path" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🎣 Mission 5: The phishing kill path
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mission-6-reverse-social-engineering" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🔄 Mission 6: Reverse social engineering
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mission-7-the-defense-strategy" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🛡️ Mission 7: The defense strategy
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mission-8-a-day-at-pt-nusantara-retail" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🏬 Mission 8: A day at PT Nusantara Retail
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#boss-fight" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        👾 Boss fight
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#field-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        📝 Field notes
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../m07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  07 · Network Attacks
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../m08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  08 · Web App Attacks
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../m09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  09 · Wireless Attacks
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../m10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  10 · Mobile, IoT & OT
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../m11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  11 · Cloud & Containers
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../m12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  12 · Penetration Testing
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Flashcards
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ctf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Flag Board (in-browser)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../handouts/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  CTF Lab Handouts
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  CTF Lab Handouts
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../handouts/setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Docker lab setup & rules
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../handouts/docker-syslab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Docker system-hacking lab (easy)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../handouts/vm-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VM lab setup (Kali + Metasploitable)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../handouts/set-a-recon/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Set A · Recon
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../handouts/set-b-passwords/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Set B · Passwords & people
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../handouts/set-c-network/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Set C · Network
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../handouts/set-d-web/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Set D · Web application
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../handouts/set-e-cloud-response/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Set E · Cloud, containers & response
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../handouts/set-f-system-hacking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Set F · System hacking (VM)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../profile/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Agent profile
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#briefing" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🎬 Briefing
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🎬 Briefing">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#why-people-are-the-weak-spot" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🧠 Why people are the weak spot
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#favourite-targets" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🎯 Favourite targets
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#impact" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        💥 Impact
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#why-companies-are-vulnerable" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🕳️ Why companies are vulnerable
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#human-based-tricks" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🗣️ Human-based tricks
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🗣️ Human-based tricks">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#impersonation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🎭 Impersonation
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vishing" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        ☎️ Vishing
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-rest-of-the-toolbox" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🧰 The rest of the toolbox
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#computer-based-tricks" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        💻 Computer-based tricks
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mobile-based-tricks" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        📱 Mobile-based tricks
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#insiders-and-identity-theft" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🧑‍💼 Insiders and identity theft
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#countermeasures" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🛡️ Countermeasures
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🛡️ Countermeasures">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-12-phishing-red-flags" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🚩 The 12 phishing red flags
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#labs" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🧪 Labs
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🧪 Labs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#lab-61-phishing-inbox-triage" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Lab 6.1 · Phishing Inbox Triage
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#missions" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🎯 Missions
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🎯 Missions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mission-1-human-computer-or-mobile" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🧠 Mission 1: Human, computer or mobile?
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mission-2-which-kind-of-phish" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🎣 Mission 2: Which kind of phish?
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mission-3-spot-the-trick" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🪤 Mission 3: Spot the trick
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mission-4-red-flag-or-smart-move" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🚩 Mission 4: Red flag or smart move?
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mission-5-the-phishing-kill-path" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🎣 Mission 5: The phishing kill path
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mission-6-reverse-social-engineering" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🔄 Mission 6: Reverse social engineering
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mission-7-the-defense-strategy" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🛡️ Mission 7: The defense strategy
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mission-8-a-day-at-pt-nusantara-retail" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🏬 Mission 8: A day at PT Nusantara Retail
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#boss-fight" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        👾 Boss fight
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#field-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        📝 Field notes
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+
+<h1 id="module-06-social-engineering-techniques-and-countermeasures">🎭 Module 06 · Social Engineering Techniques and Countermeasures<a class="headerlink" href="#module-06-social-engineering-techniques-and-countermeasures" title="Permanent link">&para;</a></h1>
+<div class="ehe-hero">
+<p><strong>Mission brief.</strong> The strongest firewall in the world cannot stop a friendly voice on the phone saying, "Hi, it's Mike from tech support!" This module is about hacking the human: the smooth talkers, the fake emails, the USB drive in the elevator. You will learn the tricks, then train your instincts to catch them. Your mission starts at the help desk of PT Nusantara Retail, where four strangers want something they should not have.</p>
+<div class="ehe-chips"><span>⏱ ~60 min</span><span>🎮 14 activities</span><span>🏆 up to ~800 XP</span><span>📖 Book: Module 06</span></div>
+</div>
+<h2 id="briefing">🎬 Briefing<a class="headerlink" href="#briefing" title="Permanent link">&para;</a></h2>
+<h3 id="why-people-are-the-weak-spot">🧠 Why people are the weak spot<a class="headerlink" href="#why-people-are-the-weak-spot" title="Permanent link">&para;</a></h3>
+<p>Social engineering is the <strong>psychological manipulation of people</strong> into performing actions or divulging confidential information (the OWASP definition the book uses). It targets human psychology instead of technical flaws. Attackers play on <strong>fear, curiosity and greed</strong>, plus trust and helpfulness.</p>
+<div class="ehe-grid">
+<div class="ehe-tile">
+<h3 id="favourite-targets">🎯 Favourite targets<a class="headerlink" href="#favourite-targets" title="Permanent link">&para;</a></h3>
+<p>Receptionists and help desk, technical support, system administrators, users and clients, vendors, senior executives, interns and new employees.</p>
+</div>
+<div class="ehe-tile">
+<h3 id="impact">💥 Impact<a class="headerlink" href="#impact" title="Permanent link">&para;</a></h3>
+<p>Economic losses, damaged goodwill, loss of privacy, regulatory penalties, even temporary or permanent closure.</p>
+</div>
+<div class="ehe-tile">
+<h3 id="why-companies-are-vulnerable">🕳️ Why companies are vulnerable<a class="headerlink" href="#why-companies-are-vulnerable" title="Permanent link">&para;</a></h3>
+<p>Insufficient training, unregulated access to information, geographically dispersed units, lack of security policies.</p>
+</div>
+</div>
+<div class="admonition quote">
+<p class="admonition-title">No silver bullet</p>
+<p>There is no single mechanism that gives full protection. The best defence is <strong>education</strong> plus sustained vigilance.</p>
+</div>
+<h3 id="human-based-tricks">🗣️ Human-based tricks<a class="headerlink" href="#human-based-tricks" title="Permanent link">&para;</a></h3>
+<h4 id="impersonation">🎭 Impersonation<a class="headerlink" href="#impersonation" title="Permanent link">&para;</a></h4>
+<p>The attacker pretends to be someone legitimate: courier, janitor, client, technician, a repairman who may plant a snooping device. Five flavours: a legitimate end user (exploits <strong>reciprocation</strong>), an important user (authority and intimidation), tech support, an internal employee/client/vendor, and a repairman.</p>
+<h4 id="vishing">☎️ Vishing<a class="headerlink" href="#vishing" title="Permanent link">&para;</a></h4>
+<p>Voice phishing using VoIP, <strong>caller ID spoofing</strong> and pre-recorded messages. Four tricks:</p>
+<ol>
+<li>Abusing the over-helpfulness of the help desk</li>
+<li>Third-party authorization ("Mr. XYZ authorised it before his vacation")</li>
+<li>Tech support ("Mike from tech support")</li>
+<li><strong>Trusted authority figure</strong>, which the book calls the most effective: fire marshal, auditor, director</li>
+</ol>
+<div class="admonition example">
+<p class="admonition-title">From the book</p>
+<p>A speaker at a hacker meeting calls a coffee shop, asks if their broadband works, and ends up with the employee reading out the credit card number from the last transaction.</p>
+</div>
+<h4 id="the-rest-of-the-toolbox">🧰 The rest of the toolbox<a class="headerlink" href="#the-rest-of-the-toolbox" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Technique</th>
+<th>One-liner</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Eavesdropping</td>
+<td>Listening to calls, email or IM without permission</td>
+</tr>
+<tr>
+<td>Shoulder surfing</td>
+<td>Looking over a shoulder (maybe with binoculars or a tiny camera)</td>
+</tr>
+<tr>
+<td>Dumpster diving</td>
+<td>Phone lists, org charts, memos, calendars, printed passwords in the trash</td>
+</tr>
+<tr>
+<td>Reverse social engineering</td>
+<td>Sabotage, then marketing, then support: the victim comes to you</td>
+</tr>
+<tr>
+<td>Piggybacking</td>
+<td>Enter <strong>with</strong> the authorized person's consent</td>
+</tr>
+<tr>
+<td>Tailgating</td>
+<td>Enter <strong>without</strong> consent</td>
+</tr>
+<tr>
+<td>Pretexting</td>
+<td>A detailed, credible made-up scenario</td>
+</tr>
+<tr>
+<td>Baiting</td>
+<td>Something alluring, such as a labelled USB drive</td>
+</tr>
+<tr>
+<td>Quid pro quo</td>
+<td>"Something for something": fake help for access</td>
+</tr>
+<tr>
+<td>BEC</td>
+<td>CEO fraud, invoice manipulation, lawyer impersonation, data theft, account compromise</td>
+</tr>
+<tr>
+<td>Bait and switching</td>
+<td>Too-good-to-be-true offer, then malicious content</td>
+</tr>
+<tr>
+<td>Elicitation</td>
+<td>Casual conversation that extracts information</td>
+</tr>
+</tbody>
+</table>
+<h3 id="computer-based-tricks">💻 Computer-based tricks<a class="headerlink" href="#computer-based-tricks" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Fake <strong>pop-ups</strong>, <strong>hoax emails</strong>, <strong>chain letters</strong>, IM scams.</li>
+<li><strong>Scareware</strong>: fake infection alerts that look like they come from an antivirus company.</li>
+<li><strong>Watering hole</strong>: compromise a site that the target regularly visits.</li>
+<li><strong>Voice cloning</strong> and <strong>deepfakes</strong>: AI that copies a voice or face (the book mentions CNNs and GANs for deepfakes).</li>
+<li><strong>Phishing</strong> and its family: <strong>spear phishing</strong> (one person or small group), <strong>whaling</strong> (executives), <strong>pharming</strong> ("phishing without a lure": DNS cache poisoning or host file changes) and <strong>spimming</strong> (spam over instant messaging).</li>
+</ul>
+<div data-widget="flow" data-id="m06-phish-path"></div>
+
+<div data-widget="flow" data-id="m06-pharming"></div>
+
+<div data-widget="flow" data-id="m06-waterhole"></div>
+
+<h3 id="mobile-based-tricks">📱 Mobile-based tricks<a class="headerlink" href="#mobile-based-tricks" title="Permanent link">&para;</a></h3>
+<p>Malicious apps, <strong>repackaged</strong> legitimate apps, <strong>fake security apps</strong> (a pop-up on your PC asks you to install an app to receive a "security message", and the attacker steals your credentials and the SMS second authentication), and <strong>SMiShing</strong>.</p>
+<div data-widget="flow" data-id="m06-smishing"></div>
+
+<h3 id="insiders-and-identity-theft">🧑‍💼 Insiders and identity theft<a class="headerlink" href="#insiders-and-identity-theft" title="Permanent link">&para;</a></h3>
+<p>An <strong>insider</strong> is a trusted person with access. Insider attacks are easy to launch and hard to detect. The five types: <strong>malicious, negligent, professional</strong> (the most harmful: sells to competitors or the black market), <strong>compromised</strong> (an outsider compromised the insider) and <strong>accidental</strong> (such as a mistyped email address). One example: a disgruntled employee hides secrets in pictures with <strong>steganography</strong> and emails them out.</p>
+<p><strong>Identity theft</strong> is illegally using someone's identification (the <strong>Identity Theft and Assumption Deterrence Act of 1998</strong>). Types include child, criminal, financial, driver's license ("easiest"), insurance, medical ("most dangerous"), tax, identity cloning and concealment, synthetic ("most sophisticated", mixing info from different victims) and Social Security.</p>
+<h3 id="countermeasures">🛡️ Countermeasures<a class="headerlink" href="#countermeasures" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Policies and training</strong> with signed acknowledgement and defined consequences. The three-step strategy: <strong>social engineering campaign, gap analysis, remediation</strong>.</li>
+<li><strong>Password policy</strong>: change regularly, minimum 6-8 complex characters, avoid guessable answers, no sharing, no writing down, lock the screen when leaving.</li>
+<li><strong>Physical security</strong>: ID cards and uniforms, escort visitors, restrict access, shredders and burn bins, guards, alarms, cameras, secure disposal (overwrite with 0s, 1s and random characters).</li>
+<li><strong>Insiders</strong>: separation and rotation of duties, <strong>least privilege</strong>, logging and auditing, background checks, deactivating credentials of terminated employees at once.</li>
+<li><strong>Identity theft</strong>: shred documents, review statements, never give personal info over the phone, use two-factor authentication.</li>
+</ul>
+<h4 id="the-12-phishing-red-flags">🚩 The 12 phishing red flags<a class="headerlink" href="#the-12-phishing-red-flags" title="Permanent link">&para;</a></h4>
+<ol>
+<li>Unexpected attachments (especially executables)</li>
+<li>Unusual formats (<code>.pdf.exe</code>, <code>.docx.vbs</code>)</li>
+<li>Email ID variations</li>
+<li>Incorrect organization name</li>
+<li>Generic greetings ("Dear user")</li>
+<li>Urgency tactics</li>
+<li>Incomplete signature</li>
+<li>Mismatched links</li>
+<li>Bank imitation</li>
+<li>Charity donation requests</li>
+<li>Misspellings and odd punctuation</li>
+<li>Requests for personal information</li>
+</ol>
+<div class="admonition tip">
+<p class="admonition-title">What to do</p>
+<p>Hover over the <strong>From</strong> name to see the real domain. Hover over a link and check <strong>https</strong>. Better yet, open a new window and type the address yourself. Never give information.</p>
+</div>
+<p>Tools on the defender's side: <strong>Netcraft</strong> toolbar, <strong>PhishTank</strong>, and <strong>OhPhish</strong> for simulated phishing campaigns. On the attacker's side (for tests): <strong>SET</strong>, ShellPhish, Gophish, King Phisher and others.</p>
+<details class="question">
+<summary>Think about it</summary>
+<p>Why is "the boss will fire me" such a powerful line against a help desk? Which of fear, curiosity and greed is it playing on?</p>
+</details>
+<h2 id="labs">🧪 Labs<a class="headerlink" href="#labs" title="Permanent link">&para;</a></h2>
+<blockquote>
+<p>🔒 Everything here is simulated in your browser. The real techniques are only legal with <strong>written authorization</strong>, and phishing simulations must be agreed with the organization.</p>
+</blockquote>
+<h3 id="lab-61-phishing-inbox-triage">Lab 6.1 · Phishing Inbox Triage<a class="headerlink" href="#lab-61-phishing-inbox-triage" title="Permanent link">&para;</a></h3>
+<p>Ten emails, one shift. Inspect the sender, links and headers. Report the phishing ones and keep the legit ones. Your score uses the book's phishing indicators.</p>
+<div data-widget="phishbox" data-id="m06-inbox"></div>
+
+<details class="success">
+<summary>Debrief</summary>
+<ul>
+<li>The tell-tale signs: odd sender domain, generic greeting, urgency, mismatched links, suspicious attachments, requests for personal info.</li>
+<li>Do not forget the false positives: reporting a legit email too wastes the security team's time.</li>
+<li>Countermeasures: hover before clicking, type addresses yourself, use anti-phishing toolbars, and run simulation campaigns like OhPhish.</li>
+</ul>
+</details>
+<h2 id="missions">🎯 Missions<a class="headerlink" href="#missions" title="Permanent link">&para;</a></h2>
+<h3 id="mission-1-human-computer-or-mobile">🧠 Mission 1: Human, computer or mobile?<a class="headerlink" href="#mission-1-human-computer-or-mobile" title="Permanent link">&para;</a></h3>
+<div data-widget="classify" data-id="m06-technique-class"></div>
+
+<h3 id="mission-2-which-kind-of-phish">🎣 Mission 2: Which kind of phish?<a class="headerlink" href="#mission-2-which-kind-of-phish" title="Permanent link">&para;</a></h3>
+<div data-widget="classify" data-id="m06-phish-class"></div>
+
+<h3 id="mission-3-spot-the-trick">🪤 Mission 3: Spot the trick<a class="headerlink" href="#mission-3-spot-the-trick" title="Permanent link">&para;</a></h3>
+<p>Piggybacking, tailgating, baiting, quid pro quo or pretexting?</p>
+<div data-widget="classify" data-id="m06-lure-class"></div>
+
+<h3 id="mission-4-red-flag-or-smart-move">🚩 Mission 4: Red flag or smart move?<a class="headerlink" href="#mission-4-red-flag-or-smart-move" title="Permanent link">&para;</a></h3>
+<div data-widget="classify" data-id="m06-redflag-class"></div>
+
+<h3 id="mission-5-the-phishing-kill-path">🎣 Mission 5: The phishing kill path<a class="headerlink" href="#mission-5-the-phishing-kill-path" title="Permanent link">&para;</a></h3>
+<div data-widget="order" data-id="m06-phish-order"></div>
+
+<h3 id="mission-6-reverse-social-engineering">🔄 Mission 6: Reverse social engineering<a class="headerlink" href="#mission-6-reverse-social-engineering" title="Permanent link">&para;</a></h3>
+<div data-widget="order" data-id="m06-reverse-order"></div>
+
+<h3 id="mission-7-the-defense-strategy">🛡️ Mission 7: The defense strategy<a class="headerlink" href="#mission-7-the-defense-strategy" title="Permanent link">&para;</a></h3>
+<div data-widget="order" data-id="m06-defense-order"></div>
+
+<h3 id="mission-8-a-day-at-pt-nusantara-retail">🏬 Mission 8: A day at PT Nusantara Retail<a class="headerlink" href="#mission-8-a-day-at-pt-nusantara-retail" title="Permanent link">&para;</a></h3>
+<p>Four strangers, four chances to be fooled. Stay sharp, Wulan.</p>
+<div data-widget="scenario" data-id="m06-scenario"></div>
+
+<h2 id="boss-fight">👾 Boss fight<a class="headerlink" href="#boss-fight" title="Permanent link">&para;</a></h2>
+<blockquote>
+<p>"Trust me, I'm from IT. Just give me a tiny little password..." — <strong>Madame Pretext</strong> 🎭</p>
+</blockquote>
+<div data-widget="quiz" data-id="m06-quiz"></div>
+
+<h2 id="field-notes">📝 Field notes<a class="headerlink" href="#field-notes" title="Permanent link">&para;</a></h2>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Think of the last unexpected message you received (SMS, email, DM). Which of the 12 red flags did it show?</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Which of fear, curiosity or greed would work best on you, and what rule could protect you from it?</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Your campus has an open door and a friendly stranger without a badge. Do you hold it or not? Write what you would say.</li>
+</ul>
+<p><strong>Key terms:</strong> review them in the <a href="../../glossary/">Flashcards</a>.</p>
+
+
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../m05/" class="md-footer__link md-footer__link--prev" aria-label="Previous: 05 · Password Cracking">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                05 · Password Cracking
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../m07/" class="md-footer__link md-footer__link--next" aria-label="Next: 07 · Network Attacks">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                07 · Network Attacks
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Learning companion for EHE v2. Built for authorized, educational use only.
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["announce.dismiss","content.code.annotate","content.code.copy","content.tabs.link","content.tooltips","navigation.instant","navigation.instant.prefetch","navigation.tracking","navigation.top","navigation.footer","navigation.indexes","navigation.sections","search.highlight","search.suggest","toc.follow"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.6e080b7b.min.js"></script>
+      
+      
+        <script src="../../assets/ehe/core.js"></script>
+      
+        <script src="../../assets/ehe/hash.js"></script>
+      
+        <script src="../../assets/ehe/widgets.js"></script>
+      
+        <script src="../../assets/ehe/sims-m01.js"></script>
+      
+        <script src="../../assets/ehe/sims-m03.js"></script>
+      
+        <script src="../../assets/ehe/sims-m04.js"></script>
+      
+        <script src="../../assets/ehe/sims-m05-06.js"></script>
+      
+        <script src="../../assets/ehe/sims-m07-08.js"></script>
+      
+        <script src="../../assets/ehe/sims-m09-11.js"></script>
+      
+        <script src="../../assets/ehe/data/m01.js"></script>
+      
+        <script src="../../assets/ehe/data/m02.js"></script>
+      
+        <script src="../../assets/ehe/data/m03.js"></script>
+      
+        <script src="../../assets/ehe/data/m04.js"></script>
+      
+        <script src="../../assets/ehe/data/m05.js"></script>
+      
+        <script src="../../assets/ehe/data/m06.js"></script>
+      
+        <script src="../../assets/ehe/data/m07.js"></script>
+      
+        <script src="../../assets/ehe/data/m08.js"></script>
+      
+        <script src="../../assets/ehe/data/m09.js"></script>
+      
+        <script src="../../assets/ehe/data/m10.js"></script>
+      
+        <script src="../../assets/ehe/data/m11.js"></script>
+      
+        <script src="../../assets/ehe/data/m12.js"></script>
+      
+        <script src="../../assets/ehe/pages.js"></script>
+      
+    
+  </body>
+</html>

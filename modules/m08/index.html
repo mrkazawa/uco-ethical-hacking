@@ -1,0 +1,2180 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A playful, hands-on companion to Ethical Hacking Essentials v2 — simulations, labs and boss fights. Universitas Ciputra.">
+      
+      
+        <meta name="author" content="Yustus Eko Oktian">
+      
+      
+        <link rel="canonical" href="http://localhost:8080/modules/m08/">
+      
+      
+      
+      
+        <link rel="prev" href="../m07/">
+      
+      
+        <link rel="next" href="../m09/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="zensical-0.1.6">
+    
+    
+      
+        <title>08 · Web Application Attacks - EHE Cyber Range</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.66234c7e.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/ehe/ehe.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="green" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="EHE Cyber Range" class="md-header__button md-logo" aria-label="EHE Cyber Range" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 1 3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5zm0 6c1.4 0 2.8 1.1 2.8 2.5V11c.6 0 1.2.6 1.2 1.3v3.5c0 .6-.6 1.2-1.3 1.2H9.2c-.6 0-1.2-.6-1.2-1.3v-3.5c0-.6.6-1.2 1.2-1.2V9.5C9.2 8.1 10.6 7 12 7m0 1.2c-.8 0-1.5.5-1.5 1.3V11h3V9.5c0-.8-.7-1.3-1.5-1.3"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            EHE Cyber Range
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              08 · Web Application Attacks
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="green" data-md-color-accent="teal"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="green" data-md-color-accent="teal"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="EHE Cyber Range" class="md-nav__button md-logo" aria-label="EHE Cyber Range" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 1 3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5zm0 6c1.4 0 2.8 1.1 2.8 2.5V11c.6 0 1.2.6 1.2 1.3v3.5c0 .6-.6 1.2-1.3 1.2H9.2c-.6 0-1.2-.6-1.2-1.3v-3.5c0-.6.6-1.2 1.2-1.2V9.5C9.2 8.1 10.6 7 12 7m0 1.2c-.8 0-1.5.5-1.5 1.3V11h3V9.5c0-.8-.7-1.3-1.5-1.3"/></svg>
+
+    </a>
+    EHE Cyber Range
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Start here
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../rules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  How to play & the rules
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Modules
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Modules
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../m01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  01 · Information Security
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../m02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  02 · Ethical Hacking Basics
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../m03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  03 · Malware
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../m04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  04 · Hacking Phases
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../m05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  05 · Password Cracking
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../m06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  06 · Social Engineering
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../m07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  07 · Network Attacks
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  08 · Web App Attacks
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  08 · Web App Attacks
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#briefing" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🎬 Briefing
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🎬 Briefing">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#web-servers-the-front-desk" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🖥️ Web servers: the front desk
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#document-root" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        📂 Document root
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#server-root" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🏠 Server root
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#virtual-hosting" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🏢 Virtual hosting
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#web-proxy" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🎭 Web proxy
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#web-applications-the-layered-cake" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🧅 Web applications: the layered cake
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#owasp-top-10-2021-in-speed-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🔟 OWASP Top 10 (2021) in speed mode
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sql-injection-when-input-becomes-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        💉 SQL injection: when input becomes code
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#in-band" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        📡 In-band
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#blind" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🙈 Blind
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#out-of-band" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        📮 Out-of-band
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#labs" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🧪 Labs
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🧪 Labs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#lab-81-sql-injection-playground" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Lab 8.1 · SQL injection playground
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lab-82-cross-site-scripting-guestbook" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Lab 8.2 · Cross-site scripting guestbook
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lab-83-directory-traversal" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Lab 8.3 · Directory traversal
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#missions" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🎯 Missions
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🎯 Missions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mission-1-owasp-detective" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Mission 1 · OWASP detective
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mission-2-sql-injection-family-tree" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Mission 2 · SQL injection family tree
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mission-3-password-cracking-techniques" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Mission 3 · Password cracking techniques
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mission-4-life-of-a-dynamic-web-request" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Mission 4 · Life of a dynamic web request
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mission-5-union-sqli-step-by-step" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Mission 5 · UNION SQLi step by step
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mission-6-rescue-toko-kopi-online" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Mission 6 · Rescue Toko Kopi Online
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#boss-fight" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        👾 Boss fight
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#field-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        📝 Field notes
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../m09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  09 · Wireless Attacks
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../m10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  10 · Mobile, IoT & OT
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../m11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  11 · Cloud & Containers
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../m12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  12 · Penetration Testing
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Flashcards
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ctf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Flag Board (in-browser)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../handouts/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  CTF Lab Handouts
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  CTF Lab Handouts
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../handouts/setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Docker lab setup & rules
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../handouts/docker-syslab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Docker system-hacking lab (easy)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../handouts/vm-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VM lab setup (Kali + Metasploitable)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../handouts/set-a-recon/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Set A · Recon
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../handouts/set-b-passwords/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Set B · Passwords & people
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../handouts/set-c-network/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Set C · Network
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../handouts/set-d-web/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Set D · Web application
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../handouts/set-e-cloud-response/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Set E · Cloud, containers & response
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../handouts/set-f-system-hacking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Set F · System hacking (VM)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../profile/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Agent profile
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#briefing" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🎬 Briefing
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🎬 Briefing">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#web-servers-the-front-desk" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🖥️ Web servers: the front desk
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#document-root" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        📂 Document root
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#server-root" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🏠 Server root
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#virtual-hosting" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🏢 Virtual hosting
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#web-proxy" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🎭 Web proxy
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#web-applications-the-layered-cake" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🧅 Web applications: the layered cake
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#owasp-top-10-2021-in-speed-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🔟 OWASP Top 10 (2021) in speed mode
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sql-injection-when-input-becomes-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        💉 SQL injection: when input becomes code
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#in-band" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        📡 In-band
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#blind" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🙈 Blind
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#out-of-band" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        📮 Out-of-band
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#labs" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🧪 Labs
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🧪 Labs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#lab-81-sql-injection-playground" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Lab 8.1 · SQL injection playground
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lab-82-cross-site-scripting-guestbook" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Lab 8.2 · Cross-site scripting guestbook
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lab-83-directory-traversal" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Lab 8.3 · Directory traversal
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#missions" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🎯 Missions
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🎯 Missions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mission-1-owasp-detective" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Mission 1 · OWASP detective
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mission-2-sql-injection-family-tree" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Mission 2 · SQL injection family tree
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mission-3-password-cracking-techniques" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Mission 3 · Password cracking techniques
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mission-4-life-of-a-dynamic-web-request" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Mission 4 · Life of a dynamic web request
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mission-5-union-sqli-step-by-step" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Mission 5 · UNION SQLi step by step
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mission-6-rescue-toko-kopi-online" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Mission 6 · Rescue Toko Kopi Online
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#boss-fight" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        👾 Boss fight
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#field-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        📝 Field notes
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+
+<h1 id="module-08-web-application-attacks-and-countermeasures">🕸️ Module 08 · Web Application Attacks and Countermeasures<a class="headerlink" href="#module-08-web-application-attacks-and-countermeasures" title="Permanent link">&para;</a></h1>
+<div class="ehe-hero">
+<p><strong>Mission brief.</strong> Firewalls and IDS made the front door of the network hard to kick in, so attackers walk around to the side entrance: the website. Today you meet the server that hosts it, the application that runs on it, and the database behind it, and you learn where each one leaks.</p>
+<div class="ehe-chips"><span>⏱ ~60 min</span><span>🎮 14 activities</span><span>🏆 700+ XP</span><span>📖 Book: Module 08</span></div>
+</div>
+<h2 id="briefing">🎬 Briefing<a class="headerlink" href="#briefing" title="Permanent link">&para;</a></h2>
+<h3 id="web-servers-the-front-desk">🖥️ Web servers: the front desk<a class="headerlink" href="#web-servers-the-front-desk" title="Permanent link">&para;</a></h3>
+<p>A web server stores, processes and delivers pages over <strong>HTTP/HTTPS</strong>. The browser asks; the server answers with the page or an error like <strong>404 Not Found</strong>. Popular examples: Apache, Microsoft IIS, Nginx, Tomcat.</p>
+<div class="ehe-grid">
+<div class="ehe-tile">
+<h3 id="document-root">📂 Document root<a class="headerlink" href="#document-root" title="Permanent link">&para;</a></h3>
+<p>The <em>public</em> folder. Book example: <code>/admin/web/certroot</code>, so a request for <code>/P-folio/index.html</code> maps to <code>/admin/web/certroot/P-folio/index.html</code>.</p>
+</div>
+<div class="ehe-tile">
+<h3 id="server-root">🏠 Server root<a class="headerlink" href="#server-root" title="Permanent link">&para;</a></h3>
+<p>The <em>internal</em> home with <code>conf</code>, <code>logs</code> and <code>cgi-bin</code> (plus bin, modules, temp).</p>
+</div>
+<div class="ehe-tile">
+<h3 id="virtual-hosting">🏢 Virtual hosting<a class="headerlink" href="#virtual-hosting" title="Permanent link">&para;</a></h3>
+<p><strong>Name-based</strong> (host header), <strong>IP-based</strong> (one IP per site), <strong>Port-based</strong> (same IP, different ports).</p>
+</div>
+<div class="ehe-tile">
+<h3 id="web-proxy">🎭 Web proxy<a class="headerlink" href="#web-proxy" title="Permanent link">&para;</a></h3>
+<p>Anonymity, bypassing IP blocking, caching, content filtering and load balancing.</p>
+</div>
+</div>
+<p><strong>Why are servers hackable?</strong> Not patching, the same admin credentials everywhere, default settings and accounts, unnecessary services, verbose error messages, outdated SSL/TLS, third-party plugins, weak authentication, no routine audits. Goals include stealing card details, joining a botnet, compromising databases, privilege escalation and data manipulation.</p>
+<table>
+<thead>
+<tr>
+<th>Attack</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🧭 <strong>DNS server hijacking</strong></td>
+<td>Domain mapping is changed to a rogue DNS server, so users land on a malicious site</td>
+</tr>
+<tr>
+<td>🖌️ <strong>Website defacement</strong></td>
+<td>Unauthorized changes to what a site shows (for example through SQL injection)</td>
+</tr>
+<tr>
+<td>🔧 <strong>Misconfiguration</strong></td>
+<td>Debug messages, default users, sample files, remote admin, default SSL certs (see <code>httpd.conf</code>, <code>php.ini</code>)</td>
+</tr>
+<tr>
+<td>🔑 <strong>SSH brute force</strong></td>
+<td>Scan for TCP port <strong>22</strong>, brute-force logins (Nmap and Ncrack), then tunnel malware through SSH</td>
+</tr>
+<tr>
+<td>🔓 <strong>Password cracking</strong></td>
+<td>Guessing (most common), dictionary, brute force, hybrid (most powerful). Tools: THC Hydra, Ncrack, RainbowCrack, Hashcat</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">Hardening highlights</p>
+<p>Restricted ACLs, remove unnecessary shares and ISAPI filters, protect logs, keep the database on a separate server, filter incoming requests, and <strong>never install IIS on a domain controller</strong>. Testing: Open Text <strong>Fortify WebInspect</strong> (DAST).</p>
+</div>
+<h3 id="web-applications-the-layered-cake">🧅 Web applications: the layered cake<a class="headerlink" href="#web-applications-the-layered-cake" title="Permanent link">&para;</a></h3>
+<p>The book describes <strong>three layers</strong>: the <strong>client/presentation</strong> layer, the <strong>business logic</strong> layer (web server logic plus application logic), and the <strong>database</strong> layer. A request travels through all three if the page is dynamic.</p>
+<div data-widget="flow" data-id="m08-request-flow"></div>
+
+<div class="admonition example">
+<p class="admonition-title">Web services in one breath</p>
+<p>Providers, requesters and a registry interact by <strong>Publish, Find, Bind</strong>. Standards: <strong>SOAP</strong> (strict XML), <strong>WSDL</strong> (describes a service), <strong>UDDI</strong> (directory), <strong>WS-Security</strong>. <strong>REST</strong> uses GET (retrieve), POST (create), PUT (update), DELETE (remove) and usually JSON.</p>
+</div>
+<h3 id="owasp-top-10-2021-in-speed-mode">🔟 OWASP Top 10 (2021) in speed mode<a class="headerlink" href="#owasp-top-10-2021-in-speed-mode" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Category</th>
+<th>Story in one line</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A01</strong></td>
+<td>Broken Access Control</td>
+<td>Force browsing to admin pages, tampering with JWTs, poor CORS</td>
+</tr>
+<tr>
+<td><strong>A02</strong></td>
+<td>Cryptographic Failure</td>
+<td>Cleartext HTTP, weak algorithms. Base64 is <em>encoding</em>, not encryption</td>
+</tr>
+<tr>
+<td><strong>A03</strong></td>
+<td>Injection</td>
+<td>SQL, command, LDAP injection and XSS</td>
+</tr>
+<tr>
+<td><strong>A04</strong></td>
+<td>Insecure Design</td>
+<td>No threat modeling; a design flaw (an open S3 bucket) rather than a coding bug</td>
+</tr>
+<tr>
+<td><strong>A05</strong></td>
+<td>Security Misconfiguration</td>
+<td>Open buckets, verbose errors, unvalidated inputs, parameter tampering</td>
+</tr>
+<tr>
+<td><strong>A06</strong></td>
+<td>Vulnerable and Outdated Components</td>
+<td>Attackers search Exploit Database, CXSecurity, Zero Day Initiative</td>
+</tr>
+<tr>
+<td><strong>A07</strong></td>
+<td>Identification and Authentication Failures</td>
+<td>Session IDs in the URL, weak password recovery, long timeouts</td>
+</tr>
+<tr>
+<td><strong>A08</strong></td>
+<td>Software and Data Integrity Failures</td>
+<td>Auto-updates without integrity checks, insecure deserialization</td>
+</tr>
+<tr>
+<td><strong>A09</strong></td>
+<td>Security Logging and Monitoring Failures</td>
+<td>Brute force goes unnoticed, logs get tampered with</td>
+</tr>
+<tr>
+<td><strong>A10</strong></td>
+<td>Server-Side Request Forgery</td>
+<td>The server fetches what the attacker tells it to</td>
+</tr>
+</tbody>
+</table>
+<details class="question">
+<summary>Think about it</summary>
+<p>The book's <strong>insecure</strong> crypto example uses a substitution cipher plus Base64; the <strong>secure</strong> one uses AES in CBC mode with a PBKDF2-derived key, a salt and a random IV. Why is "it looks scrambled" not the same as "it is encrypted"?</p>
+</details>
+<p><strong>Defences to remember:</strong> deny by default and least privilege (A01); <strong>AES-256 and RSA-2048</strong>, TLS with HSTS, avoid MD5, SHA-1 and PKCS v1/v1.5 (A02); <strong>parameterized queries</strong>, allow-lists, CSP, database firewall (A03); threat modeling and a secure development lifecycle (A04); disable unused services and default accounts, different credentials per environment (A05); component inventory and patching (A06); MFA, rate limiting, CAPTCHA, a passphrase of at least five random words (A07); digital signatures and <strong>SHA-256</strong> checksums (A08); real-time monitoring and append-only logs (A09); URL allow-lists, deny by default, WAF (A10).</p>
+<div data-widget="flow" data-id="m08-ssrf-flow"></div>
+
+<div data-widget="flow" data-id="m08-csrf-flow"></div>
+
+<h3 id="sql-injection-when-input-becomes-code">💉 SQL injection: when input becomes code<a class="headerlink" href="#sql-injection-when-input-becomes-code" title="Permanent link">&para;</a></h3>
+<p>SQLi exploits <strong>unsanitized input</strong>. The flaw is in the web application, not in the database or web server. Why it is critical: authentication bypass, authorization bypass, information disclosure, compromised data integrity and availability, and even remote code execution.</p>
+<div class="ehe-grid">
+<div class="ehe-tile">
+<h3 id="in-band">📡 In-band<a class="headerlink" href="#in-band" title="Permanent link">&para;</a></h3>
+<p>Same channel. <strong>Error-based</strong> (the error leaks data) and <strong>UNION-based</strong> (<code>ORDER BY n--</code> to count columns, then <code>UNION SELECT</code>).</p>
+</div>
+<div class="ehe-tile">
+<h3 id="blind">🙈 Blind<a class="headerlink" href="#blind" title="Permanent link">&para;</a></h3>
+<p>No visible output. <strong>Boolean</strong> (<code>and 1=1</code> vs <code>and 1=2</code>) and <strong>time-based</strong> (<code>WAITFOR DELAY '0:0:10'--</code>, MySQL <code>BENCHMARK</code>).</p>
+</div>
+<div class="ehe-tile">
+<h3 id="out-of-band">📮 Out-of-band<a class="headerlink" href="#out-of-band" title="Permanent link">&para;</a></h3>
+<p>Another channel: <code>xp_dirtree</code> (DNS, MS SQL), <code>UTL_HTTP</code> (HTTP, Oracle).</p>
+</div>
+</div>
+<div data-widget="flow" data-id="m08-sqli-flow"></div>
+
+<p><strong>Tools:</strong> sqlmap (six techniques), OWASP ZAP, Wapiti, Burp Suite. <strong>Defences:</strong> prepared statements/parameterized queries, stored procedures, server-side validation and allow-lists, least-privilege DB accounts, no detailed errors, hashing passwords with SHA-256, WAF and IDS.</p>
+<div class="admonition warning">
+<p class="admonition-title">Real-world</p>
+<p>Client-side validation alone is never a defence: the user controls the browser. Tools like WebScarab and Burp Suite edit requests after the JavaScript has run.</p>
+</div>
+<h2 id="labs">🧪 Labs<a class="headerlink" href="#labs" title="Permanent link">&para;</a></h2>
+<blockquote>
+<p>🔒 Everything here is <strong>simulated in your browser</strong>. The real techniques are only legal on systems where you hold <strong>written authorization</strong>.</p>
+</blockquote>
+<h3 id="lab-81-sql-injection-playground">Lab 8.1 · SQL injection playground<a class="headerlink" href="#lab-81-sql-injection-playground" title="Permanent link">&para;</a></h3>
+<p>A real SQLite database runs in your browser. Break the vulnerable login with a tautology, extract data with UNION, trigger errors, then switch to parameterized queries and watch the attacks fail.</p>
+<div data-widget="sqli" data-id="m08-sqli"></div>
+
+<details class="success">
+<summary>Debrief</summary>
+<ul>
+<li>The quote closes the string, <code>OR 1=1</code> is always true and <code>--</code> comments out the rest.</li>
+<li>UNION attacks need the right column count and types before data can be extracted.</li>
+<li><strong>Prepared statements with parameterized queries</strong> are the primary fix; least privilege and generic errors limit the damage.</li>
+</ul>
+</details>
+<h3 id="lab-82-cross-site-scripting-guestbook">Lab 8.2 · Cross-site scripting guestbook<a class="headerlink" href="#lab-82-cross-site-scripting-guestbook" title="Permanent link">&para;</a></h3>
+<p>Plant reflected and stored XSS in a sandboxed guestbook, then enable output encoding / CSP and watch the same payload fail.</p>
+<div data-widget="xss" data-id="m08-xss"></div>
+
+<details class="success">
+<summary>Debrief</summary>
+<ul>
+<li>XSS is listed under <strong>A03 Injection</strong> in the book.</li>
+<li>Output encoding and a <strong>Content Security Policy</strong> stop scripts from running; Secure and HttpOnly cookie flags limit what a stolen script can reach.</li>
+</ul>
+</details>
+<h3 id="lab-83-directory-traversal">Lab 8.3 · Directory traversal<a class="headerlink" href="#lab-83-directory-traversal" title="Permanent link">&para;</a></h3>
+<p>Walk out of the web root with <code>../</code> on a fake download endpoint, then fix it with canonicalization and an allow-list.</p>
+<div data-widget="traversal" data-id="m08-trav"></div>
+
+<details class="success">
+<summary>Debrief</summary>
+<ul>
+<li>The document root is meant to be the only public area; the server root and system files should stay private.</li>
+<li>Server-side input validation, restricted file permissions and filtering incoming requests are the matching countermeasures.</li>
+</ul>
+</details>
+<h2 id="missions">🎯 Missions<a class="headerlink" href="#missions" title="Permanent link">&para;</a></h2>
+<h3 id="mission-1-owasp-detective">Mission 1 · OWASP detective<a class="headerlink" href="#mission-1-owasp-detective" title="Permanent link">&para;</a></h3>
+<div data-widget="classify" data-id="m08-owasp"></div>
+
+<h3 id="mission-2-sql-injection-family-tree">Mission 2 · SQL injection family tree<a class="headerlink" href="#mission-2-sql-injection-family-tree" title="Permanent link">&para;</a></h3>
+<div data-widget="classify" data-id="m08-sqli-types"></div>
+
+<h3 id="mission-3-password-cracking-techniques">Mission 3 · Password cracking techniques<a class="headerlink" href="#mission-3-password-cracking-techniques" title="Permanent link">&para;</a></h3>
+<div data-widget="classify" data-id="m08-pwd-attacks"></div>
+
+<h3 id="mission-4-life-of-a-dynamic-web-request">Mission 4 · Life of a dynamic web request<a class="headerlink" href="#mission-4-life-of-a-dynamic-web-request" title="Permanent link">&para;</a></h3>
+<div data-widget="order" data-id="m08-webapp-steps"></div>
+
+<h3 id="mission-5-union-sqli-step-by-step">Mission 5 · UNION SQLi step by step<a class="headerlink" href="#mission-5-union-sqli-step-by-step" title="Permanent link">&para;</a></h3>
+<div data-widget="order" data-id="m08-union-steps"></div>
+
+<h3 id="mission-6-rescue-toko-kopi-online">Mission 6 · Rescue Toko Kopi Online<a class="headerlink" href="#mission-6-rescue-toko-kopi-online" title="Permanent link">&para;</a></h3>
+<p>You are Rani, the new developer at a small web shop with a very suspicious log file.</p>
+<div data-widget="scenario" data-id="m08-scenario"></div>
+
+<h2 id="boss-fight">👾 Boss fight<a class="headerlink" href="#boss-fight" title="Permanent link">&para;</a></h2>
+<p><em>"Every text box is a door, and I have a key for each one. Say hello to my little quote!"</em> — <strong>Lord Injection</strong> 💉</p>
+<div data-widget="quiz" data-id="m08-quiz"></div>
+
+<h2 id="field-notes">📝 Field notes<a class="headerlink" href="#field-notes" title="Permanent link">&para;</a></h2>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> In your own words: why is a parameterized query safer than escaping quotes by hand?</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Pick two OWASP Top 10 categories and describe one realistic example of each, plus its defence.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Why does SSRF work even when the internal admin page is not reachable from the Internet?</li>
+</ul>
+<p><strong>Key terms:</strong> <a href="../../glossary/">Flashcards</a></p>
+
+
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../m07/" class="md-footer__link md-footer__link--prev" aria-label="Previous: 07 · Network Attacks">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                07 · Network Attacks
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../m09/" class="md-footer__link md-footer__link--next" aria-label="Next: 09 · Wireless Attacks">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                09 · Wireless Attacks
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Learning companion for EHE v2. Built for authorized, educational use only.
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["announce.dismiss","content.code.annotate","content.code.copy","content.tabs.link","content.tooltips","navigation.instant","navigation.instant.prefetch","navigation.tracking","navigation.top","navigation.footer","navigation.indexes","navigation.sections","search.highlight","search.suggest","toc.follow"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.6e080b7b.min.js"></script>
+      
+      
+        <script src="../../assets/ehe/core.js"></script>
+      
+        <script src="../../assets/ehe/hash.js"></script>
+      
+        <script src="../../assets/ehe/widgets.js"></script>
+      
+        <script src="../../assets/ehe/sims-m01.js"></script>
+      
+        <script src="../../assets/ehe/sims-m03.js"></script>
+      
+        <script src="../../assets/ehe/sims-m04.js"></script>
+      
+        <script src="../../assets/ehe/sims-m05-06.js"></script>
+      
+        <script src="../../assets/ehe/sims-m07-08.js"></script>
+      
+        <script src="../../assets/ehe/sims-m09-11.js"></script>
+      
+        <script src="../../assets/ehe/data/m01.js"></script>
+      
+        <script src="../../assets/ehe/data/m02.js"></script>
+      
+        <script src="../../assets/ehe/data/m03.js"></script>
+      
+        <script src="../../assets/ehe/data/m04.js"></script>
+      
+        <script src="../../assets/ehe/data/m05.js"></script>
+      
+        <script src="../../assets/ehe/data/m06.js"></script>
+      
+        <script src="../../assets/ehe/data/m07.js"></script>
+      
+        <script src="../../assets/ehe/data/m08.js"></script>
+      
+        <script src="../../assets/ehe/data/m09.js"></script>
+      
+        <script src="../../assets/ehe/data/m10.js"></script>
+      
+        <script src="../../assets/ehe/data/m11.js"></script>
+      
+        <script src="../../assets/ehe/data/m12.js"></script>
+      
+        <script src="../../assets/ehe/pages.js"></script>
+      
+    
+  </body>
+</html>

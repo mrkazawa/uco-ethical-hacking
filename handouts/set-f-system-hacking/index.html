@@ -1,0 +1,1634 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A playful, hands-on companion to Ethical Hacking Essentials v2 — simulations, labs and boss fights. Universitas Ciputra.">
+      
+      
+        <meta name="author" content="Yustus Eko Oktian">
+      
+      
+        <link rel="canonical" href="http://localhost:8080/handouts/set-f-system-hacking/">
+      
+      
+      
+      
+        <link rel="prev" href="../set-e-cloud-response/">
+      
+      
+        <link rel="next" href="../../profile/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="zensical-0.1.6">
+    
+    
+      
+        <title>Set F · System hacking (VM) - EHE Cyber Range</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.66234c7e.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/ehe/ehe.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="green" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="EHE Cyber Range" class="md-header__button md-logo" aria-label="EHE Cyber Range" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 1 3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5zm0 6c1.4 0 2.8 1.1 2.8 2.5V11c.6 0 1.2.6 1.2 1.3v3.5c0 .6-.6 1.2-1.3 1.2H9.2c-.6 0-1.2-.6-1.2-1.3v-3.5c0-.6.6-1.2 1.2-1.2V9.5C9.2 8.1 10.6 7 12 7m0 1.2c-.8 0-1.5.5-1.5 1.3V11h3V9.5c0-.8-.7-1.3-1.5-1.3"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            EHE Cyber Range
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Set F · System hacking (VM)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="green" data-md-color-accent="teal"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="green" data-md-color-accent="teal"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="EHE Cyber Range" class="md-nav__button md-logo" aria-label="EHE Cyber Range" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 1 3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5zm0 6c1.4 0 2.8 1.1 2.8 2.5V11c.6 0 1.2.6 1.2 1.3v3.5c0 .6-.6 1.2-1.3 1.2H9.2c-.6 0-1.2-.6-1.2-1.3v-3.5c0-.6.6-1.2 1.2-1.2V9.5C9.2 8.1 10.6 7 12 7m0 1.2c-.8 0-1.5.5-1.5 1.3V11h3V9.5c0-.8-.7-1.3-1.5-1.3"/></svg>
+
+    </a>
+    EHE Cyber Range
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Start here
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../rules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  How to play & the rules
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Modules
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Modules
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modules/m01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  01 · Information Security
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modules/m02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  02 · Ethical Hacking Basics
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modules/m03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  03 · Malware
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modules/m04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  04 · Hacking Phases
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modules/m05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  05 · Password Cracking
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modules/m06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  06 · Social Engineering
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modules/m07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  07 · Network Attacks
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modules/m08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  08 · Web App Attacks
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modules/m09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  09 · Wireless Attacks
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modules/m10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  10 · Mobile, IoT & OT
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modules/m11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  11 · Cloud & Containers
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modules/m12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  12 · Penetration Testing
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Flashcards
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ctf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Flag Board (in-browser)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  CTF Lab Handouts
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  CTF Lab Handouts
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Docker lab setup & rules
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../docker-syslab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Docker system-hacking lab (easy)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vm-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VM lab setup (Kali + Metasploitable)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../set-a-recon/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Set A · Recon
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../set-b-passwords/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Set B · Passwords & people
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../set-c-network/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Set C · Network
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../set-d-web/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Set D · Web application
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../set-e-cloud-response/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Set E · Cloud, containers & response
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Set F · System hacking (VM)
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Set F · System hacking (VM)
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#f1-map-and-scan-the-target-150-pts" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        F1 · Map and scan the target · 150 pts
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f2-gain-access-250-pts" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        F2 · Gain access · 250 pts
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f3-escalate-privileges-250-pts" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        F3 · Escalate privileges · 250 pts
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f4-maintain-access-200-pts" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        F4 · Maintain access · 200 pts
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f5-covering-tracks-then-catching-them-200-pts" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        F5 · Covering tracks, then catching them · 200 pts
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f6-post-attack-clean-up-and-report-300-pts" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        F6 · Post-attack: clean up and report · 300 pts
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../profile/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Agent profile
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#f1-map-and-scan-the-target-150-pts" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        F1 · Map and scan the target · 150 pts
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f2-gain-access-250-pts" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        F2 · Gain access · 250 pts
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f3-escalate-privileges-250-pts" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        F3 · Escalate privileges · 250 pts
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f4-maintain-access-200-pts" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        F4 · Maintain access · 200 pts
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f5-covering-tracks-then-catching-them-200-pts" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        F5 · Covering tracks, then catching them · 200 pts
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f6-post-attack-clean-up-and-report-300-pts" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        F6 · Post-attack: clean up and report · 300 pts
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+
+<h1 id="set-f-system-hacking-vm-track">🖥️ Set F · System hacking (VM track)<a class="headerlink" href="#set-f-system-hacking-vm-track" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p>This set walks the <strong>five hacking phases</strong> of EHE Module 4 — reconnaissance → vulnerability
+scanning → gaining access → maintaining access → covering tracks — against one real target, then
+closes it out the way EHE Module 12 requires. Do <a href="../set-a-recon/">Set A</a> first: its recon skills apply here.</p>
+</blockquote>
+<div class="admonition danger">
+<p class="admonition-title">Set up and isolate the lab first — pick one path</p>
+<ul>
+<li>🐳 <strong><a href="../docker-syslab/">Docker system-hacking lab</a></strong> — <em>recommended, easy.</em> Kali + target
+  containers on an isolated network. No VM, no hardware. Covers <strong>F1, F2, F5, F6</strong>.</li>
+<li>🖥️ <strong><a href="../vm-lab/">VM lab (Kali + Metasploitable 2)</a></strong> — <em>advanced.</em> Full VMs; needed for the
+  <strong>F3</strong> and <strong>F4</strong> phases (a container shares the host kernel, so privilege escalation and
+  persistence belong on a real VM).</li>
+</ul>
+<p>Either way, sign the rules of engagement, and your <strong>only</strong> target is the lab's own target on
+your own computer. In the Docker lab the target's hostname is simply <code>target</code>; in the VM lab it's
+the Metasploitable 2 host-only IP.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">How these challenges work</p>
+<p>Each one gives you the <strong>objective</strong>, the <strong>EHE concept</strong>, and a pointer to the <strong>official docs</strong>
+for the commands. Half the marks are the <strong>blue-team note</strong>: how a defender detects or prevents
+the attack. Keep notes and screenshots for your report (F6).</p>
+</div>
+<hr />
+<h2 id="f1-map-and-scan-the-target-150-pts">F1 · Map and scan the target · 150 pts<a class="headerlink" href="#f1-map-and-scan-the-target-150-pts" title="Permanent link">&para;</a></h2>
+<p><strong>EHE:</strong> Module 4 — reconnaissance (scanning) and the vulnerability-scanning phase</p>
+<p>You have one host and no other information. Build a picture of it, then find its weak points.</p>
+<ol>
+<li>Discover the target's <strong>open ports and the service/version</strong> on each (your Set A Nmap skills).</li>
+<li>Run a <strong>vulnerability scan</strong> against it. Nmap's scripting engine (<code>--script vuln</code>) is enough;
+   OpenVAS/Greenbone is the fuller option if your instructor provides it.</li>
+</ol>
+<p><strong>Submit:</strong></p>
+<ul>
+<li>A table of open ports → service → version</li>
+<li>Your <strong>top five findings</strong>, each with a one-line risk and, where known, a CVE</li>
+<li>Which finding you'd exploit first, and why (likelihood × impact)</li>
+</ul>
+<p><strong>Blue-team note:</strong> EHE lists vulnerability-scanning <em>limitations</em>. Name two reasons a clean scan
+does <strong>not</strong> mean a host is secure.</p>
+<hr />
+<h2 id="f2-gain-access-250-pts">F2 · Gain access · 250 pts<a class="headerlink" href="#f2-gain-access-250-pts" title="Permanent link">&para;</a></h2>
+<p><strong>EHE:</strong> Module 4 — gaining access (vulnerability exploitation). Module 12 names <strong>Metasploit</strong> for this.</p>
+<p>Turn one of your F1 findings into access on the target. Pick a service with a well-documented
+vulnerability and use it to get a shell.</p>
+<p><strong>Submit:</strong></p>
+<ul>
+<li>The <strong>service and vulnerability</strong> you chose (name / CVE)</li>
+<li>Proof of access: the output of <code>id</code> and <code>hostname</code> from the target</li>
+<li>Which EHE <em>gaining-access</em> technique this was (vulnerability exploitation, password cracking,
+  network attack, …)</li>
+</ul>
+<details class="tip">
+<summary>Hints</summary>
+<ul>
+<li>Start from your F1 list. Which services are old, exposed, or running as a powerful user?</li>
+<li><em>Metasploit Unleashed</em> (linked in the <a href="../vm-lab/">VM setup</a>) walks through searching for a
+  module, setting its options, and running it. Match a module to the service you found.</li>
+<li>Some services on this target need no exploit framework at all — a misconfiguration is enough.</li>
+</ul>
+</details>
+<p><strong>Blue-team note:</strong> for the vulnerability you used, what single action by the admin (patch, config
+change, or removing the service) would have stopped you?</p>
+<hr />
+<h2 id="f3-escalate-privileges-250-pts">F3 · Escalate privileges · 250 pts<a class="headerlink" href="#f3-escalate-privileges-250-pts" title="Permanent link">&para;</a></h2>
+<p><strong>EHE:</strong> Module 4 — gaining access (privilege escalation: horizontal vs vertical)
+<strong>Lab:</strong> VM track only (see the <a href="../docker-syslab/#scope-which-challenges-this-lab-fits">Docker lab scope</a>)</p>
+<p>If your F2 access is not already the superuser, raise it. If it is, document <em>how</em> a lower-privileged
+user on this host could have reached root.</p>
+<p><strong>Submit:</strong></p>
+<ul>
+<li>Proof of elevated access (<code>id</code> showing root/uid 0, or equivalent)</li>
+<li>Whether this was <strong>horizontal</strong> or <strong>vertical</strong> escalation, in EHE's terms</li>
+<li>The weakness that allowed it (kernel, misconfigured permission, sudo rule, service running as root …)</li>
+</ul>
+<details class="tip">
+<summary>Hints</summary>
+<ul>
+<li>Enumerate the system <em>after</em> you have a foothold: versions, what runs as root, what a normal user may write to.</li>
+<li>The Kali toolset and <em>Metasploit Unleashed</em> both cover post-exploitation enumeration — read before you guess.</li>
+</ul>
+</details>
+<p><strong>Blue-team note:</strong> name one host-hardening control from EHE that breaks this escalation path.</p>
+<hr />
+<h2 id="f4-maintain-access-200-pts">F4 · Maintain access · 200 pts<a class="headerlink" href="#f4-maintain-access-200-pts" title="Permanent link">&para;</a></h2>
+<p><strong>EHE:</strong> Module 4 — maintaining access (backdoors / persistence)
+<strong>Lab:</strong> VM track only (a container is ephemeral; see the <a href="../docker-syslab/#scope-which-challenges-this-lab-fits">Docker lab scope</a>)</p>
+<p>EHE's fourth phase is keeping access across reboots. On this <strong>authorized</strong> target, set up <strong>one</strong>
+persistence mechanism, document it, then <strong>note how you will remove it in F6</strong>.</p>
+<p><strong>Submit:</strong></p>
+<ul>
+<li>The persistence method, described clearly enough to reproduce</li>
+<li>How it survives a reboot (or why it wouldn't)</li>
+<li>Where you recorded it for cleanup</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Authorized target only; you will remove this in F6</p>
+<p>Persistence is only ever acceptable inside a scoped, authorized engagement, and the post-attack
+phase requires you to remove it. Never leave a backdoor behind — that's the F6 deliverable.</p>
+</div>
+<p><strong>Blue-team note:</strong> what would reveal this persistence to a defender — a file-integrity monitor, a
+new account alert, an unexpected listening port, a cron/service entry? Pick the most likely and say why.</p>
+<hr />
+<h2 id="f5-covering-tracks-then-catching-them-200-pts">F5 · Covering tracks, then catching them · 200 pts<a class="headerlink" href="#f5-covering-tracks-then-catching-them-200-pts" title="Permanent link">&para;</a></h2>
+<p><strong>EHE:</strong> Module 4 — covering tracks; Module 1 — incident response and logging</p>
+<p>EHE's fifth phase is an attacker erasing evidence. Here you study it from <strong>both sides</strong>.</p>
+<ol>
+<li>Identify <strong>which logs on the target recorded your F1–F4 activity</strong> (auth, service, shell history, …).</li>
+<li>Explain <strong>what an attacker would try to alter or delete</strong> to cover the tracks — as a description,
+   you don't have to destroy the logs.</li>
+<li>Then flip to defender: how would you <strong>preserve</strong> this evidence so it <em>can't</em> be quietly erased?</li>
+</ol>
+<p><strong>Submit:</strong> a list of the logs that caught you, one attacker tampering technique in concept, and
+<strong>two defender controls</strong> (e.g. ship logs off-host, append-only/remote logging, file-integrity monitoring).</p>
+<p><strong>Blue-team note:</strong> EHE says covering tracks is a phase of the attack. Why is <strong>centralized logging</strong>
+the single control that most undermines it?</p>
+<hr />
+<h2 id="f6-post-attack-clean-up-and-report-300-pts">F6 · Post-attack: clean up and report · 300 pts<a class="headerlink" href="#f6-post-attack-clean-up-and-report-300-pts" title="Permanent link">&para;</a></h2>
+<p><strong>EHE:</strong> Module 12 — penetration testing, post-attack phase</p>
+<p>A real engagement isn't done when you get root. EHE Module 12's post-attack phase is: <strong>remove your
+changes, restore the system, and report.</strong></p>
+<ol>
+<li><strong>Clean up:</strong> remove the F4 persistence, delete any test accounts or files you added, and note it.
+   (Restoring the <code>clean</code> snapshot is the safety net, but list what you'd remove by hand too.)</li>
+<li><strong>Report</strong> (3–5 pages):<ul>
+<li>Executive summary for a non-technical manager</li>
+<li>Scope and method (from the VM setup and F1)</li>
+<li>One finding block per vulnerability: title, severity + justification, evidence, impact, <strong>fix</strong></li>
+<li>The kill chain: how F1 → F2 → F3 → F4 connected into full compromise</li>
+<li>Detection: your F5 defender controls</li>
+<li>Top three fixes, in priority order</li>
+</ul>
+</li>
+</ol>
+<p><strong>Graded on:</strong> accuracy (25%), the fixes and their priority (25%), evidence quality (20%), the kill-chain
+narrative (15%), writing for the audience (15%).</p>
+<div class="admonition note">
+<p class="admonition-title">This is the capstone</p>
+<p>F6 ties the whole course together: the phases from Module 4, the reporting from Module 12, and
+the defender mindset EHE returns to in every module.</p>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../set-e-cloud-response/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Set E · Cloud, containers &amp; response">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Set E · Cloud, containers & response
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../profile/" class="md-footer__link md-footer__link--next" aria-label="Next: Agent profile">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Agent profile
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Learning companion for EHE v2. Built for authorized, educational use only.
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["announce.dismiss","content.code.annotate","content.code.copy","content.tabs.link","content.tooltips","navigation.instant","navigation.instant.prefetch","navigation.tracking","navigation.top","navigation.footer","navigation.indexes","navigation.sections","search.highlight","search.suggest","toc.follow"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.6e080b7b.min.js"></script>
+      
+      
+        <script src="../../assets/ehe/core.js"></script>
+      
+        <script src="../../assets/ehe/hash.js"></script>
+      
+        <script src="../../assets/ehe/widgets.js"></script>
+      
+        <script src="../../assets/ehe/sims-m01.js"></script>
+      
+        <script src="../../assets/ehe/sims-m03.js"></script>
+      
+        <script src="../../assets/ehe/sims-m04.js"></script>
+      
+        <script src="../../assets/ehe/sims-m05-06.js"></script>
+      
+        <script src="../../assets/ehe/sims-m07-08.js"></script>
+      
+        <script src="../../assets/ehe/sims-m09-11.js"></script>
+      
+        <script src="../../assets/ehe/data/m01.js"></script>
+      
+        <script src="../../assets/ehe/data/m02.js"></script>
+      
+        <script src="../../assets/ehe/data/m03.js"></script>
+      
+        <script src="../../assets/ehe/data/m04.js"></script>
+      
+        <script src="../../assets/ehe/data/m05.js"></script>
+      
+        <script src="../../assets/ehe/data/m06.js"></script>
+      
+        <script src="../../assets/ehe/data/m07.js"></script>
+      
+        <script src="../../assets/ehe/data/m08.js"></script>
+      
+        <script src="../../assets/ehe/data/m09.js"></script>
+      
+        <script src="../../assets/ehe/data/m10.js"></script>
+      
+        <script src="../../assets/ehe/data/m11.js"></script>
+      
+        <script src="../../assets/ehe/data/m12.js"></script>
+      
+        <script src="../../assets/ehe/pages.js"></script>
+      
+    
+  </body>
+</html>
