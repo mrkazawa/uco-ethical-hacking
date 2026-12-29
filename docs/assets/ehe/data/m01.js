@@ -28,7 +28,7 @@
       { q: "At which layer does a <b>WAF</b> operate, and what does it block?", a: ["Application layer (Layer 7); malicious HTTP/HTTPS such as SQL injection and XSS", "Session layer (Layer 5); port scans", "Network layer (Layer 3); MAC spoofing", "Transport layer (Layer 4); SYN floods only"], why: "A Web Application Firewall guards web apps against OWASP Top 10 style attacks." },
       { q: "Which IDPS type is installed on a single host that holds critical data?", a: ["HIDPS (host-based)", "NIDPS (network-based)", "NAC", "WAF"], why: "Host-based IDPS watches one host; network-based sits at a specific point on the network." },
       { q: "What is a <b>honeypot</b> for?", a: ["A decoy that lures attackers so you can study them and get early warning", "Encrypting traffic between sites", "Segmenting devices by health", "Blocking SQL injection"], why: "Honeypots divert attackers, gather intelligence and act as an early-warning system." },
-      { q: "What does <b>NAC</b> check before a device may join the network?", a: ["Device health, user authentication and compliance", "Packet TTL values", "Hash collisions", "Only the MAC vendor"], why: "NAC admits only authorized, compliant devices and can isolate non-compliant ones." },
+      { q: "What does <b>NAC</b> check before a device may join the network?", a: ["The user, the state of the device and the company rules", "Packet TTL values", "Hash collisions", "Only the MAC vendor"], why: "NAC admits only authorized, compliant devices and can isolate non-compliant ones." },
       { q: "How many layers does Defense in Depth have in the book, and which comes first?", a: ["Seven; policies, procedures and awareness", "Five; physical security", "Six; perimeter security", "Four; data security"], why: "The seven layers run from policies/awareness to physical, perimeter, internal network, host, application and data." },
       { q: "Firewalls, VPNs and packet filters belong to which Defense in Depth layer?", a: ["Perimeter security", "Internal network security", "Host security", "Application security"], why: "Perimeter security guards the edge between your network and the outside." },
       { q: "SSO, secure coding and input validation belong to which layer?", a: ["Application security", "Host security", "Data security", "Physical security"], why: "These controls make the applications themselves harder to abuse." },
@@ -36,8 +36,8 @@
       { q: "Which are the three core principles of Zero Trust?", a: ["Continuous monitoring and verification; least privilege access; assumption of breach", "Perimeter hardening, patching, backups", "Confidentiality, integrity, availability", "Identify, protect, detect"], why: "ZTA assumes the attacker may already be inside and limits what any identity can reach." },
       { q: "In the Zero Trust steps, which step decides to allow, deny or require MFA?", a: ["Determine access eligibility", "Access requests", "Visibility and analytics", "Verify every access attempt"], why: "Step 3 weighs the context and then allows, denies or asks for MFA." },
       { q: "What is the attack formula in the book?", a: ["Attacks = Motive (Goals) x Method x Vulnerability", "Attacks = Threat + Asset", "Attacks = Risk x Impact", "Attacks = Vulnerability - Control"], why: "An attacker needs a motive, a method and a vulnerability to exploit." },
-      { q: "Shoulder surfing and dumpster diving are examples of which attack class?", a: ["Close-in attacks", "Passive attacks", "Distribution attacks", "Active attacks"], why: "Close-in attacks rely on physical proximity to the target." },
-      { q: "What is <b>pod slurping</b>?", a: ["An insider using a USB device to quickly extract data", "Planting a keylogger remotely", "Flooding a server with ICMP", "Tampering with firmware in transit"], why: "Pod slurping is a classic insider data-theft trick with removable media." },
+      { q: "Shoulder surfing and dumpster diving are examples of which attack class?", a: ["Close-in attacks", "Passive attacks", "Distribution attacks", "Active attacks"], why: "In a close-in attack the attacker has to be near the target." },
+      { q: "What is <b>pod slurping</b>?", a: ["Copying company data to a USB stick or music player from the inside", "Planting a keylogger remotely", "Flooding a server with ICMP", "Tampering with firmware in transit"], why: "Pod slurping is a classic insider data-theft trick with removable media." },
       { q: "A vendor installs a backdoor in hardware at the factory. Which IATF attack class is this?", a: ["Distribution attack", "Insider attack", "Close-in attack", "Passive attack"], why: "Distribution attacks tamper with hardware or software at the source or in transit, before installation." },
       { q: "What are the two main causes of vulnerabilities in the book?", a: ["Hardware/software misconfiguration and poor programming practices", "Weak passwords and phishing", "Natural disasters and power loss", "Open ports and zero-days"], why: "Misconfiguration and poor programming sit behind most of the weaknesses attackers exploit." },
       { q: "What is a <b>zero-day</b> vulnerability?", a: ["A flaw unknown to the vendor, exploited before a patch exists", "A flaw patched on release day", "A flaw found only in legacy systems", "A misconfigured port"], why: "Defenders have had zero days to prepare a fix." },
@@ -45,7 +45,7 @@
       { q: "AES works on what block size and which key sizes?", a: ["128-bit blocks; 128, 192 or 256-bit keys", "64-bit blocks; 56, 112 or 168-bit keys", "256-bit blocks; 32 to 448-bit keys", "64-bit blocks; 128-bit keys only"], why: "AES is the modern symmetric block cipher." },
       { q: "Which of these is a <b>stream cipher</b>?", a: ["RC4 (also Salsa20 and ChaCha20)", "AES", "DES", "Blowfish"], why: "Stream ciphers encrypt a bit or byte at a time; AES, DES and Blowfish are block ciphers." },
       { q: "Which asymmetric algorithm uses small keys (about 160-223 bits) and suits mobile and IoT devices?", a: ["ECC", "RSA", "DSA", "Diffie-Hellman"], why: "ECC gives strong security with small keys, which is great for constrained devices." },
-      { q: "Which algorithm lets two parties exchange a key over an insecure channel but does not authenticate them?", a: ["Diffie-Hellman", "RSA", "DSA", "Blowfish"], why: "Diffie-Hellman is for key exchange only; it lacks authentication." },
+      { q: "Which algorithm lets two strangers agree on a secret key in public, without proving who they are?", a: ["Diffie-Hellman", "RSA", "DSA", "Blowfish"], why: "Diffie-Hellman is for key exchange only; it lacks authentication." },
       { q: "Which three properties does the book list for a hash function?", a: ["Collision resistance, non-invertibility, puzzle-friendly", "Speed, reversibility, key length", "Confusion, diffusion, salting", "Symmetry, padding, chaining"], why: "A good hash is one-way and extremely hard to collide." },
       { q: "In a digital signature, what does the signer encrypt with the <b>private key</b>?", a: ["The hash (digest) of the document", "The whole document", "The public key", "The recipient's password"], why: "Hash first, then sign the hash; the verifier decrypts it with the signer's public key." },
       { q: "Which tool, developed by GCHQ, is called the 'Cyber Swiss Army Knife'?", a: ["CyberChef", "CrypTool", "Wireshark", "Nmap"], why: "CyberChef handles XOR, Base64, AES, DES, hashes and more in the browser." },
@@ -174,7 +174,7 @@
       "Access requests",
       "Verify every access attempt",
       "Determine access eligibility",
-      "Access to data, assets, applications and services",
+      "Entry to that one resource, for this session",
       "Visibility and analytics"
     ],
     notes: [
@@ -421,7 +421,7 @@
 
   /* ------------------------------------------------------------ GLOSSARY */
   G.push(
-    { t: "InfoSec", d: "Protecting information and the systems that store or send it from unauthorized access, disclosure, alteration or destruction.", g: "M01" },
+    { t: "InfoSec", d: "Keeping information, and the systems that hold it, safe from people who should not read, change, block or destroy it.", g: "M01" },
     { t: "CIA triad", d: "Confidentiality, Integrity and Availability: the three core goals of security.", g: "M01" },
     { t: "Authenticity", d: "Assurance that data or a party is genuine. Supported by digital certificates and cryptography.", g: "M01" },
     { t: "Non-repudiation", d: "You cannot credibly deny an action you did. Digital signatures and detailed logs support it.", g: "M01" },
@@ -433,7 +433,7 @@
     { t: "NAC", d: "Network Access Control: only authorized, healthy, compliant devices may connect.", g: "M01" },
     { t: "Defense in Depth", d: "Seven layers: policies and awareness, physical, perimeter, internal network, host, application, data.", g: "M01" },
     { t: "Zero Trust", d: "Never trust, always verify. Continuous verification, least privilege and assumed breach.", g: "M01" },
-    { t: "Pod slurping", d: "An insider using a USB device to rapidly copy data off a system.", g: "M01" },
+    { t: "Pod slurping", d: "Copying company data to a USB stick or music player from the inside.", g: "M01" },
     { t: "IATF attack classes", d: "Passive, active, close-in, insider and distribution attacks.", g: "M01" },
     { t: "Zero-day", d: "A vulnerability unknown to the vendor and exploited before a patch exists.", g: "M01" },
     { t: "Symmetric encryption", d: "One shared key to encrypt and decrypt. Fast. Examples: AES, DES, 3DES, Blowfish, RC4, ChaCha20.", g: "M01" },

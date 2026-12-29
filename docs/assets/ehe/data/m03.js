@@ -15,11 +15,11 @@
     flag: "EHE{dropper_dropped_and_payload_denied}",
     questions: [
       { q: "What is <b>malware</b>?", a: ["Software intentionally designed to harm a computer, server, client or network", "Any software that has bugs", "Software without a license", "Unpatched operating-system code"], why: "The key word is intentionally: malware is built to do harm." },
-      { q: "Which malware component is a carrier that already contains the malware and does not need to fetch it?", a: ["Dropper", "Downloader", "Injector", "Packer"], why: "A dropper has the malware embedded; a downloader fetches it from the internet." },
+      { q: "Which malware component has the malware packed inside, so it downloads nothing?", a: ["Dropper", "Downloader", "Injector", "Packer"], why: "A dropper has the malware embedded; a downloader fetches it from the internet." },
       { q: "Which component is a Trojan that fetches and installs more malware from the internet?", a: ["Downloader", "Dropper", "Crypter", "Obfuscator"], why: "Downloader = fetches; dropper = already carries." },
       { q: "Which component encrypts or obfuscates malware to evade antivirus and signature detection?", a: ["Crypter", "Injector", "Payload", "Exploit"], why: "Crypters help malware slip past signature-based scanners." },
       { q: "What does <b>UPX</b> stand for, and what component is it an example of?", a: ["Ultimate Packer for Executables; a packer", "Universal Payload Exchange; an injector", "Unified Protocol Extender; a crypter", "Ultimate Payload for Exploits; a dropper"], why: "Packers compress and/or encrypt an executable." },
-      { q: "Which component inserts malicious code into the memory of legitimate processes?", a: ["Injector", "Packer", "Downloader", "Obfuscator"], why: "For example, injecting a malicious DLL into a browser." },
+      { q: "Which component hides harmful code inside a program that is already running?", a: ["Injector", "Packer", "Downloader", "Obfuscator"], why: "For example, a harmful DLL loaded into the browser." },
       { q: "Which component is the core part that performs the malicious activity?", a: ["Payload", "Crypter", "Packer", "Dropper"], why: "Everything else delivers or hides the payload." },
       { q: "Which file-sharing ports does the book list as malware entry points?", a: ["NetBIOS 137-139, FTP 21, SMB 445", "HTTP 80, HTTPS 443, DNS 53", "SSH 22, Telnet 23, SMTP 25", "RDP 3389, SNMP 161, LDAP 389"], why: "File sharing services expose these ports for network propagation." },
       { q: "Which early-2000s worm infected adjacent IP addresses in sequence?", a: ["Blaster", "SQL Slammer", "Mirai", "NoaBot"], why: "Blaster is the book's example of network propagation." },
@@ -83,7 +83,7 @@
       { id: "fileless", label: "Fileless", icon: "🌫️", desc: "" }
     ],
     items: [
-      { t: "Inserts its code into legitimate programs and needs a user to share the infected file", b: "virus", why: "Viruses need user interaction to propagate." },
+      { t: "Attaches itself to a normal program and travels when someone passes that file on", b: "virus", why: "Viruses need user interaction to propagate." },
       { t: "Embeds in .EXE, .COM or .SYS files and may stay dormant until triggered", b: "virus", why: "Viruses infect host files." },
       { t: "Standalone program that spreads across networks with no human action", b: "worm", why: "Worms self-replicate autonomously." },
       { t: "Exploits an OS or application vulnerability and eats bandwidth, memory and CPU", b: "worm", why: "Worm vs virus: worms exploit vulnerabilities and consume resources." },
@@ -113,7 +113,7 @@
       { t: "Unpacks and installs the malware it brought along", b: "dropper", why: "It contains the malware." },
       { t: "A small Trojan that fetches and installs more malware from the internet", b: "downloader", why: "Downloaders pull the next stage online." },
       { t: "Stays tiny and quiet, then contacts a server to get the real malware", b: "downloader", why: "That is how downloaders stay small." },
-      { t: "Code that takes advantage of a vulnerability, locally or remotely", b: "exploit", why: "Exploits abuse weaknesses." },
+      { t: "Code written to use one particular weakness", b: "exploit", why: "Exploits abuse weaknesses." },
       { t: "Remote code that abuses a flaw in a network service", b: "exploit", why: "Remote exploits attack over the network." },
       { t: "Inserts a malicious DLL into the memory of the user's browser", b: "injector", why: "Injectors place code in legitimate processes." },
       { t: "Runs inside a trusted process so it looks harmless", b: "injector", why: "Code injection into legitimate processes." },
@@ -139,7 +139,7 @@
       { t: "Use the on-screen keyboard or password-manager auto-fill", b: "keylogger", why: "Avoids typing sensitive data on the keyboard." },
       { t: "Kernel memory dump analysis", b: "rootkit", why: "The book's rootkit detection technique." },
       { t: "Reinstall the OS from trusted media after backing up", b: "rootkit", why: "Rootkits are hard to clean otherwise." },
-      { t: "Disable PowerShell and WMI when not needed", b: "fileless", why: "Fileless malware abuses native tools." },
+      { t: "Switch off PowerShell and WMI where nobody uses them", b: "fileless", why: "Fileless malware abuses native tools." },
       { t: "Restrict admin tools with Group Policy or AppLocker", b: "fileless", why: "Application control limits living off the land." },
       { t: "Keep offline backups", b: "wiper", why: "A wiper destroys data; offline copies survive." },
       { t: "Network segmentation and a tested incident response plan", b: "wiper", why: "Limits spread and speeds recovery." },
@@ -194,7 +194,7 @@
       "It is activated and starts to act.",
       "It is identified as a threat.",
       "AV developers add defenses to their products.",
-      "Users install the updates and eliminate the virus."
+      "The update reaches the users, and the virus is gone."
     ]
   };
 
@@ -260,7 +260,7 @@
         who: "Alice",
         text: "Later, an email from a 'reputable supplier' arrives with an attachment called <code>Invoice.pdf.exe</code>.",
         choices: [
-          { t: "Do not open it: a double extension is a red flag. Report it and let the mail filter learn.", next: "s3", score: 20, fb: "Do not open files with more than one file-type extension." },
+          { t: "Do not open it: a double extension is a red flag. Report it and let the mail filter learn.", next: "s3", score: 20, fb: "Leave a file with a double extension, such as invoice.pdf.exe, closed." },
           { t: "Open it, it says invoice after all.", next: "s2b", score: -25, fb: "The real extension is .exe: a program, not a PDF." }
         ]
       },
@@ -376,10 +376,10 @@
     start: "The botmaster prepares a botnet.",
     xp: 20,
     steps: [
-      { note: "The attacker sets up a <b>command-and-control (C&C) center</b>.", set: { cc: "online" } },
+      { note: "First comes a server to give orders from: the <b>command-and-control (C&C) center</b>.", set: { cc: "online" } },
       { from: "cc", to: "b1", label: "infect", color: "red", note: "A first machine is infected, for example through a Trojan.", mark: { b1: "bad" }, set: { b1: "zombie" } },
       { from: "b1", to: "b2", label: "spread", color: "red", note: "That machine is used to infect others.", mark: { b2: "bad" }, set: { b2: "zombie" } },
-      { from: "b1", to: "cc", label: "I'm in", color: "purple", note: "The bots (zombies) connect to the C&C center and <b>wait for instructions</b>." },
+      { from: "b1", to: "cc", label: "I'm in", color: "purple", note: "Every infected device reports to that server and <b>stays quiet until an order comes</b>." },
       { from: "att", to: "cc", label: "attack!", color: "amber", note: "The botmaster (bot herder) gives the order.", set: { att: "orders issued" } },
       { from: "b1", to: "tgt", label: "flood", color: "red", note: "The bots flood the target, a <b>DDoS</b>. Botnets are also used for spam, click fraud, keylogging and spreading malware.", mark: { tgt: "warn" } },
       { from: "b2", to: "tgt", label: "flood", color: "red", note: "Thousands of requests from many machines overwhelm the server.", mark: { tgt: "bad" }, set: { tgt: "DOWN" } }
@@ -391,8 +391,8 @@
     { t: "Malware", d: "Software intentionally designed to harm a computer, server, client or network.", g: "M03" },
     { t: "Crypter", d: "Encrypts or obfuscates malware so antivirus signatures do not match.", g: "M03" },
     { t: "Dropper vs downloader", d: "A dropper carries its malware inside; a downloader fetches it from the internet.", g: "M03" },
-    { t: "Injector", d: "Inserts malicious code into the memory of a legitimate process.", g: "M03" },
-    { t: "Packer (UPX)", d: "Compresses or encrypts an executable. UPX = Ultimate Packer for Executables.", g: "M03" },
+    { t: "Injector", d: "Hides harmful code inside a normal program that is running.", g: "M03" },
+    { t: "Packer (UPX)", d: "Packs or encrypts a program file so scanners recognise it less easily. UPX is a well-known packer.", g: "M03" },
     { t: "Payload", d: "The component that performs the actual malicious activity.", g: "M03" },
     { t: "Trojan", d: "Malware disguised as legitimate software. It does not self-replicate and relies on social engineering.", g: "M03" },
     { t: "RAT", d: "Remote Access Trojan: gives the attacker remote control, with a server component listening on a port.", g: "M03" },
@@ -402,11 +402,11 @@
     { t: "Ransomware", d: "Encrypts files or locks a system and demands payment, usually in cryptocurrency.", g: "M03" },
     { t: "Double / triple extortion", d: "Encrypt plus a threat to leak data; triple extortion adds DDoS.", g: "M03" },
     { t: "RaaS", d: "Ransomware-as-a-Service: developers lease ransomware to affiliates and share profits.", g: "M03" },
-    { t: "Worm", d: "Standalone malware that spreads across networks by itself: exploit, replicate, execute payload, propagate.", g: "M03" },
+    { t: "Worm", d: "Malware that needs no host file and no click: it finds the next machine and copies itself there.", g: "M03" },
     { t: "Rootkit", d: "Stealth malware that hides itself and other malware. Types: kernel, user mode, bootkit, firmware, memory, hypervisor.", g: "M03" },
     { t: "Bootkit", d: "A rootkit in the MBR or UEFI that survives an OS reinstall.", g: "M03" },
     { t: "PUA / grayware", d: "Potentially unwanted applications: adware, torrent, marketing, cryptomining, dialers.", g: "M03" },
-    { t: "Spyware", d: "Secretly records user activity and sends it to the attacker.", g: "M03" },
+    { t: "Spyware", d: "Watches what the user does and quietly reports it to someone else.", g: "M03" },
     { t: "Keylogger", d: "Records keystrokes before encryption, in software or hardware.", g: "M03" },
     { t: "Botnet", d: "A group of compromised machines (bots or zombies) controlled by a botmaster via a C&C center.", g: "M03" },
     { t: "Wiper", d: "Malware that permanently destroys data: for gain, hiding evidence, sabotage or cyberwarfare.", g: "M03" },

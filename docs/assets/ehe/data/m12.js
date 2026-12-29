@@ -19,7 +19,7 @@
       { q: "Which assessment focuses on compliance with policies and regulations?", a: ["Security audit", "Vulnerability assessment", "Penetration test", "Red team exercise"], why: "Audit = compliance; VA = identify weaknesses; pen test = simulate an attack." },
       { q: "Which assessment identifies, classifies and prioritizes weaknesses but does not judge likelihood of exploitation?", a: ["Vulnerability assessment", "Security audit", "Penetration test", "Black box test"], why: "A VA is the foundational step; it doesn't test exploitability." },
       { q: "Which assessment takes the attacker's role to see whether vulnerabilities are exploitable?", a: ["Penetration test", "Security audit", "Vulnerability assessment", "Compliance review"], why: "It shows exploitability and potential impact." },
-      { q: "Pen testing is especially beneficial for organizations with...", a: ["A mature security posture", "No security controls", "Only cloud workloads", "No IT staff"], why: "Mature organizations get the most from attack simulation." },
+      { q: "Who learns most from a pen test? A company with...", a: ["Its basic protection in order", "No security controls", "Only cloud workloads", "No IT staff"], why: "If the doors are still open, a simple checklist finds more for less money." },
       { q: "Which regulations does the book name when talking about compliance benefits?", a: ["PCI-DSS, HIPAA, GDPR", "SOX only", "ISO 9001", "FERPA"], why: "Compliance with industry standards is one of the benefits of pen testing." },
       { q: "Black box testing is also called...", a: ["Zero-knowledge testing", "Partial-knowledge testing", "Full-knowledge testing", "Structural testing"], why: "The tester starts with no internal information." },
       { q: "Gray box testing is also called...", a: ["Partial-knowledge testing", "Zero-knowledge testing", "Full-knowledge testing", "Blind testing"], why: "The tester gets some details, such as limited-privilege accounts." },
@@ -53,7 +53,7 @@
       { q: "Which are technical risks of pen testing?", a: ["System failure, service disruption, data exposure or loss", "Alarm fatigue, reputational damage", "Liability issues", "Account lockout policies"], why: "Organizational risks are incident response overload, business continuity disruption and reputation damage." },
       { q: "'Use indirect testing' means...", a: ["Collect evidence of likelihood instead of directly exploiting", "Test through third parties", "Only use passive Wi-Fi", "Rely on vendor scans"], why: "It's one of the book's guidelines for avoiding DoS conditions." },
       { q: "What is the safest place for risky tests according to the book?", a: ["Isolated or replicated target environments", "Live production", "Customer laptops", "Public cloud only"], why: "Replicating the environment keeps production safe." },
-      { q: "Cloud customers should...", a: ["Still regularly test their own systems and configurations, even if the provider tests internally", "Never test", "Blame the provider for everything", "Avoid pen testing entirely"], why: "Shared responsibility again: your configuration is your job." }
+      { q: "Cloud customers should...", a: ["Test their own settings and accounts; the provider's tests do not cover those", "Never test", "Blame the provider for everything", "Avoid pen testing entirely"], why: "Shared responsibility again: your configuration is your job." }
     ]
   };
   F.push({ code: "EHE{written_authorization_before_the_first_packet}", m: "m12", title: "Lord Scope Creep's seal", hint: "Beat the final boss in Module 12" });
@@ -74,13 +74,13 @@
     items: [
       { t: "You get nothing but the company name", b: "black", why: "Zero-knowledge testing." },
       { t: "Simulates an external hacker", b: "black", why: "Black box mimics an outsider." },
-      { t: "Finds open ports, active services and shared file systems from scratch", b: "black", why: "Typical black-box activities." },
+      { t: "Has to find the servers before testing them", b: "black", why: "Nobody handed over a list." },
       { t: "You receive a limited-privilege user account", b: "gray", why: "Gray box gives limited-privilege accounts." },
       { t: "Simulates an insider or a user trying to escalate privileges", b: "gray", why: "That's the gray box insider scenario." },
-      { t: "Preferred for web applications and internal systems", b: "gray", why: "The book names this for gray box." },
+      { t: "The owner asks how far one cashier account could get", b: "gray", why: "One ordinary account is partial knowledge." },
       { t: "Partial-knowledge testing", b: "gray", why: "Another name for gray box." },
       { t: "You receive source code and network topology documents", b: "white", why: "Full-knowledge testing." },
-      { t: "Ideal for comprehensive security audits and compliance", b: "white", why: "White box is the thorough one." },
+      { t: "The owner wants every weakness found, whatever it takes to read", b: "white", why: "With everything on the table, little stays hidden." },
       { t: "Reviews source code and internal configurations", b: "white", why: "Only white box gives that access." },
       { t: "Full-knowledge testing", b: "white", why: "Another name for white box." }
     ]
@@ -108,7 +108,7 @@
       { t: "The foundational first step before deeper testing", b: "va", why: "VA is described as foundational." },
       { t: "We need to know if an attacker could really get in and what the impact would be", b: "pt", why: "That's attack simulation." },
       { t: "The tester assumes the attacker's role", b: "pt", why: "Pen test definition." },
-      { t: "Best for organizations with a mature security posture", b: "pt", why: "The book says so." },
+      { t: "Makes sense once the basics are in order", b: "pt", why: "An attack simulation teaches little where the doors are still open." },
       { t: "Shows whether weaknesses are actually exploitable", b: "pt", why: "Pen test outcome." }
     ]
   };
@@ -131,7 +131,7 @@
       { t: "Targets websites, cloud-hosted apps and email servers from the internet", b: "ext", why: "External-facing assets." },
       { t: "Tests firewalls, IDS and perimeter defenses", b: "ext", why: "Perimeter = external test." },
       { t: "An employee's compromised credentials are used to move laterally", b: "int", why: "Internal tests simulate attacks from within." },
-      { t: "Privilege escalation and data exfiltration after getting inside", b: "int", why: "Internal network testing." },
+      { t: "Shows how far a stolen staff account could get", b: "int", why: "Internal network testing." },
       { t: "Phishing, pretexting and baiting", b: "soc", why: "Social engineering techniques." },
       { t: "Shows the need for regular staff training and awareness", b: "soc", why: "Human element." },
       { t: "Impersonating a delivery person to enter a restricted area", b: "phy", why: "Physical testing." },
@@ -183,7 +183,7 @@
       { t: "Scope is documented and signed off", b: "auth", why: "Authorization." },
       { t: "Keep the client informed about tools and techniques", b: "trans", why: "Transparency." },
       { t: "No surprises about how the test will be done", b: "trans", why: "Transparency." },
-      { t: "Share findings only on a need-to-know basis", b: "conf", why: "Confidentiality." },
+      { t: "Show the findings only to people who must act on them", b: "conf", why: "Confidentiality." },
       { t: "Don't discuss the client's weaknesses with outsiders", b: "conf", why: "Confidentiality." },
       { t: "Avoid disrupting the client's operations", b: "resp", why: "Responsibility." },
       { t: "Tell the client immediately about a critical vulnerability", b: "resp", why: "Responsibility." }
@@ -200,7 +200,7 @@
       "Define scope, objectives and timelines, and choose Black/Gray/White Box",
       "Get explicit written authorization and set the rules of engagement",
       "Reconnaissance: passive (OSINT) first, then active (scanning, mapping)",
-      "Exploit vulnerabilities (SQLi, XSS, privilege escalation) with tools like Metasploit and Burp Suite",
+      "Prove a weakness by using it, inside the agreed scope",
       "Maintain access, test lateral movement and document every action",
       "Remove all changes (backdoors, test accounts) and restore systems",
       "Write the report with tool logs and screenshots as evidence",
@@ -308,7 +308,7 @@
       { from: "client", to: "tester", label: "signed OK", color: "green", note: "Explicit <b>written authorization</b> and rules of engagement are agreed before anything else.", set: { tester: "authorized" }, mark: { tester: "good" } },
       { note: "<b>Passive recon:</b> public records, company website, social media (OSINT). Nothing touches the target yet.", set: { tester: "OSINT" } },
       { from: "tester", to: "target", label: "port scan", color: "cyan", note: "<b>Active recon:</b> port scanning, network mapping and service enumeration.", set: { target: "ports mapped" } },
-      { from: "tester", to: "target", label: "SQLi / XSS", color: "red", note: "<b>ATTACK.</b> Imitate real attacks: SQL injection, XSS and privilege escalation with tools like Metasploit and Burp Suite.", mark: { target: "warn" }, set: { target: "vuln found" } },
+      { from: "tester", to: "target", label: "SQLi / XSS", color: "red", note: "<b>ATTACK.</b> Raka tries what a criminal would try, inside the agreed scope, and writes down every step.", mark: { target: "warn" }, set: { target: "vuln found" } },
       { from: "tester", to: "target", label: "persist + pivot", color: "red", note: "Maintain access (simulated backdoors, rootkits) and test lateral movement to expose weak segmentation. Every action is documented.", mark: { target: "bad" }, set: { target: "access kept" } },
       { from: "tester", to: "client", label: "critical vuln!", color: "amber", note: "A critical finding is reported to the client <b>immediately</b>.", set: { client: "alerted" }, mark: { client: "warn" } },
       { from: "tester", to: "target", label: "clean up", color: "green", note: "<b>POST-ATTACK.</b> Remove all changes: backdoors, test accounts. Restore systems to their original state.", mark: { target: "" }, set: { target: "restored" } },
@@ -355,13 +355,13 @@
     { t: "Rules of engagement", d: "Agreed boundaries for the test, set before attacking.", g: "M12" },
     { t: "Passive vs active recon", d: "Passive uses public sources (OSINT); active touches the target with scanning and enumeration.", g: "M12" },
     { t: "OSSTMM", d: "Open-Source Security Testing Methodology Manual by Pete Herzog, built on measurable metrics.", g: "M12" },
-    { t: "ISSAF", d: "Information Systems Security Assessment Framework, supported by OISSG, no longer actively maintained.", g: "M12" },
+    { t: "ISSAF", d: "Information Systems Security Assessment Framework from OISSG. Old, and not updated any more.", g: "M12" },
     { t: "NIST SP 800-115", d: "Technical Guide to Information Security Testing and Assessment: planning, execution, reporting.", g: "M12" },
     { t: "PTES", d: "Penetration Testing Execution Standard, from pre-engagement to reporting.", g: "M12" },
-    { t: "CREST", d: "Council for Registered Ethical Security Testers, a not-for-profit accreditation body.", g: "M12" },
+    { t: "CREST", d: "Council for Registered Ethical Security Testers, which certifies testers and their companies.", g: "M12" },
     { t: "Alarm fatigue", d: "A defender team overloaded by alerts from simulated attacks.", g: "M12" },
     { t: "Written authorization", d: "Explicit signed consent with documented scope; the first ethical rule of pen testing.", g: "M12" },
-    { t: "Remediation validation", d: "A follow-up test to confirm fixes work; the last stage of the post-attack phase.", g: "M12" },
+    { t: "Remediation validation", d: "Testing again after the repairs, to see that they really work.", g: "M12" },
     { t: "Indirect testing", d: "Collecting evidence that an exploit is likely rather than exploiting directly, to avoid DoS conditions.", g: "M12" }
   );
 })();

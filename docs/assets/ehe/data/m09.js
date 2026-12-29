@@ -13,8 +13,8 @@
     flag: "EHE{evil_twin_unmasked}",
     questions: [
       { q: "How long can an SSID be, according to the book?", a: ["32 alphanumeric characters", "16 characters", "64 characters", "8 characters"], why: "An SSID is a unique identifier of up to 32 alphanumeric characters." },
-      { q: "What is the BSSID?", a: ["The MAC address of the access point of the BSS", "The network name", "The IP address of the router", "The WPA passphrase"], why: "SSID is the name; BSSID is the AP's MAC address." },
-      { q: "Which spread-spectrum technique rapidly switches the carrier among frequency channels in a pseudorandom sequence?", a: ["FHSS", "DSSS", "OFDM", "MIMO"], why: "FHSS (also called FH-CDMA) hops frequencies; DSSS multiplies data with a pseudo-random noise code." },
+      { q: "What is the BSSID?", a: ["The MAC address of the access point's radio", "The network name", "The IP address of the router", "The WPA passphrase"], why: "SSID is the name; BSSID is the AP's MAC address." },
+      { q: "Which spread-spectrum technique rapidly switches the carrier among frequency channels in a pseudorandom sequence?", a: ["FHSS", "DSSS", "OFDM", "MIMO"], why: "DSSS covers a wide band all the time; FHSS (or FH-CDMA) keeps jumping between narrow channels." },
       { q: "Which wireless network type covers roughly 10 metres (Bluetooth, Zigbee)?", a: ["WPAN", "WLAN", "WMAN", "WWAN"], why: "Personal area networks are the smallest." },
       { q: "Which technology is associated with WMAN?", a: ["WiMAX", "Zigbee", "Bluetooth", "Wi-Fi"], why: "WiMAX (802.16) covers cities, several kilometres." },
       { q: "Which Windows command shows details of the wireless interface?", a: ["netsh wlan show interfaces", "ipconfig /wifi", "iwconfig", "netstat -w"], why: "It is the command the book names for wireless terminology." },
@@ -46,19 +46,19 @@
       { q: "Which protocol provides authenticated encryption in WPA3-Enterprise?", a: ["GCMP-256", "CCMP", "TKIP", "RC4"], why: "Key derivation uses HMAC-SHA-384 and frame protection uses BIP-GMAC-256." },
       { q: "Which suite can WPA3-Enterprise use for government and military networks?", a: ["SuiteB-192 (CNSA)", "SuiteA-128", "FIPS-64", "CNSA-256 only"], why: "It is the 192-bit security suite." },
       { q: "Which attack uses the same SSID as a trusted network and a stronger beacon signal?", a: ["Honeypot AP / evil twin", "Jamming", "Bluesnarfing", "Ad-hoc attack"], why: "NICs prefer the strongest signal, so victims connect to the attacker's AP." },
-      { q: "What does SSLstrip do in the book's Starbucks scenario?", a: ["Monitors and modifies the victim's traffic", "Jams the radio", "Cracks WEP", "Maps Bluetooth devices"], why: "It can alter data, inject malware or redirect to phishing pages." },
+      { q: "What does SSLstrip do on a fake café network?", a: ["Monitors and modifies the victim's traffic", "Jams the radio", "Cracks WEP", "Maps Bluetooth devices"], why: "It can alter data, inject malware or redirect to phishing pages." },
       { q: "What is a 'soft AP' in a malicious association?", a: ["A fake AP made from the attacker's own Wi-Fi NIC", "A hardware jammer", "A hidden SSID", "A Bluetooth hub"], why: "Client devices then associate with the attacker's laptop." },
       { q: "Why does a jamming attack work against 802.11?", a: ["CSMA/CA requires silence before a station may transmit", "WEP's IV is reused", "ARP is stateless", "TKIP rekeys too often"], why: "Constant noise means stations never see a quiet channel." },
       { q: "Which Aircrack-ng tool puts the card into monitor mode?", a: ["Airmon-ng", "Airodump-ng", "Aireplay-ng", "Airdecap-ng"], why: "Airmon-ng toggles managed/monitor mode." },
-      { q: "Which Aircrack-ng tool captures raw 802.11 frames and gathers WEP IVs?", a: ["Airodump-ng", "Airmon-ng", "Airtun-ng", "Airolib-ng"], why: "Aireplay-ng collects IVs and handshakes; Aircrack-ng does the cracking." },
+      { q: "Which Aircrack-ng tool records the Wi-Fi frames in the air?", a: ["Airodump-ng", "Airmon-ng", "Airtun-ng", "Airolib-ng"], why: "Aireplay-ng collects IVs and handshakes; Aircrack-ng does the cracking." },
       { q: "Which Bluetooth attack sends unsolicited messages (via the device name)?", a: ["Bluejacking", "Bluesnarfing", "Bluebugging", "BluePrinting"], why: "It is annoying but largely harmless." },
       { q: "Which Bluetooth attack steals data, for example by asking for /pb.vcf over OBEX?", a: ["Bluesnarfing", "Bluejacking", "Bluebugging", "BlueSniff"], why: "/pb.vcf is the phonebook and /cal.vcs the calendar." },
       { q: "Which Bluetooth attack gives remote access to intercept or forward calls and texts?", a: ["Bluebugging", "Bluejacking", "BluePrinting", "Bluesnarfing"], why: "The attacker effectively takes control of the phone." },
-      { q: "Which Bluetooth attack footprints the make and model of a device?", a: ["BluePrinting", "BlueSniff", "Bluebugging", "MAC spoofing"], why: "It is reconnaissance for later attacks." },
+      { q: "Which Bluetooth attack only finds out which brand and type a device is?", a: ["BluePrinting", "BlueSniff", "Bluebugging", "MAC spoofing"], why: "It is reconnaissance for later attacks." },
       { q: "Which Bluetooth protocol emulates a serial port?", a: ["RFCOMM", "L2CAP", "SDP", "OBEX"], why: "L2CAP, RFCOMM, SDP and TCS sit in the middleware layer." },
       { q: "Which layer sets up authentication and encryption in the Bluetooth transport protocol group?", a: ["Link Manager Protocol (LMP)", "Baseband", "SDP", "HCI"], why: "LMP handles link setup, authentication and encryption." },
       { q: "Which authentication approach does the book recommend for wireless networks?", a: ["WPA2/WPA3-Enterprise with 802.1X", "WEP with a long key", "WPA with TKIP", "Open network with MAC filtering"], why: "It also recommends verifying the server on the client to stop MITM." },
-      { q: "Which Cisco product does the book list as a wireless security tool?", a: ["Cisco Adaptive Wireless IPS", "Cisco ASA", "Cisco AnyConnect", "Cisco Umbrella"], why: "It is integrated with the Cisco Unified Wireless Network." }
+      { q: "Which Cisco product does the book list as a wireless security tool?", a: ["Cisco Adaptive Wireless IPS", "Cisco ASA", "Cisco AnyConnect", "Cisco Umbrella"], why: "It is Cisco's intrusion prevention system for Wi-Fi." }
     ]
   };
 
@@ -110,7 +110,7 @@
       { t: "SAE (Dragonfly) replaces the PSK exchange", b: "wpa3", why: "Resists offline dictionary attacks." },
       { t: "OWE gives encryption on open networks", b: "wpa3", why: "A WPA3 enhancement." },
       { t: "GCMP-256 and BIP-GMAC-256 in Enterprise mode", b: "wpa3", why: "WPA3-Enterprise algorithms." },
-      { t: "Announced by the Wi-Fi Alliance in January 2018", b: "wpa3", why: "WPA3 date." }
+      { t: "Introduced by the Wi-Fi Alliance in 2018", b: "wpa3", why: "WPA3 date." }
     ]
   };
 
@@ -129,11 +129,11 @@
     ],
     items: [
       { t: "Same SSID as the legitimate AP, with a high-gain antenna and a stronger beacon", b: "twin", why: "NICs pick the strongest signal." },
-      { t: "'Starbucks_WiFi_Free' appears next to the real network", b: ["twin", "rogue"], why: "The book uses this as its rogue AP / SSLstrip example." },
+      { t: "'KopiSenja_Free' appears next to 'KopiSenja'", b: ["twin", "rogue"], why: "The names look alike, and only one belongs to the café." },
       { t: "An unauthorized AP set up with an SSID similar to authorized ones", b: "rogue", why: "Unauthorized AP." },
       { t: "Attacker in a car outside the building; staff laptops auto-connect to the corporate-looking SSID", b: "misassoc", why: "Clients associate with an AP outside the perimeter." },
-      { t: "Rogue AP copies the MAC and SSID of a legitimate AP to beat MAC filtering", b: "macspoof", why: "Spoofing the AP's MAC." },
-      { t: "Laptops connect directly to each other without an AP and without strong authentication", b: "adhoc", why: "Ad-hoc mode needs no AP." },
+      { t: "A fake AP takes over the name and the MAC address of the real one", b: "macspoof", why: "Spoofing the AP's MAC." },
+      { t: "Two laptops share files over Wi-Fi with no AP between them", b: "adhoc", why: "Ad-hoc mode needs no AP." },
       { t: "Nobody can transmit because noise covers the channel", b: "jam", why: "DoS by interference." },
       { t: "Works because 802.11 stations wait for silence (CSMA/CA)", b: "jam", why: "Jamming exploits CSMA/CA." }
     ]
@@ -157,7 +157,7 @@
       { t: "Steals the contact list without the owner knowing", b: "snarf", why: "Data theft." },
       { t: "Remote access to intercept or forward calls and texts", b: "bug", why: "Takes control of the device." },
       { t: "Silently listens to the victim's phone calls", b: "bug", why: "Call interception." },
-      { t: "Footprints the make and model of a device", b: "print", why: "Reconnaissance." },
+      { t: "Finds out which brand and type a device is", b: "print", why: "Reconnaissance." },
       { t: "Identifies a phone's manufacturer from its Bluetooth behaviour", b: "print", why: "Same: fingerprinting." }
     ]
   };
@@ -280,7 +280,7 @@
   D["m09-eviltwin-flow"] = {
     title: "Evil twin: the stronger signal wins",
     icon: "👯",
-    intro: "The book's 'Starbucks_WiFi_Free' story as an animation.",
+    intro: "A café network gets a twin. Watch which one the phone picks.",
     w: 760, h: 320, xp: 20,
     nodes: [
       { id: "ph", label: "Your phone", icon: "📱", x: 110, y: 160, sub: "looking for Wi-Fi" },
@@ -348,7 +348,7 @@
     { t: "SSID", d: "The unique name of a WLAN, up to 32 alphanumeric characters.", g: "M09" },
     { t: "BSSID", d: "The MAC address of the access point (base station) of a basic service set.", g: "M09" },
     { t: "Access point (AP)", d: "Device that connects wireless clients to a wired or wireless network; it works like a switch or hub between WLAN and LAN.", g: "M09" },
-    { t: "DSSS / FHSS", d: "Spread-spectrum techniques: DSSS multiplies data with a pseudo-random noise code; FHSS hops between channels in a pseudorandom sequence.", g: "M09" },
+    { t: "DSSS / FHSS", d: "Two ways to spread a radio signal: DSSS covers a wide band all the time, FHSS jumps between channels in an agreed order.", g: "M09" },
     { t: "WPAN / WLAN / WMAN / WWAN", d: "Personal (~10 m, Bluetooth), local (Wi-Fi), metropolitan (WiMAX) and wide-area (4G/5G) wireless networks.", g: "M09" },
     { t: "802.11i", d: "The security amendment that introduced TKIP and AES, defining WPA2-Personal and -Enterprise.", g: "M09" },
     { t: "WEP", d: "Wired Equivalent Privacy: RC4 with a 24-bit IV and CRC-32, introduced in 1997 and deprecated in 2004.", g: "M09" },

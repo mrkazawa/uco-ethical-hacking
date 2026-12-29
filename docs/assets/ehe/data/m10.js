@@ -20,7 +20,7 @@
       { q: "The 2022 Uber breach (book example for M3) relied on which technique?", a: ["MFA fatigue (spamming push notifications until someone approves)", "SQL injection", "SIM swapping", "Rolling code replay"], why: "The attacker repeated push prompts until the employee approved one." },
       { q: "In the Alissa Knight / Noname Security study, how many of the 55 mobile banking apps had hardcoded API keys?", a: ["54", "12", "31", "55"], why: "54 of 55 apps, a textbook M1 (Improper Credential Usage) case." },
       { q: "'Debugging enabled in production' is a typical example of which mobile risk?", a: ["M8 Security Misconfiguration", "M6 Inadequate Privacy Controls", "M9 Insecure Data Storage", "M5 Insecure Communication"], why: "M8 includes debugging left on, unnecessary permissions and default credentials." },
-      { q: "An invisible iFrame hides a bank login under a 'Claim Your Prize' button. This is...", a: ["Framing / clickjacking", "A baseband attack", "Dynamic runtime injection", "SSLStrip"], why: "Clickjacking is also known as a user interface redress attack." },
+      { q: "An invisible iFrame hides a bank login under a 'Claim Your Prize' button. This is...", a: ["Framing / clickjacking", "A baseband attack", "Dynamic runtime injection", "SSLStrip"], why: "Another name for clickjacking is UI redressing." },
       { q: "Malware that captures SMS one-time passwords and forwards them to the attacker is called...", a: ["Man-in-the-Mobile", "Man-in-the-Middle", "Man-in-the-Cloud", "SIM cloning"], why: "Man-in-the-Mobile intercepts OTPs on the phone itself." },
       { q: "Baseband attacks target which component?", a: ["The GSM/3GPP baseband processor", "The S@T browser on the SIM", "The NFC controller", "The Wi-Fi driver only"], why: "A rogue cell tower talking to the baseband processor is the book's example." },
       { q: "What does <b>SSLStrip</b> do?", a: ["Silently downgrades HTTPS connections to HTTP", "Replaces DNS records", "Clones QR login codes", "Overwrites device firmware"], why: "The victim thinks the session is fine while it is sent in clear text." },
@@ -41,7 +41,7 @@
       { q: "Missing anti-rollback protection belongs to which OWASP IoT threat?", a: ["Lack of Secure Update Mechanisms", "Lack of Device Management", "Insecure Default Settings", "Insufficient Privacy Protection"], why: "Update mechanisms need firmware validation, secure delivery and anti-rollback." },
       { q: "The Mirai botnet (2016) mainly exploited...", a: ["Default usernames and passwords on cameras, DVRs and routers", "Zero-day Bluetooth flaws", "Rolling codes", "SQL injection"], why: "Weak default credentials let it enlist devices for DDoS." },
       { q: "What is the order of an IoT DDoS attack in the book?", a: ["Gain remote access, inject malware, launch attack via C&C, impact on target", "Inject malware, jam the signal, replay the code, impact", "Enumerate buckets, exfiltrate, cover tracks, impact", "Phish, harvest, pivot, encrypt"], why: "Compromised devices obey the command-and-control server." },
-      { q: "A rolling code attack uses which combination?", a: ["A jammer plus a sniffer", "Phishing plus a keylogger", "Bluetooth pairing plus MITM", "SQLi plus XSS"], why: "Jamming stops the car from receiving the code while the sniffer records it." },
+      { q: "A rolling code attack uses which combination?", a: ["A jammer plus a sniffer", "Phishing plus a keylogger", "Bluetooth pairing plus MITM", "SQLi plus XSS"], why: "The car never hears the code, so it stays valid, and the attacker now has a copy." },
       { q: "Which tools does the book name for rolling code attacks?", a: ["HackRF One and RFCrack", "CatSniffer and KillerBee", "Nmap and Airmon-ng", "Wireshark and tcpdump"], why: "Both are RF tools used to capture and replay key fob signals." },
       { q: "What does <b>BlueBorne</b> need on the target?", a: ["Only that Bluetooth is turned on", "A paired device", "Discoverable mode", "A jailbroken OS"], why: "No pairing, user interaction or discoverable mode is required." },
       { q: "Which command puts the wireless card into monitor mode in the book's camera-sniffing steps?", a: ["airmon-ng start wlan0", "airodump-ng wlan0mon", "iwconfig wlan0mon channel 11", "nmap -sn"], why: "Monitor mode comes first; airodump-ng then lists the networks." },
@@ -50,7 +50,7 @@
       { q: "OT stands for Operational Technology. What does it control?", a: ["Physical devices and industrial processes", "Email and web payments", "Cloud logs", "Mobile app stores"], why: "OT monitors and controls switches, pumps, valves, sensors, robots and more." },
       { q: "Which are ICS components named in the book?", a: ["SCADA, RTUs, PLCs, DCSs", "SIEM, CASB, IDaaS, HMD", "MDM, MAM, EMM, BYOD", "WAF, IPS, NAC, DLP"], why: "Industrial control systems include SCADA, RTUs, PLCs and DCSs." },
       { q: "Which are <i>non-proprietary</i> industrial protocols in the book?", a: ["Modbus, OPC, DNP3, CIP", "S7, CDA, SRTP", "MQTT, ZigBee, 6LoWPAN", "HTTP, FTP, Telnet"], why: "S7, CDA and SRTP are the proprietary ones." },
-      { q: "The Purdue model is derived from...", a: ["PERA (Purdue Enterprise Reference Architecture)", "The OSI model", "NIST CSF", "ISO 9001"], why: "It is also known as the Industrial Automation and Control System reference model." },
+      { q: "The Purdue model is derived from...", a: ["PERA (Purdue Enterprise Reference Architecture)", "The OSI model", "NIST CSF", "ISO 9001"], why: "Its levels run from the machines at 0 up to the office network at 4 and 5." },
       { q: "What separates the Enterprise (IT) zone from the Manufacturing (OT) zone?", a: ["The Industrial DMZ (IDMZ)", "Level 0", "A VLAN trunk", "A honeypot"], why: "The IDMZ is a buffer that inspects, filters and isolates traffic." },
       { q: "Which Purdue level holds data historians and MES?", a: ["Level 3 (Operational Systems / Site Operations)", "Level 1", "Level 4", "Level 0"], why: "Level 3 covers production management, batch management, historians and MES." },
       { q: "Level 2 of the Purdue model (Control Systems / Area Supervisory Controls) contains...", a: ["DCS, SCADA software and HMIs", "Only physical sensors", "ERP servers", "Domain controllers"], why: "Level 2 is the supervisory layer; Level 1 holds intelligent devices such as RTUs and PID controllers." },
@@ -213,7 +213,7 @@
         choices: [
           { t: "Enroll devices in an MDM with passcode, remote lock/wipe and rooted/jailbroken detection", next: "s2", score: 20, fb: "MDM gives you remote lock, remote wipe, policy enforcement and inventory for company and BYOD devices." },
           { t: "Send a polite email asking everyone to be careful", next: "s2", score: -15, fb: "Awareness helps, but without technical controls nothing is enforced." },
-          { t: "Let phones join the main office Wi-Fi so it is 'simple'", next: "s2", score: -25, fb: "BYOD devices on the same network as everything else widen the attack surface. The book suggests a separate corporate Wi-Fi for BYOD." }
+          { t: "Let phones join the main office Wi-Fi so it is 'simple'", next: "s2", score: -25, fb: "On one shared network, an infected phone can reach everything. Give private phones their own Wi-Fi." }
         ]
       },
       s2: {
@@ -416,7 +416,7 @@
     { t: "MDM", d: "Mobile Device Management: distributes apps and settings and enforces passcode, remote lock/wipe and rooted-device detection.", g: "M10" },
     { t: "BYOD", d: "Bring Your Own Device: staff use personal devices for work, raising risks like data leakage and lost devices.", g: "M10" },
     { t: "ZTNA", d: "Zero Trust Network Access: verify user and device for every access request; one of the book's BYOD measures.", g: "M10" },
-    { t: "IoT / IoE", d: "Internet of Things (or Everything): web-enabled devices that sense, collect and transmit data.", g: "M10" },
+    { t: "IoT / IoE", d: "Internet of Things: ordinary objects with a sensor and a network connection.", g: "M10" },
     { t: "Four IoT layers", d: "Perception (sensor), Network, Data Processing (middleware) and Application.", g: "M10" },
     { t: "Mirai", d: "A 2016 botnet built from cameras, DVRs and routers with default usernames and passwords, used for DDoS.", g: "M10" },
     { t: "Rolling code attack", d: "Using a jammer and sniffer to capture key fob codes and replay one that the car never received.", g: "M10" },
@@ -425,7 +425,7 @@
     { t: "IIoT / Industry 4.0", d: "IoT applied to industrial operations, resulting from IT/OT convergence.", g: "M10" },
     { t: "Purdue model", d: "Derived from PERA: Enterprise zone (L5-L4), IDMZ, and Manufacturing zone (L3-L0).", g: "M10" },
     { t: "IDMZ", d: "Industrial DMZ: the buffer between IT and OT that inspects, filters and isolates traffic.", g: "M10" },
-    { t: "Zones and conduits", d: "A network segregation technique to isolate networks and assets in OT.", g: "M10" },
+    { t: "Zones and conduits", d: "Splitting a factory network into small parts, so trouble stays in one of them.", g: "M10" },
     { t: "HMI", d: "Human-Machine Interface used by operators at Level 2; nicknamed 'Hacker-Machine Interface' in the book.", g: "M10" },
     { t: "mbtget", d: "A Perl-based command-line tool for Modbus transactions (TCP and RTU).", g: "M10" }
   );

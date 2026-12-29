@@ -3,7 +3,7 @@ site_name = "EHE Cyber Range"
 site_description = "A playful, hands-on companion to Ethical Hacking Essentials v2 — simulations, labs and boss fights. Universitas Ciputra."
 site_author = "Yustus Eko Oktian"
 site_url = "http://localhost:8080/"
-copyright = "Learning companion for EHE v2. Built for authorized, educational use only."
+copyright = "Independent learning companion for EHE v2. Not made or approved by EC-Council. For authorized, educational use only."
 
 nav = [
   { "Start here" = "index.md" },

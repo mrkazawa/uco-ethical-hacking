@@ -28,7 +28,7 @@
       { q: "What are the three layers of a web application architecture?", a: ["Client/presentation, business logic and database", "Access, core and distribution", "Network, transport and session", "Front, middle and cache"], why: "The book names the presentation (client), business logic and database layers." },
       { q: "Which kinds of pages does the web server forward to the application server?", a: ["Dynamic pages (.PHP, .ASP, .CFM)", "Static .html and .htm pages", "CSS files only", "Images only"], why: "Static pages are served directly; dynamic ones need an application server to run scripts." },
       { q: "What are the three operations in the web service architecture?", a: ["Publish, Find, Bind", "Get, Post, Put", "Register, Query, Update", "Request, Respond, Close"], why: "Service provider, requester and registry interact through publish, find and bind." },
-      { q: "What is WSDL?", a: ["An XML-based language that describes a web service", "A directory service for lookups", "A SOAP security extension", "A JSON schema"], why: "UDDI is the directory service; WS-Security is the SOAP security extension." },
+      { q: "What is WSDL?", a: ["An XML file that lists what a web service can do", "A directory service for lookups", "A SOAP security extension", "A JSON schema"], why: "UDDI is the directory service; WS-Security is the SOAP security extension." },
       { q: "Which HTTP method creates a resource in REST (as the book lists it)?", a: ["POST", "GET", "PUT", "DELETE"], why: "GET retrieves, POST creates, PUT updates, DELETE removes." },
       { q: "Which web service style is XML-based, has strict standards and is common in banking and healthcare?", a: ["SOAP", "REST", "gRPC", "GraphQL"], why: "SOAP is strict and transport independent; REST commonly uses JSON." },
       { q: "In OWASP Top 10 (2021), what is A01?", a: ["Broken Access Control", "Injection", "Cryptographic Failure", "Insecure Design"], why: "Restrictions on what users may do are not properly enforced." },
@@ -84,7 +84,7 @@
       { t: "Client-side-only validation that can be bypassed", b: "a05", why: "Unvalidated input is a subtopic of A05 in the book." },
       { t: "Session ID visible in the URL (jsessionid=...)", b: "a07", why: "The book uses this as a session-fixation enabler under A07." },
       { t: "User stays logged in on a public computer with a very long timeout", b: "a07", why: "Timeout exploitation." },
-      { t: "feed.php?url= changed to http://localhost/admin", b: "a10", why: "The server makes an unintended request." },
+      { t: "A link preview opens http://localhost/admin", b: "a10", why: "The server makes an unintended request." },
       { t: "Scanning ports through the server using 127.0.0.1", b: "a10", why: "That is XSPA, a type of SSRF." }
     ]
   };
@@ -100,10 +100,10 @@
       { id: "oob", label: "Out-of-band", icon: "📮", desc: "Different channel (DNS, HTTP)" }
     ],
     items: [
-      { t: "Error message shows <code>ORA-292257: host SCOTT unknown</code>", b: "inband", why: "Error-based is in-band." },
+      { t: "The page shows a database error with a real user name in it, <code>admin_batik</code>", b: "inband", why: "Error-based is in-band." },
       { t: "<code>ORDER BY 10--</code> to count columns, then <code>UNION SELECT</code>", b: "inband", why: "UNION-based is in-band." },
-      { t: "UNION ALL SELECT creditCardNumber,1,1 FROM CreditCardTable", b: "inband", why: "Results are returned on the page." },
-      { t: "<code>id=67 and 1=2</code> shows nothing, <code>and 1=1</code> shows the item", b: "blind", why: "Boolean-based blind." },
+      { t: "<code>UNION SELECT name, phone, 1 FROM suppliers</code> adds supplier numbers to the product list", b: "inband", why: "Results are returned on the page." },
+      { t: "<code>no=12 AND 1=2</code> gives an empty page, <code>AND 1=1</code> the normal one", b: "blind", why: "Boolean-based blind." },
       { t: "<code>WAITFOR DELAY '0:0:10'--</code>", b: "blind", why: "Time-based blind." },
       { t: "MySQL <code>BENCHMARK(howmanytimes, do this)</code>", b: "blind", why: "Time-based blind on MySQL." },
       { t: "MS SQL <code>xp_dirtree</code> sends a DNS request to the attacker's server", b: "oob", why: "Out-of-band over DNS." },
@@ -144,7 +144,7 @@
       "The web application server runs the requested script",
       "The application accesses the database using SQL",
       "The database results travel back to the web server",
-      "The web server sends the final response to the browser"
+      "The finished page travels back to the browser"
     ],
     notes: [
       "Everything starts with an HTTP request.",
@@ -159,12 +159,12 @@
   D["m08-union-steps"] = {
     title: "UNION SQLi, step by step",
     icon: "🪜",
-    prompt: "In the book's UNION-based attack, in what order does the attacker work?",
+    prompt: "In what order does a UNION-based attack work?",
     xp: 50,
     items: [
-      "Find the number of columns by increasing <code>ORDER BY n--</code> until an error appears",
-      "Find which columns accept which data types with <code>UNION SELECT 1,null,null--</code>",
-      "Extract data with <code>UNION ALL SELECT creditCardNumber,1,1 FROM CreditCardTable</code>"
+      "Raise <code>ORDER BY n--</code> until the page breaks: now you know the number of columns",
+      "Learn which columns can show text, with test values such as <code>UNION SELECT null,'a',null--</code>",
+      "Ask for the data: <code>UNION SELECT name, phone, 1 FROM suppliers</code>"
     ],
     notes: [
       "The UNION needs the same number of columns as the original query.",
@@ -184,9 +184,9 @@
     nodes: {
       s1: {
         who: "👨‍💻 Pak Anton (owner)",
-        text: "Rani! Someone requested <code>item.aspx?id=67 and 1=2</code> and then <code>id=67 and 1=1</code>. The page changed between them. Is that bad?",
+        text: "Rani! Someone opened <code>kain?no=12 AND 1=2</code> and then <code>kain?no=12 AND 1=1</code>. First an empty page, then the cloth. Is that bad?",
         choices: [
-          { t: "Yes: it is a Boolean blind SQLi test, the app builds SQL from the id parameter", next: "s2", score: 15, fb: "Correct: true and false conditions giving different pages reveal an injection point." },
+          { t: "Yes: it is a Boolean blind SQLi test, the app builds SQL from the number in the address", next: "s2", score: 15, fb: "Correct: true and false conditions giving different pages reveal an injection point." },
           { t: "No, probably a customer testing the page", next: "s2b", score: -20, fb: "A page that reacts to AND 1=1 versus AND 1=2 is exactly how the book detects a vulnerable parameter." }
         ]
       },
@@ -194,7 +194,7 @@
         who: "👨‍💻 Pak Anton",
         text: "How do we fix the code?",
         choices: [
-          { t: "Use prepared statements with parameterized queries", next: "s3", score: 20, fb: "Data and commands are separated, so input cannot change the query structure." },
+          { t: "Send the input as a parameter, with prepared statements", next: "s3", score: 20, fb: "Data and commands are separated, so input cannot change the query structure." },
           { t: "Add a JavaScript check in the browser to block quotes", next: "s3", score: -15, fb: "Client-side validation is bypassed trivially (WebScarab, Burp...). Validation must be server-side." }
         ]
       },
@@ -254,7 +254,7 @@
         name: "Static page (.html)",
         start: "The user asks for a plain .html page.",
         steps: [
-          { from: "cl", to: "ws", label: "GET /index.html", color: "blue", note: "<b>1.</b> The browser sends an HTTP request." },
+          { from: "cl", to: "ws", label: "GET /index.html", color: "blue", note: "<b>1.</b> You open a page, and the browser asks the web server for it." },
           { from: "ws", to: "cl", label: "index.html", color: "green", note: "<b>2.</b> A static .htm/.html page is served <b>directly</b> by the web server. No app server, no database." }
         ]
       },
@@ -268,7 +268,7 @@
           { from: "app", to: "db", label: "SQL query", color: "purple", note: "<b>4.</b> The script queries the database with SQL. <i>This is where SQL injection lives.</i>", mark: { db: "warn" } },
           { from: "db", to: "app", label: "results", color: "purple", note: "<b>5.</b> Results return to the application.", mark: { db: "" } },
           { from: "app", to: "ws", label: "HTML", color: "amber", note: "The generated page goes back to the web server." },
-          { from: "ws", to: "cl", label: "final page", color: "green", note: "<b>6.</b> The web server sends the final response to the browser." }
+          { from: "ws", to: "cl", label: "final page", color: "green", note: "<b>6.</b> The finished page travels back to you." }
         ]
       }
     ]
@@ -300,20 +300,20 @@
   D["m08-ssrf-flow"] = {
     title: "SSRF: making the server do the dirty work",
     icon: "🪃",
-    intro: "The book's feed.php example: the app fetches a URL for the user.",
+    intro: "A chat app shows a preview of every link. To do that, its server opens the link.",
     w: 760, h: 300, xp: 20,
     nodes: [
       { id: "atk", label: "Attacker", icon: "🦹", x: 90, y: 150, sub: "" },
-      { id: "app", label: "feed.php", icon: "🌐", x: 330, y: 150, sub: "fetches any URL" },
-      { id: "ext", label: "External site", icon: "☁️", x: 640, y: 60, sub: "externalsite.com" },
+      { id: "app", label: "/preview", icon: "🌐", x: 330, y: 150, sub: "fetches any URL" },
+      { id: "ext", label: "External site", icon: "☁️", x: 640, y: 60, sub: "blog.example" },
       { id: "adm", label: "Internal /admin", icon: "🔒", x: 640, y: 240, sub: "localhost only" }
     ],
     links: [["atk", "app"], ["app", "ext"], ["app", "adm"]],
-    start: "Intended use: <code>https://xyz.com/feed.php?url=externalsite.com/feed</code>",
+    start: "Intended use: <code>https://chat.example/preview?link=blog.example/menu</code>",
     steps: [
-      { from: "atk", to: "app", label: "url=external/feed", color: "blue", note: "<b>Normal.</b> A user asks the app to load an external feed." },
-      { from: "app", to: "ext", label: "GET /feed", color: "blue", note: "The server fetches the feed on the user's behalf." },
-      { from: "atk", to: "app", label: "url=localhost/admin", color: "red", note: "<b>Attack.</b> The attacker swaps the URL for <code>http://localhost/admin</code>.", mark: { atk: "bad" } },
+      { from: "atk", to: "app", label: "link=blog/menu", color: "blue", note: "<b>Normal.</b> Someone shares a link, and the app wants to show a preview." },
+      { from: "app", to: "ext", label: "GET /menu", color: "blue", note: "The server opens the page for the user." },
+      { from: "atk", to: "app", label: "link=localhost/admin", color: "red", note: "<b>Attack.</b> The attacker shares <code>http://localhost/admin</code>.", mark: { atk: "bad" } },
       { from: "app", to: "adm", label: "GET /admin", color: "red", note: "The request now comes <b>from the server itself</b>, so host-based trust lets it in.", set: { adm: "trusts the server" }, mark: { adm: "warn" } },
       { from: "adm", to: "app", label: "admin data", color: "amber", note: "Internal resources, files, ports and IPs may be exposed (even RCE in the worst case).", mark: { adm: "bad" } },
       { from: "app", to: "atk", label: "leaked!", color: "amber", note: "The app passes the internal data to the attacker." },
@@ -358,7 +358,7 @@
     { t: "Injection", d: "Untrusted data sent to an interpreter: SQL, command, LDAP injection and XSS.", g: "M08" },
     { t: "Security misconfiguration", d: "Insecure defaults, verbose errors, open storage and other settings errors. The book calls it the most common issue.", g: "M08" },
     { t: "Parameter tampering", d: "Changing values in cookies, hidden fields or URL query strings. Tools: WebScarab, WebSploit.", g: "M08" },
-    { t: "SSRF", d: "Server-Side Request Forgery: tricking the server into making unintended requests, e.g. to localhost/admin. XSPA scans ports this way.", g: "M08" },
+    { t: "SSRF", d: "Server-Side Request Forgery: the server opens an address the attacker chose, e.g. localhost/admin. Used to scan ports, it is called XSPA.", g: "M08" },
     { t: "Burp Suite", d: "A web testing toolkit with intercepting proxy, Spider, scanner, Intruder, Repeater and Sequencer.", g: "M08" },
     { t: "SQL injection", d: "Exploiting unsanitized input to alter SQL queries. The flaw is in the web application, not the database.", g: "M08" },
     { t: "In-band SQLi", d: "Results come over the same channel: error-based and UNION-based.", g: "M08" },

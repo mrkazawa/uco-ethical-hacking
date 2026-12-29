@@ -18,7 +18,7 @@
       { q: "Where does a switch keep its MAC-to-port table?", a: ["CAM (Content Addressable Memory)", "ROM", "NVRAM", "DNS cache"], why: "The table lives in CAM, which has a fixed size, and that is exactly what MAC flooding abuses." },
       { q: "Why can ARP be spoofed so easily?", a: ["It is stateless and does not verify the sender", "It uses weak encryption", "It only works over Wi-Fi", "It runs on port 23"], why: "ARP is stateless: a machine may send or accept an unsolicited ARP reply without any check." },
       { q: "What state does a switch enter once its MAC table is completely full?", a: ["Fail-open mode (acts like a hub)", "Fail-closed mode", "Standby mode", "Shutdown mode"], why: "In fail-open mode the switch broadcasts to all ports, so a sniffer sees everything." },
-      { q: "Which tool of the dsniff suite performs MAC flooding?", a: ["macof", "Yersinia", "Kismet", "XArp"], why: "macof floods the switch with random MAC and IP addresses." },
+      { q: "Which tool of the dsniff suite performs MAC flooding?", a: ["macof", "Yersinia", "Kismet", "XArp"], why: "macof fills the switch's address table with invented senders." },
       { q: "How many entries per minute can macof flood into a switch (book figure)?", a: ["131,000", "1,000", "13,100", "1,310,000"], why: "The book states macof can generate about 131,000 entries per minute." },
       { q: "Which tools does the book name for DHCP starvation?", a: ["Yersinia and Dhcpig", "macof and arpspoof", "LOIC and HOIC", "Kismet and XArp"], why: "Yersinia and Dhcpig flood the DHCP server with requests using spoofed MAC addresses." },
       { q: "What is the arpspoof syntax given in the book?", a: ["arpspoof -i [Interface] -t [Target Host]", "arpspoof -a [Host] -m [MAC]", "arpspoof -s [IP] -p 23", "arpspoof --flood [Interface]"], why: "-i picks the interface and -t the target host; you can run it in reverse for the other direction." },
@@ -33,8 +33,8 @@
       { q: "At which OSI layer does an HTTP flood operate?", a: ["Application layer (Layer 7)", "Network layer", "Transport layer", "Data link layer"], why: "HTTP floods mimic legitimate web requests, so they live at Layer 7." },
       { q: "Which HTTP/2 flaw powered Google's 398 million requests-per-second attack (Oct 2023)?", a: ["Rapid Reset", "Slow Read", "Heartbleed", "Ping of Death"], why: "Rapid Reset sends requests and cancels them immediately." },
       { q: "What does a server send back when UDP flood packets hit closed ports?", a: ["ICMP Destination Unreachable", "TCP RST", "ICMP Echo Reply", "An ARP reply"], why: "No application is listening on the random port, so the server answers Destination Unreachable, wasting its resources." },
-      { q: "What is the default ICMP flood threshold mentioned in the book?", a: ["1000 packets per second", "100 packets per second", "10,000 packets per second", "500 packets per second"], why: "Beyond the threshold the router rejects further ICMP echo requests from the same security zone." },
-      { q: "In a SYN flood, how long does a half-open connection stay in the listen queue (book)?", a: ["At least 75 seconds", "5 seconds", "30 seconds", "300 seconds"], why: "The attacker never sends the final ACK, so the slots stay occupied." },
+      { q: "What is the default ICMP flood threshold mentioned in the book?", a: ["1000 packets per second", "100 packets per second", "10,000 packets per second", "500 packets per second"], why: "Above a set limit the router simply stops answering pings." },
+      { q: "In a SYN flood, how long does a half-open connection stay in the listen queue (book)?", a: ["At least 75 seconds", "5 seconds", "30 seconds", "300 seconds"], why: "The last ACK never comes, so every place stays taken." },
       { q: "Which countermeasure helps against a SYN flood?", a: ["TCP SYN cookie protection", "Static ARP entries", "DNSSEC", "HSTS"], why: "SYN cookies are on the book's DoS countermeasure list." },
       { q: "Which attack sends spoofed-source queries to open DNS resolvers so that large replies hit the victim?", a: ["DNS amplification", "DNS poisoning", "DHCP starvation", "MAC flooding"], why: "Small queries trigger large responses, which are aimed at the spoofed victim." },
       { q: "Which tool floods a target with TCP, UDP or HTTP requests?", a: ["LOIC (Low Orbit Ion Cannon)", "Wireshark", "Caido", "Yersinia"], why: "LOIC is the book's example of an application-based DoS tool." },
@@ -91,11 +91,11 @@
       { t: "Mimics legitimate requests at Layer 7", b: "http", why: "HTTP flood = application layer." },
       { t: "Google's 398 million requests/second via Rapid Reset", b: "http", why: "Rapid Reset abuses HTTP/2." },
       { t: "Random ports are hit; server answers 'Destination Unreachable'", b: "udp", why: "No listener on the port, so ICMP Destination Unreachable." },
-      { t: "Online game server starts lagging and kicking players", b: "udp", why: "The book's gaming-server example." },
+      { t: "A game server stutters while packets hit random ports", b: "udp", why: "Games send UDP, and so does this flood." },
       { t: "Floods of pings (Echo Requests); default threshold 1000 packets/s", b: "icmp", why: "Echo Request / Echo Reply." },
       { t: "Server replies with an Echo Reply to every request", b: "icmp", why: "Echo Reply is the answer to a ping." },
       { t: "The final ACK of the handshake never arrives", b: "syn", why: "Half-open connections fill the listen queue." },
-      { t: "Half-open entries sit in the listen queue for at least 75 s", b: "syn", why: "Book figure for the SYN flood." },
+      { t: "Half-open connections wait in a queue until they time out", b: "syn", why: "Only the last step of the handshake is missing." },
       { t: "Countered by TCP SYN cookie protection", b: "syn", why: "SYN cookies are the book's countermeasure." },
       { t: "Spoofed queries to open resolvers; big replies hit the victim", b: "dns", why: "Small queries, large responses." },
       { t: "Small request in, huge response out to someone else", b: "dns", why: "That is amplification." }
@@ -159,7 +159,7 @@
     xp: 50,
     items: [
       "Attacker joins the network and watches it (Wireshark/tcpdump) to learn IP-to-MAC mappings",
-      "Attacker sends unsolicited ARP replies to User A and User B, each claiming the other's IP with the attacker's MAC",
+      "The laptop and the router each get a false ARP reply: 'the other one is at my MAC address'",
       "Traffic between A and B now routes through the attacker",
       "Attacker intercepts, modifies (injects) or blocks (DoS) the traffic"
     ],
@@ -243,7 +243,7 @@
         text: "One more thing: sales reps log in over café Wi-Fi, and their sessions could be stolen. What is your last improvement?",
         choices: [
           { t: "HTTPS everywhere with HSTS, Secure + HttpOnly cookies, a new session ID after login, and session timeouts", next: "endWin", score: 20, fb: "All of these are on the book's session hijacking countermeasure list." },
-          { t: "Put the session ID in the URL so support can debug faster", next: "endMeh", score: -20, fb: "Session IDs in URLs make theft and fixation easy." }
+          { t: "Show the session ID in the address, so the help desk can look along", next: "endMeh", score: -20, fb: "Session IDs in URLs make theft and fixation easy." }
         ]
       },
       endWin: { who: "🏆 Pak Hendra", text: "Gateway protected, protocols encrypted, floods under control and sessions hardened. You just earned yourself a coffee (a secure one).", end: "win" },
@@ -316,7 +316,7 @@
       { from: "eve", to: "dhcp", label: "REQUEST (MAC 1)", color: "red", note: "The attacker sends a flood of DHCP requests, each with a <b>spoofed MAC address</b>.", set: { dhcp: "Pool: shrinking..." } },
       { from: "eve", to: "dhcp", label: "REQUEST (MAC 2..n)", color: "red", note: "The server thinks each request comes from a different device and hands out an address every time.", set: { dhcp: "Pool: EMPTY ⚠" }, mark: { dhcp: "bad" } },
       { from: "user", to: "dhcp", label: "DHCP DISCOVER", color: "blue", note: "A legitimate user arrives and asks for an address." },
-      { from: "dhcp", to: "user", label: "no IPs left", color: "gray", drop: true, note: "<b>Denial of service.</b> No free address: valid users cannot obtain or renew an IP.", set: { user: "no network 😢" }, mark: { user: "bad" } }
+      { from: "dhcp", to: "user", label: "no IPs left", color: "gray", drop: true, note: "<b>Denial of service.</b> Every address is taken, so a new laptop gets none.", set: { user: "no network 😢" }, mark: { user: "bad" } }
     ]
   };
 
@@ -340,7 +340,7 @@
       { from: "zom", to: "ref", label: "tiny query", color: "red", note: "Each zombie sends a <b>small</b> DNS query to an open resolver, with the <b>victim's IP as the (spoofed) source</b>." },
       { from: "ref", to: "vic", label: "HUGE answer", color: "amber", note: "The resolver replies to the spoofed address with a much <b>larger</b> response, sent to the victim.", set: { vic: "bandwidth drowning" }, mark: { vic: "bad" } },
       { from: "ref", to: "vic", label: "HUGE answer", color: "amber", note: "Multiply by thousands of zombies and many reflectors. The victim never asked for anything, yet it is overwhelmed." },
-      { set: { ref: "inbound from service ports blocked" }, mark: { ref: "good" }, note: "<b>Defence.</b> Among the book's measures: block inbound packets from reflection-server service ports, and prevent fraudulently addressed packets at the ISP level." }
+      { set: { ref: "inbound from service ports blocked" }, mark: { ref: "good" }, note: "<b>Defence.</b> Drop answers to questions you never asked, and choose a provider that stops packets with a false sender address." }
     ]
   };
 
@@ -355,7 +355,7 @@
       { id: "eve", label: "Attacker", icon: "🦹", x: 380, y: 230, sub: "on the same Wi-Fi" }
     ],
     links: [["user", "srv"], ["eve", "user"], ["eve", "srv"]],
-    start: "Authentication usually happens only at the start of a session. After that the server trusts the session ID token.",
+    start: "You prove who you are once. After that the session ID speaks for you.",
     steps: [
       { from: "user", to: "srv", label: "login", color: "blue", note: "Sari logs in over an <b>unencrypted</b> connection." },
       { from: "srv", to: "user", label: "Session ID", color: "green", note: "The server answers with a session ID token. From now on that token <i>is</i> Sari." },
@@ -370,29 +370,29 @@
   D["m07-fixation-flow"] = {
     title: "Session fixation: planting the ID first",
     icon: "📌",
-    intro: "The book's citibank.com example. The attacker steals nothing; he sets the ID before login.",
+    intro: "A batik shop hands out the session ID too early. The attacker steals nothing; the ID is chosen before the login.",
     w: 760, h: 300, xp: 20,
     nodes: [
       { id: "atk", label: "Attacker", icon: "🦹", x: 110, y: 150, sub: "" },
       { id: "vic", label: "Victim", icon: "👩", x: 380, y: 60, sub: "" },
-      { id: "bank", label: "citibank.com", icon: "🏦", x: 650, y: 150, sub: "" }
+      { id: "bank", label: "Batik shop", icon: "🏪", x: 650, y: 150, sub: "" }
     ],
     links: [["atk", "bank"], ["atk", "vic"], ["vic", "bank"]],
     start: "The server hands out a session ID <i>before</i> the user logs in. That is the weakness.",
     steps: [
-      { from: "atk", to: "bank", label: "visit site", color: "blue", note: "The attacker opens the bank's site." },
-      { from: "bank", to: "atk", label: "SID=0D6441FEA4496C2", color: "green", note: "The bank issues a session ID: <code>0D6441FEA4496C2</code>.", set: { bank: "SID 0D64... (not logged in)" } },
-      { from: "atk", to: "vic", label: "link ?SID=0D64...", color: "red", note: "The attacker sends the victim a link: <code>http://citibank.com/?SID=0D6441FEA4496C2</code>." },
-      { from: "vic", to: "bank", label: "login with SID", color: "blue", note: "The victim clicks and logs in, <b>using the attacker's session ID</b>.", set: { bank: "SID 0D64... = VICTIM ✔" }, mark: { bank: "warn" } },
+      { from: "atk", to: "bank", label: "visit site", color: "blue", note: "The attacker opens the shop's site." },
+      { from: "bank", to: "atk", label: "sid=7f3a91c4e0", color: "green", note: "The shop hands out a session ID: <code>7f3a91c4e0</code>.", set: { bank: "SID 7f3a... (not logged in)" } },
+      { from: "atk", to: "vic", label: "link ?SID=7f3a...", color: "red", note: "The attacker mails that ID to a customer inside a link: <code>https://batik.example/?sid=7f3a91c4e0</code>." },
+      { from: "vic", to: "bank", label: "login with SID", color: "blue", note: "The customer clicks and logs in. The shop ties the account to <b>the ID the attacker already knows</b>.", set: { bank: "SID 7f3a... = VICTIM ✔" }, mark: { bank: "warn" } },
       { from: "atk", to: "bank", label: "same URL", color: "red", note: "The attacker uses the very same URL with the same SID." },
-      { from: "bank", to: "atk", label: "victim's account", color: "amber", note: "<b>The user logged into the attacker's session.</b> The bank sees one valid, logged-in session and serves it.", mark: { bank: "bad", atk: "bad" } },
+      { from: "bank", to: "atk", label: "victim's account", color: "amber", note: "<b>Two people now share one session.</b> The shop sees a valid ID and shows the account.", mark: { bank: "bad", atk: "bad" } },
       { set: { bank: "new SID issued after login" }, mark: { bank: "good", atk: "" }, note: "<b>Defence.</b> Accept only server-generated session IDs, generate a fresh one after successful login, and never put it in the URL." }
     ]
   };
 
   /* ---------------- GLOSSARY ---------------- */
   G.push(
-    { t: "Packet sniffing", d: "Monitoring and capturing all packets that pass through a network, using software or hardware. Admins use it for troubleshooting, attackers use it secretly.", g: "M07" },
+    { t: "Packet sniffing", d: "Reading the packets on a network. An admin does it to find a fault, an attacker to read along.", g: "M07" },
     { t: "Promiscuous mode", d: "A NIC mode in which the card accepts all frames it sees instead of only those addressed to it. Sniffers need it.", g: "M07" },
     { t: "Passive vs active sniffing", d: "Passive sniffing injects no traffic (works on hubs, stealthy); active sniffing injects packets such as ARP into a switched network and is easier to detect.", g: "M07" },
     { t: "CAM table", d: "Content Addressable Memory where a switch stores its fixed-size table of MAC address to port mappings.", g: "M07" },

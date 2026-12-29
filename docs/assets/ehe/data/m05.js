@@ -22,7 +22,7 @@
       { q: "Which attack tries one password against many accounts to avoid lockouts?", a: ["Password spraying", "Credential stuffing", "Brute force", "Kerberoasting"], why: "Spraying flips brute force around: one password, many accounts." },
       { q: "Which attack uses stolen username/password pairs from breaches, exploiting password reuse?", a: ["Credential stuffing", "Password spraying", "Rule-based attack", "Replay attack"], why: "Bots replay known pairs; the book names Sentry MBA and PhantomJS for this." },
       { q: "Which tool does the book name for password spraying?", a: ["Spray365", "Sentry MBA", "Crowbar", "RainbowCrack"], why: "Spray365 targets accounts such as Azure AD ones; Sentry MBA is a credential-stuffing tool." },
-      { q: "Kerberoasting requests which kind of tickets?", a: ["TGS tickets for accounts identified by SPNs", "TGTs for domain admins only", "NTLM challenges", "LM hashes"], why: "The tickets are encrypted with the service account's password hash and cracked offline." },
+      { q: "Kerberoasting requests which kind of tickets?", a: ["TGS tickets for accounts identified by SPNs", "TGTs for domain admins only", "NTLM challenges", "LM hashes"], why: "Each ticket is locked with a key made from the service account's password, so it can be guessed offline." },
       { q: "Which privilege does a Kerberoasting attacker need?", a: ["Any valid domain credentials", "Domain admin", "Physical access", "Local SYSTEM"], why: "No special privileges are required, which is what makes it dangerous." },
       { q: "Which algorithm are Kerberoasting tickets encrypted with, per the book?", a: ["RC4", "AES-256 only", "DES", "Argon2"], why: "RC4 is the algorithm named in the book." },
       { q: "A user changes 'system' to 'system1', then 'system2'. Which attack exploits this?", a: ["Hybrid attack", "Syllable attack", "Rainbow table attack", "Replay attack"], why: "A hybrid attack appends numbers or symbols to dictionary words." },
@@ -37,14 +37,14 @@
       { q: "What password-change policy does the book recommend?", a: ["Change every 30 days", "Every 90 days", "Every 7 days", "Never change"], why: "30 days is the number in the countermeasures list." },
       { q: "What password length and mix does the book recommend?", a: ["8-12 alphanumeric characters mixing upper/lower case, numbers and symbols", "4-6 digits", "20+ lowercase letters only", "6 letters only"], why: "Mix character types; avoid personal information such as birthdays or pet names." },
       { q: "Which tool targets RDP, OpenVPN, SSH key authentication and VNC?", a: ["Crowbar", "HashCat", "John the Ripper", "RainbowCrack"], why: "Crowbar is a brute-force tool for pen tests." },
-      { q: "Which tool is billed as the fastest password recovery tool, with 300+ hash algorithms and GPU acceleration?", a: ["HashCat", "John the Ripper", "Crowbar", "L0phtCrack"], why: "HashCat supports dictionary, brute-force and hybrid modes, with wordlists such as rockyou.txt." },
+      { q: "Which password recovery tool uses the graphics card and supports more than 300 hash types?", a: ["HashCat", "John the Ripper", "Crowbar", "L0phtCrack"], why: "HashCat supports dictionary, brute-force and hybrid modes, with wordlists such as rockyou.txt." },
       { q: "John the Ripper is named after...", a: ["Jack the Ripper", "John Doe", "John von Neumann", "Johnny Mnemonic"], why: "It is free, open source and cross-platform." },
       { q: "At which layer do sniffers gather packets, according to the book?", a: ["Data link layer", "Network layer", "Transport layer", "Application layer"], why: "On a hub, which broadcasts to everyone, sniffing is especially easy." },
       { q: "Which passive online attack captures authentication tokens and puts them back on the network?", a: ["Replay attack", "Man-in-the-middle", "Wire sniffing", "Password spraying"], why: "A replay attack reuses captured packets or tokens, such as a bank transaction." },
-      { q: "An attacker pretends to be a janitor after hours to search the trash for password notes. Which attack?", a: ["Dumpster diving", "Shoulder surfing", "Tailgating", "Keylogging"], why: "Dumpster diving is a non-electronic attack." },
+      { q: "Someone walks past a closed restaurant at night and takes the paper bin, hoping for notes with passwords. Which attack?", a: ["Dumpster diving", "Shoulder surfing", "Tailgating", "Keylogging"], why: "Dumpster diving is a non-electronic attack." },
       { q: "An attacker carries a big box and asks an employee to hold the door. Which attack?", a: ["Tailgating", "Shoulder surfing", "Dumpster diving", "Replay"], why: "Tailgating follows an authorized person into a secure area." },
       { q: "Which hashing approaches does the book recommend for storing passwords?", a: ["bcrypt, Argon2, PBKDF2", "MD5, SHA-1, DES", "ROT13, Base64, XOR", "CRC32, Adler-32"], why: "Slow, salted password-hashing algorithms resist offline cracking." },
-      { q: "What is the first step of manual password guessing?", a: ["Find a valid user", "Build a rainbow table", "Capture a handshake", "Install a keylogger"], why: "The steps: find a valid user, list possible passwords, rank them, try each." },
+      { q: "What is the first step of manual password guessing?", a: ["Find an account that exists", "Build a rainbow table", "Capture a handshake", "Install a keylogger"], why: "The steps: find a valid user, list possible passwords, rank them, try each." },
       { q: "A router still has its factory password. Where might an attacker look it up?", a: ["Default-password sites such as cirt.net or routerpasswords.com", "haveibeenpwned.com", "virustotal.com", "shodan.io"], why: "Unchanged default passwords are an easy active online attack." },
       { q: "What is the advice about high-privilege account names like 'administrator'?", a: ["Rename them", "Share them", "Delete them", "Publish them"], why: "Renaming makes the account harder to guess." }
     ]
@@ -134,10 +134,10 @@
     prompt: "Put the four steps of password guessing in order.",
     xp: 50,
     items: [
-      "Find a valid user",
-      "Create a list of possible passwords",
-      "Rank the passwords from high to low probability",
-      "Key in each password until the correct one works"
+      "Find an account that exists",
+      "Write down what this person might choose",
+      "Put the likeliest ones on top",
+      "Try them one by one at the login page"
     ],
     notes: [
       "You cannot guess a password for an account that does not exist.",
@@ -153,9 +153,9 @@
     xp: 50,
     items: [
       "Create the rainbow table in advance",
-      "Compute hashes for a list of possible passwords",
-      "Capture the target's password hash",
-      "Compare the captured hash with the table; a match reveals the password"
+      "Calculate the hash of every word on a long list",
+      "Get hold of the stored hash",
+      "Look the stored hash up in your table; a match gives the password away"
     ],
     notes: [
       "Precomputation is slow, but you only do it once.",
@@ -267,8 +267,8 @@
     start: "The attacker already has ordinary domain credentials. No special privileges needed.",
     steps: [
       { from: "atk", to: "tgs", label: "request TGS", color: "blue", note: "The attacker requests <b>TGS tickets</b> for accounts identified by <b>SPNs</b> (Service Principal Names)." },
-      { from: "tgs", to: "atk", label: "tickets (RC4)", color: "amber", note: "The tickets are encrypted with the service account's password hash, using <b>RC4</b>.", set: { atk: "has tickets" }, mark: { spn: "warn" } },
-      { from: "atk", to: "off", label: "extract", color: "red", note: "Tickets are pulled from memory or network traffic and moved offline.", set: { off: "cracking..." } },
+      { from: "tgs", to: "atk", label: "tickets (RC4)", color: "amber", note: "Each ticket is locked with a key made from the service account's password, here with <b>RC4</b>.", set: { atk: "has tickets" }, mark: { spn: "warn" } },
+      { from: "atk", to: "off", label: "extract", color: "red", note: "The attacker saves the tickets and takes them away. No server sees what happens next.", set: { off: "cracking..." } },
       { note: "A weak service-account password falls. The attacker can now escalate privileges and move laterally.", set: { off: "password found!", spn: "compromised" }, mark: { spn: "bad", off: "bad" } },
       { note: "Defense: strong, long passwords on service accounts, logging and auditing, and network monitoring.", mark: { spn: "good" } }
     ]
@@ -320,7 +320,7 @@
     { t: "Shoulder surfing", d: "Watching someone enter a password or PIN. Mask on-screen passwords and train staff.", g: "M05" },
     { t: "Dumpster diving", d: "Retrieving printed emails, reports or password notes from the trash.", g: "M05" },
     { t: "Dictionary attack", d: "Trying words from a wordlist as passwords; fails against long passphrases.", g: "M05" },
-    { t: "Brute-force attack", d: "Trying every possible combination of characters until the password is found.", g: "M05" },
+    { t: "Brute-force attack", d: "Trying all combinations, from the first to the last.", g: "M05" },
     { t: "Hybrid attack", d: "A dictionary attack that appends numbers or symbols to words, such as system1.", g: "M05" },
     { t: "Syllable attack", d: "Combining syllables to guess passwords that are not real words.", g: "M05" },
     { t: "Rule-based attack", d: "An attack that uses known facts about the password pattern; combines brute force, dictionary and syllable ideas.", g: "M05" },

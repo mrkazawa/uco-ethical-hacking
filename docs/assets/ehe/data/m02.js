@@ -15,22 +15,22 @@
     flag: "EHE{white_hat_with_a_signed_permission_slip}",
     questions: [
       { q: "What is another name for <b>black hat</b> hackers in the book?", a: ["Crackers", "Penetration testers", "Script kiddies", "Hacktivists"], why: "Black hats are illegal, personal-gain attackers, also called crackers." },
-      { q: "White hat hackers are also known as?", a: ["Penetration testers", "Crackers", "Gray hats", "Suicide hackers"], why: "White hats work under legal agreements and with the consent of the owners." },
+      { q: "White hat hackers are also known as?", a: ["Penetration testers", "Crackers", "Gray hats", "Suicide hackers"], why: "White hats have written permission from the owner of the system." },
       { q: "Which hacker type works both offensively and defensively at different times and helps vendors improve products?", a: ["Gray hat", "White hat", "Black hat", "Suicide hacker"], why: "Gray hats sit between white and black." },
-      { q: "Which hackers aim to disrupt critical infrastructure for a cause and are not worried about punishment?", a: ["Suicide hackers", "Cyber terrorists", "Hacktivists", "Script kiddies"], why: "They do not fear imprisonment, hence the name." },
+      { q: "Which hackers attack vital services for a cause and accept going to prison for it?", a: ["Suicide hackers", "Cyber terrorists", "Hacktivists", "Script kiddies"], why: "They do not fear imprisonment, hence the name." },
       { q: "Which hackers rely on existing scripts and tools and prefer quantity over quality?", a: ["Script kiddies", "Hacker teams", "Industrial spies", "Organized hackers"], why: "Script kiddies are unskilled and run other people's tools." },
       { q: "Hacking combined with social or political protest, to raise awareness, is done by?", a: ["Hacktivists", "Cyber terrorists", "State-sponsored hackers", "Criminal syndicates"], why: "Hacktivist = hacking + activism." },
       { q: "Hackers employed by government agencies for espionage and warfare are called?", a: ["State-sponsored hackers", "Cyber terrorists", "Industrial spies", "Gray hats"], why: "They act on behalf of a government." },
       { q: "Which type uses rented devices and crimeware services in structured, hierarchical groups?", a: ["Organized hackers", "Hacker teams", "Hacktivists", "Script kiddies"], why: "Organized hackers have distinct roles and a hierarchy and can stay stealthy for long periods." },
       { q: "Who does corporate espionage with APTs and social engineering to steal trade secrets?", a: ["Industrial spies", "Script kiddies", "Suicide hackers", "Hacktivists"], why: "Industrial spies hunt designs, plans and trade secrets." },
-      { q: "Ethical hacking must always be done with what?", a: ["The explicit permission of the system owner", "A public bug bounty only", "Anonymity tools", "Vendor approval"], why: "Permission is what makes it ethical and legal." },
+      { q: "Ethical hacking must always be done with what?", a: ["Written permission from the owner of the system", "A public bug bounty only", "Anonymity tools", "Vendor approval"], why: "Permission is what makes it ethical and legal." },
       { q: "What are ethical-hacker teams called in the book?", a: ["Tiger Teams", "Blue Teams only", "Purple Teams", "Crimson Teams"], why: "Tiger Teams do the penetration testing and audits." },
       { q: "Which agreement keeps an ethical hacker's findings confidential?", a: ["NDA (Non-Disclosure Agreement)", "SLA", "MOU", "EULA"], why: "The NDA is signed along with the contract before testing." },
       { q: "Which attack should an ethical hacker avoid unless it is explicitly approved?", a: ["Denial of Service", "Port scanning", "Footprinting", "Whois lookup"], why: "DoS can take down the client's production systems." },
       { q: "Which is an example of a limitation of ethical hacking?", a: ["It is restricted to the defined scope and time", "It guarantees complete security", "It needs no contract", "It replaces patching"], why: "Scope, time, skill and rapidly evolving threats all limit what a test can show." },
       { q: "How many phases are in the hacking cycle, and what is the order?", a: ["Five: reconnaissance, vulnerability scanning, gaining access, maintaining access, clearing tracks", "Four: scanning, access, persistence, tracks", "Six: planning, recon, scan, exploit, report, cleanup", "Five: scanning, reconnaissance, access, tracks, maintaining"], why: "Memorize the cycle: Recon, Scan, Gain, Maintain, Clear." },
-      { q: "Passive reconnaissance means what?", a: ["Gathering information without directly interacting with the target", "Port scanning the target", "Calling the help desk", "Exploiting a vulnerability"], why: "OSINT and news releases are passive; direct contact is active." },
-      { q: "Which is the book's example of <b>active</b> reconnaissance?", a: ["Phone calls to the help desk or technical department", "Reading news releases", "Using the Whois database", "Reading the public website"], why: "Active means touching the target, with a higher chance of detection." },
+      { q: "Passive reconnaissance means what?", a: ["Reading public sources only, so the target notices nothing", "Port scanning the target", "Calling the help desk", "Exploiting a vulnerability"], why: "OSINT and news releases are passive; direct contact is active." },
+      { q: "Which of these is <b>active</b> reconnaissance?", a: ["Ringing reception to ask who runs the network", "Reading news releases", "Using the Whois database", "Reading the public website"], why: "Active means touching the target, with a higher chance of detection." },
       { q: "Which technique extracts valid usernames and machine names?", a: ["Enumeration", "Footprinting", "Weaponization", "Steganography"], why: "Enumeration is active and pulls specific details from the target." },
       { q: "What does <b>CVSS</b> stand for, and what is it used for?", a: ["Common Vulnerability Scoring System; prioritizing vulnerabilities", "Common Vulnerability Security Standard; patching", "Critical Vulnerability Scan Service; sniffing", "Centralized Vulnerability Scoring Suite; logging"], why: "Vulnerability scanners use CVSS scores to rank what to fix first." },
       { q: "Which tools do attackers use to modify or delete logs while clearing tracks?", a: ["PsTools, Netcat, Trojans", "Wireshark, Nmap, Snort", "Burp Suite, ZAP", "Nessus, OpenVAS"], why: "The book names PsTools, Netcat and Trojans for hiding evidence." },
@@ -45,7 +45,7 @@
       { q: "Who developed the Cyber Kill Chain?", a: ["Lockheed Martin", "MITRE", "NIST", "EC-Council"], why: "The Kill Chain has seven stages." },
       { q: "Which Kill Chain stage combines an exploit and a backdoor into a deliverable payload?", a: ["Weaponization", "Delivery", "Exploitation", "Installation"], why: "Weaponization comes after reconnaissance and before delivery." },
       { q: "Which stage measures how effective a target's defenses are by whether the intrusion attempt is blocked?", a: ["Delivery", "Reconnaissance", "Installation", "Actions on objectives"], why: "Watering hole attacks are part of Delivery too." },
-      { q: "In the hospital example, what happens in the <b>installation</b> stage?", a: ["Ransomware installs and encrypts critical files", "Phishing emails are sent", "The attackers demand a ransom", "The attackers scan the network"], why: "The ransom demand comes last, in actions on objectives." },
+      { q: "A shop is hit by ransomware. What happens in the <b>installation</b> stage?", a: ["The ransomware settles on the computer and starts its work", "Phishing emails are sent", "The attackers demand a ransom", "The attackers scan the network"], why: "The ransom demand comes last, in actions on objectives." },
       { q: "What does MITRE ATT&CK stand for?", a: ["Adversarial Tactics, Techniques, and Common Knowledge", "Advanced Threat Tracking and Control Kit", "Attack Tactics, Tools, and Counter Knowledge", "Adversary Threat Techniques and Common Kill-chain"], why: "It is a knowledge base of real-world attacker behavior." },
       { q: "How many tactics does the Enterprise matrix list in the book?", a: ["14", "7", "12", "20"], why: "The Mobile and ICS matrices list 12 each." },
       { q: "In ATT&CK, what does a <b>technique</b> correspond to in the matrix?", a: ["Each cell (how the goal is achieved)", "Each column", "The whole matrix", "A threat group"], why: "Tactics are the columns (the why or what), techniques are cells (the how)." },
@@ -96,7 +96,7 @@
     items: [
       { t: "Defaces a website to protest a policy and raise awareness", b: "hacktivist", why: "Social or political protest through hacking." },
       { t: "Leaks documents to push a political message", b: "hacktivist", why: "Activism through hacking." },
-      { t: "Large-scale disruption meant to instill fear, motivated by political or religious beliefs", b: "terror", why: "Cyber terrorists want to spread fear." },
+      { t: "Causes wide outages to frighten people, for a political or religious aim", b: "terror", why: "Cyber terrorists want to spread fear." },
       { t: "Sabotages systems to terrorize a population for ideology", b: "terror", why: "Fear plus belief-driven." },
       { t: "Works for a government agency on espionage and cyber warfare", b: "state", why: "Hackers employed by governments." },
       { t: "Paid by a government to infiltrate another country's networks", b: "state", why: "State-sponsored." },
@@ -110,7 +110,7 @@
   D["m02-tactics"] = {
     title: "ATT&CK tactic triage",
     icon: "🧭",
-    prompt: "Which MITRE ATT&CK tactic (a column in the matrix) does each step belong to? Based on the book's bank example plus a few classics.",
+    prompt: "Which MITRE ATT&CK tactic (a column in the matrix) does each step belong to? The victim is a small online shop.",
     cols: 5, xp: 60, pass: 0.8,
     buckets: [
       { id: "ia", label: "Initial access", icon: "🚪", desc: "Getting in" },
@@ -120,15 +120,15 @@
       { id: "imp", label: "Impact", icon: "💥", desc: "Harm done" }
     ],
     items: [
-      { t: "Phishing email sent to a bank employee", b: "ia", why: "In the book's bank example, the phish is initial access." },
-      { t: "Attacker gets in through a compromised external service account", b: "ia", why: "Getting a first foothold." },
-      { t: "A keylogger captures usernames and passwords", b: "ca", why: "Credential access in the bank example." },
+      { t: "The order desk receives an email with a fake invoice", b: "ia", why: "The email is the way in." },
+      { t: "Someone logs in with the old account of the web vendor", b: "ia", why: "Getting a first foothold." },
+      { t: "A hidden program records what the cashier types", b: "ca", why: "It collects logins." },
       { t: "Password hashes are dumped from a workstation", b: "ca", why: "Stealing credentials." },
-      { t: "Attacker explores the network looking for valuable data", b: "disc", why: "Discovery in the bank example." },
+      { t: "The intruder opens shared folders to see what is there", b: "disc", why: "Looking around." },
       { t: "Listing network shares and running machines", b: "disc", why: "Learning about the environment." },
-      { t: "Stolen records are sent out to the attacker's server", b: "exf", why: "Exfiltration in the bank example." },
+      { t: "The customer list leaves for an unknown server at night", b: "exf", why: "The data goes out." },
       { t: "Customer data copied off the network over an outbound channel", b: "exf", why: "Taking data out." },
-      { t: "Files are encrypted and the bank's services stop", b: "imp", why: "Impact is the final damage." },
+      { t: "The order files are locked and the shop stands still", b: "imp", why: "Impact is the final damage." },
       { t: "Critical data is destroyed to disrupt operations", b: "imp", why: "Destruction or disruption is Impact." }
     ]
   };
@@ -230,14 +230,14 @@
   D["m02-audit"] = {
     title: "Security audit in five steps",
     icon: "📋",
-    prompt: "Order the book's security audit framework.",
+    prompt: "A shop owner hires you for a security audit. Put your work in order.",
     xp: 40,
     items: [
-      "Discuss the client's requirements",
-      "Sign NDAs",
-      "Organize the team and establish a schedule",
-      "Conduct the tests and analyze the results",
-      "Report the findings"
+      "Ask the owner what worries them",
+      "Sign a confidentiality agreement",
+      "Agree who tests what, and on which nights",
+      "Test, and check every finding twice",
+      "Hand over the report"
     ],
     notes: [
       "Understand what the client needs first.",
@@ -325,7 +325,7 @@
       { from: "tester", to: "osint", label: "whois / news", color: "cyan", note: "<b>1. Reconnaissance (passive).</b> No direct contact with the target: Whois, news releases, public sources." },
       { from: "tester", to: "net", label: "port scan", color: "amber", note: "<b>1. Reconnaissance (active).</b> Direct interaction. It finds open ports and services, but is easier to detect.", set: { net: "ports 22, 80, 443" } },
       { from: "tester", to: "net", label: "vuln scan", color: "amber", note: "<b>2. Vulnerability scanning.</b> Automated checks find known weaknesses; CVSS scores tell her which to look at first.", set: { net: "outdated web server (CVSS high)" }, mark: { net: "warn" } },
-      { from: "tester", to: "srv", label: "crack password", color: "red", note: "<b>3. Gaining access.</b> Password cracking, buffer overflows or session hijacking, then privilege escalation.", set: { srv: "access gained" }, mark: { srv: "bad" } },
+      { from: "tester", to: "srv", label: "crack password", color: "red", note: "<b>3. Gaining access.</b> A guessed password opens one account. From there the attacker looks for more rights.", set: { srv: "access gained" }, mark: { srv: "bad" } },
       { from: "tester", to: "srv", label: "backdoor", color: "red", note: "<b>4. Maintaining access.</b> With admin/root, the attacker installs backdoors or Trojans and may run a sniffer.", set: { srv: "persistent foothold" } },
       { from: "tester", to: "logs", label: "edit logs", color: "gray", note: "<b>5. Clearing tracks.</b> Modify or delete logs, hide data with steganography or tunneling.", set: { logs: "evidence erased" }, mark: { logs: "warn" } },
       { note: "Maya is ethical, so she reports every step to the client instead. A real attacker would hide it. Defenders respond with host-based IDS, antivirus and protected logs.", set: { logs: "copy kept for report" }, mark: { logs: "good" } }
@@ -333,27 +333,27 @@
   };
 
   D["m02-flow-killchain"] = {
-    title: "Kill Chain: hospital ransomware",
+    title: "Kill Chain: ransomware in a batik shop",
     icon: "⛓️",
-    intro: "The book's hospital example, one stage at a time. Where would you have broken the chain?",
+    intro: "An online batik shop, one stage at a time. Where would you have broken the chain?",
     w: 760, h: 300,
     nodes: [
       { id: "att", label: "Attackers", icon: "🦹", x: 90, y: 180, sub: "" },
       { id: "c2", label: "Attacker server", icon: "📡", x: 330, y: 50, sub: "" },
-      { id: "emp", label: "Hospital employee", icon: "👩‍⚕️", x: 330, y: 180, sub: "" },
-      { id: "files", label: "Patient systems", icon: "🏥", x: 590, y: 180, sub: "" }
+      { id: "emp", label: "Order desk", icon: "👩‍⚕️", x: 330, y: 180, sub: "" },
+      { id: "files", label: "Order system", icon: "🏥", x: 590, y: 180, sub: "" }
     ],
     links: [["att", "c2"], ["att", "emp"], ["emp", "files"], ["emp", "c2"]],
-    start: "A hospital with insufficient email protection and unpatched systems.",
+    start: "The shop skipped a year of updates, and its mailbox accepts every attachment.",
     xp: 20,
     steps: [
-      { from: "att", to: "files", label: "research", color: "cyan", note: "<b>1. Reconnaissance.</b> They research the hospital network." },
-      { note: "<b>2. Weaponization.</b> They build malware that targets the weaknesses found.", set: { att: "ransomware built" } },
-      { from: "att", to: "emp", label: "phishing email", color: "amber", note: "<b>3. Delivery.</b> Phishing emails go to the staff." },
-      { from: "emp", to: "files", label: "exploit", color: "red", note: "<b>4. Exploitation.</b> An employee clicks and the code exploits a vulnerability.", mark: { emp: "warn" } },
-      { note: "<b>5. Installation.</b> The malware installs and encrypts critical files.", set: { files: "files encrypted" }, mark: { files: "bad" } },
-      { from: "emp", to: "c2", label: "call home", color: "purple", note: "<b>6. Command and Control.</b> The malware connects to the attackers' servers." },
-      { from: "c2", to: "files", label: "pay or else", color: "red", note: "<b>7. Actions on objectives.</b> The attackers demand a ransom. A proposed extra stage is <b>Monetization</b>.", set: { files: "RANSOM DEMANDED" } },
+      { from: "att", to: "files", label: "research", color: "cyan", note: "<b>1. Reconnaissance.</b> They read the shop's site and find the address of the order desk." },
+      { note: "<b>2. Weaponization.</b> They hide ransomware in a file that looks like an order.", set: { att: "ransomware built" } },
+      { from: "att", to: "emp", label: "phishing email", color: "amber", note: "<b>3. Delivery.</b> The 'order' arrives by email on a busy Friday." },
+      { from: "emp", to: "files", label: "exploit", color: "red", note: "<b>4. Exploitation.</b> The order desk opens the file, and it uses a hole that an update had closed long ago.", mark: { emp: "warn" } },
+      { note: "<b>5. Installation.</b> The ransomware settles in and starts to lock the order files.", set: { files: "files encrypted" }, mark: { files: "bad" } },
+      { from: "emp", to: "c2", label: "call home", color: "purple", note: "<b>6. Command and Control.</b> It reports to the attackers' server and fetches the key." },
+      { from: "c2", to: "files", label: "pay or else", color: "red", note: "<b>7. Actions on objectives.</b> A note on the screen asks for money. A proposed extra stage is <b>Monetization</b>.", set: { files: "RANSOM DEMANDED" } },
       { note: "Break the chain early: email protection at Delivery, patching at Exploitation, endpoint monitoring at Installation, blocking outbound calls at C2." }
     ]
   };
@@ -371,7 +371,7 @@
     { t: "Tiger Team", d: "A team of ethical hackers doing penetration tests and audits.", g: "M02" },
     { t: "NDA", d: "Non-Disclosure Agreement: keeps the client's findings and data confidential.", g: "M02" },
     { t: "Passive vs active recon", d: "Passive gathers info without touching the target; active interacts directly and is easier to detect.", g: "M02" },
-    { t: "Enumeration", d: "Extracting valid usernames, machine names and similar details from a target.", g: "M02" },
+    { t: "Enumeration", d: "Asking the services of a target for details such as account names and shared folders.", g: "M02" },
     { t: "CVSS", d: "Common Vulnerability Scoring System, used to rank vulnerabilities by severity.", g: "M02" },
     { t: "Steganography", d: "Hiding data inside images or audio.", g: "M02" },
     { t: "Tunneling", d: "Encapsulating one protocol inside another to hide traffic.", g: "M02" },

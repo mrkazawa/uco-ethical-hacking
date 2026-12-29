@@ -14,15 +14,15 @@
     questions: [
       { q: "Which five phases does this module walk through, in order?", a: ["Reconnaissance, vulnerability scanning, gaining access, maintaining access, covering tracks", "Scanning, enumeration, exploitation, persistence, reporting", "Footprinting, gaining access, escalation, exfiltration, cleanup", "Planning, attack, post-attack, reporting, retest"], why: "The module's order is reconnaissance, vulnerability scanning, gaining access, maintaining access and covering tracks." },
       { q: "Which phase comes right after reconnaissance?", a: ["Vulnerability scanning", "Gaining access", "Maintaining access", "Covering tracks"], why: "Once the attacker has a picture of the target, vulnerability scanning checks what is actually exploitable." },
-      { q: "In the running story, which open port does the attacker find with Nmap?", a: ["RDP on port 3389", "SSH on port 22", "HTTP on port 80", "SMB on port 445"], why: "The module's example finds the Remote Desktop service on port 3389 during reconnaissance." },
-      { q: "In the example, which tool scans the RDP service for weaknesses?", a: ["OpenVAS", "Snow", "AuditPol", "REFOG"], why: "OpenVAS reports that the RDP service is potentially insecure." },
-      { q: "Which tool does the example attacker use to brute-force RDP with leaked credentials?", a: ["Metasploit", "Snow", "OpenStego", "Netcraft"], why: "Gaining access in the story uses Metasploit plus leaked credentials." },
-      { q: "What is <b>passive</b> reconnaissance?", a: ["Gathering information without directly interacting with the target", "Sending crafted packets at the target's open ports", "Brute-forcing the target's logins", "Planting a backdoor on a target host"], why: "Passive recon uses archived or stored information and never touches the target directly, so it is hard to detect." },
+      { q: "A server answers on port 22. Which service is probably behind it?", a: ["SSH", "RDP", "HTTP", "SMB"], why: "SSH listens on 22 by default, RDP on 3389, HTTP on 80 and SMB on 445." },
+      { q: "You know that a port is open. What does a vulnerability scan add?", a: ["Known weaknesses of the service behind it", "The administrator's password", "A hidden way back in", "A clean event log"], why: "Phase 1 finds the door, phase 2 looks at the lock." },
+      { q: "An old account still has a password that leaked elsewhere, and the attacker logs in with it. Which phase is this?", a: ["Gaining access", "Reconnaissance", "Vulnerability scanning", "Covering tracks"], why: "Finding the password was reconnaissance. Using it is gaining access." },
+      { q: "What is <b>passive</b> reconnaissance?", a: ["Reading public sources only, so the target notices nothing", "Sending crafted packets at the target's open ports", "Brute-forcing the target's logins", "Planting a backdoor on a target host"], why: "Passive recon uses archived or stored information and never touches the target directly, so it is hard to detect." },
       { q: "Which of these are <b>active</b> reconnaissance activities?", a: ["DNS interrogation, social engineering, port scanning, user service enumeration", "OSINT gathering, paid databases, partner intelligence sharing", "Reading archived web pages and social media only", "Searching public Google results only"], why: "Active recon interacts directly with the target, so the target may notice and traces may be left." },
       { q: "What are the three reconnaissance techniques?", a: ["Footprinting, scanning, enumeration", "Sniffing, spoofing, hijacking", "Gaining, maintaining, covering", "Passive, active, hybrid"], why: "Footprinting, scanning and enumeration are the three techniques of the reconnaissance phase." },
       { q: "How many control flags does TCP have, and how big is each?", a: ["Six flags, 1 bit each", "Eight flags, 1 byte each", "Four flags, 2 bits each", "Six flags, 1 byte each"], why: "The six TCP control flags are one bit each, six bits in total." },
       { q: "Which four flags establish, maintain and terminate connections?", a: ["SYN, ACK, FIN, RST", "SYN, PSH, URG, FIN", "ACK, PSH, URG, RST", "SYN, ACK, PSH, FIN"], why: "PSH and URG are the other two; they carry additional instructions." },
-      { q: "Which flag tells the receiver to hand data to the application without waiting for the buffer to fill?", a: ["PSH", "URG", "ACK", "SYN"], why: "PSH (Push) is used for real-time communication." },
+      { q: "Which flag asks the receiver to pass the data to the application at once?", a: ["PSH", "URG", "ACK", "SYN"], why: "PSH (Push) is used for real-time communication." },
       { q: "A SYN scan gets a SYN-ACK back from a port. What does that mean?", a: ["The port is open", "The port is closed", "The port is filtered by a firewall", "The host is offline"], why: "Per the book: SYN-ACK means open, RST means closed." },
       { q: "A SYN scan gets an RST back from a port. What does that mean?", a: ["The port is closed", "The port is open", "The service is a web server", "The scan was encrypted"], why: "A reset in reply to the SYN means closed." },
       { q: "Why does the SYN scan (<code>nmap -sS</code>) lower the risk of detection?", a: ["It does not fully establish a connection", "It encrypts the packets", "It uses UDP instead of TCP", "It spoofs the MAC address"], why: "The book calls it the half-open scan: no complete connection is built." },
@@ -45,7 +45,7 @@
       { q: "CVE is best described as...", a: ["A dictionary of standardized vulnerability identifiers", "A formula that scores severity", "A catalog of weakness types", "A vulnerability scanner"], why: "CVE IDs are handed out by CVE Numbering Authorities (CNAs); CWE is the weakness catalog and CVSS the score." },
       { q: "Which scan uses valid login credentials for a deeper look at the OS and applications?", a: ["Credentialed scanning", "External scanning", "Non-credentialed scanning", "Cloud-based scanning"], why: "Credentialed scans authenticate; non-credentialed scans only see the high-level outside view." },
       { q: "Which privilege escalation type is 'user A of an online bank reads user B's account'?", a: ["Horizontal", "Vertical", "Diagonal", "Remote"], why: "Horizontal escalation reaches another user with similar permissions; vertical reaches higher-privileged functions." },
-      { q: "What is the goal of a DoS attack according to the book?", a: ["Keep legitimate users from using the system", "Gain unauthorized access", "Steal credentials", "Corrupt data silently"], why: "DoS is about denial, not about getting in." },
+      { q: "What does a DoS attack want?", a: ["That real customers cannot use the service", "Gain unauthorized access", "Steal credentials", "Corrupt data silently"], why: "DoS is about denial, not about getting in." },
       { q: "Which tool is the book's keylogger example?", a: ["REFOG Personal Monitor", "Spyrix Personal Monitor", "Snow", "FudModule"], why: "REFOG = keylogger, Spyrix = spyware, FudModule = rootkit." },
       { q: "What does steganography hide?", a: ["The very existence of a message", "Only the content of a message (like encryption)", "The sender's IP address", "The file extension"], why: "Unlike encryption, steganography conceals that a message exists at all; images are the most popular cover." },
       { q: "Which tool hides data in spaces and tabs at the end of text lines?", a: ["Snow", "OpenStego", "Coagula", "Spam Mimic"], why: "Snow is whitespace steganography; OpenStego works on images and also does watermarking." },
@@ -94,13 +94,13 @@
     ],
     items: [
       { t: "Open-source intelligence (OSINT) gathering", b: "passive", why: "OSINT only uses public, stored information." },
-      { t: "Buying data from proprietary databases and paid services", b: "passive", why: "No contact with the target." },
+      { t: "Paying a data company for a list of staff and phone numbers", b: "passive", why: "No contact with the target." },
       { t: "Sharing intelligence with partner organizations", b: "passive", why: "No contact with the target." },
       { t: "Reading archived pages and social media via search engines", b: "passive", why: "Stored info only." },
       { t: "DNS interrogation", b: "active", why: "You query the target's DNS directly." },
       { t: "Social engineering a receptionist", b: "active", why: "You talk to the target." },
       { t: "Network or port scanning", b: "active", why: "You send packets at the target." },
-      { t: "User service enumeration", b: "active", why: "Enumeration is an active connection with direct queries." }
+      { t: "User service enumeration", b: "active", why: "Enumeration connects to a service and asks it questions." }
     ]
   };
 
@@ -116,13 +116,13 @@
       { id: "cover", label: "5 Covering tracks", icon: "🧹" }
     ],
     items: [
-      { t: "Nmap finds RDP open on port 3389", b: "recon", why: "Port discovery is part of reconnaissance (scanning technique)." },
+      { t: "Nmap finds SSH open on port 22", b: "recon", why: "Port discovery is part of reconnaissance (scanning technique)." },
       { t: "A Google dork for <code>intitle:intranet</code>", b: "recon", why: "Google hacking is a footprinting technique." },
       { t: "<code>nbtstat -a</code> against a Windows host", b: "recon", why: "NetBIOS enumeration is a reconnaissance technique." },
-      { t: "OpenVAS says the RDP service is potentially insecure", b: "vuln", why: "That is the vulnerability-scanning phase." },
+      { t: "A scanner reports that the SSH server is four years old and accepts passwords", b: "vuln", why: "That is the vulnerability-scanning phase." },
       { t: "Rating findings with CVSS severity scores", b: "vuln", why: "Scoring and prioritizing is vulnerability scanning." },
       { t: "Running a Nessus configuration and compliance scan", b: "vuln", why: "Nessus is a vulnerability scanner." },
-      { t: "Brute-forcing RDP with Metasploit and leaked credentials", b: "gain", why: "Getting in is gaining access." },
+      { t: "Logging in with a password that leaked from another site", b: "gain", why: "Getting in is gaining access." },
       { t: "Moving from a normal account to admin (vertical escalation)", b: "gain", why: "Privilege escalation belongs to gaining access." },
       { t: "Looking up an exploit on Exploit Database", b: "gain", why: "Exploit Database and Metasploit are gaining-access tools." },
       { t: "Installing a remote access trojan (RAT)", b: "maintain", why: "A backdoor keeps the foothold." },
@@ -195,7 +195,7 @@
       "Covering tracks"
     ],
     notes: [
-      "Collect as much information as possible: footprinting, scanning, enumeration.",
+      "Learn about the target: footprinting, scanning, enumeration.",
       "Identify which weaknesses are actually exploitable and how severe they are.",
       "Intrude: exploit, crack passwords, escalate privileges.",
       "Keep the foothold with backdoors, keyloggers, spyware, rootkits.",
@@ -204,17 +204,17 @@
   };
 
   D["m04-exploit-order"] = {
-    title: "Mission: The 7 Steps of Exploitation", icon: "🪜",
-    prompt: "Order the steps of vulnerability exploitation, from first to last.",
+    title: "Mission: From Weakness to Access", icon: "🪜",
+    prompt: "How does a tester get from a weakness to access? Put the work in order.",
     xp: 60,
     items: [
-      "Identify the vulnerability",
-      "Determine the risk associated with it",
-      "Determine the capability of the vulnerability",
-      "Develop the exploit",
-      "Select the delivery method (local or remote)",
-      "Generate and deliver the payload",
-      "Gain remote access"
+      "Find a weakness",
+      "Ask how much it would hurt the owner",
+      "Ask what it would let you do",
+      "Find or write code that uses it",
+      "Choose the way in: over the network or from an account you have",
+      "Send the code to the target",
+      "Work on the target from your own desk"
     ],
     notes: [
       "Use footprinting, scanning, enumeration, vulnerability analysis; sources like Exploit Database.",
@@ -244,23 +244,23 @@
       },
       s2: {
         who: "Narrator",
-        text: "Recon is done: IP ranges, domain names, employee names. An Nmap scan reveals <b>port 3389 (RDP)</b> open on a server, alongside other ports. What now?",
+        text: "Your homework is done: you know the addresses, the domains and who works there. The stockroom server answers on <b>port 22 (SSH)</b>. What now?",
         choices: [
-          { t: "Run a vulnerability scan on the service with OpenVAS", next: "s3", score: 20, fb: "Phase 2: check whether the exposed service is actually exploitable." },
+          { t: "Run a vulnerability scan on that service", next: "s3", score: 20, fb: "Phase 2: check whether the exposed service is actually exploitable." },
           { t: "Skip scanning and fire random exploits at it", next: "s3", score: -15, fb: "Without scanning you do not know which weaknesses exist or how severe they are." }
         ]
       },
       s3: {
-        who: "OpenVAS report",
-        text: "The report says the RDP service is <b>potentially insecure</b> (weak security configuration). Recon also found leaked credentials. Sari (the sysadmin) is nervous.",
+        who: "Scan report",
+        text: "The SSH server is <b>four years old</b> and still accepts passwords. You also know the leaked password of a former employee. Sari (the sysadmin) is nervous.",
         choices: [
-          { t: "Use Metasploit to try the leaked credentials against RDP, inside the agreed scope", next: "s4", score: 15, fb: "Gaining access: a brute force with leaked credentials. The fix: restrict access, strong passwords, two-factor authentication." },
+          { t: "Try the leaked password on that server, inside the agreed scope", next: "s4", score: 15, fb: "This is gaining access. The fix: close old accounts, accept keys only, and keep SSH away from the internet." },
           { t: "Flood the server so it goes offline and call that a finding", next: "s4", score: -25, fb: "DoS only keeps legitimate users out. It does not demonstrate gaining access, and it hurts the business." }
         ]
       },
       s4: {
         who: "Narrator",
-        text: "You are in. Pak Hendra asks whether an attacker could stay in. You can demonstrate persistence, such as a remote access trojan or a persistent admin account.",
+        text: "You are in. Pak Hendra asks whether an attacker could come back after a restart. You could show it with a test account that has admin rights.",
         choices: [
           { t: "Demonstrate it only as agreed, record every change and plan its removal", next: "s5", score: 15, fb: "Pen testers document findings and must restore the system to its pre-test state." },
           { t: "Leave a hidden backdoor 'just in case', unrecorded", next: "s5", score: -25, fb: "An unrecorded backdoor is a real risk for the client." }
@@ -270,12 +270,12 @@
         who: "Sari (sysadmin)",
         text: "\"Test over. What happens with the logs and your changes?\"",
         choices: [
-          { t: "Remove my test artifacts, restore the original state and deliver a report with countermeasures (MFA, strong passwords, restrict RDP, append-only logs, SIEM)", next: "endWin", score: 20, fb: "Documenting findings and returning the system to its pre-compromised state are covering-tracks objectives for a pen tester." },
+          { t: "Remove my test artifacts, restore the original state and deliver a report with countermeasures (keys only, old accounts closed, SSH from the office only, a copy of the logs elsewhere)", next: "endWin", score: 20, fb: "For a hired tester the last phase means cleaning up: everything you added goes out again, and the report says what it was." },
           { t: "Restore everything but skip the report", next: "endMeh", score: 0, fb: "The client needs the findings to fix the problems." },
           { t: "Wipe the logs so nobody sees what I did", next: "endLose", score: -30, fb: "Log tampering destroys the client's evidence trail; defenders want append-only logs and SIEM for exactly this." }
         ]
       },
-      endWin: { who: "Pak Hendra", text: "\"A clean engagement, a clear report, and now we know to lock down RDP. Terima kasih!\"", end: "win" },
+      endWin: { who: "Pak Hendra", text: "\"A clean engagement, a clear report, and now we know which door to close. Terima kasih!\"", end: "win" },
       endMeh: { who: "Pak Hendra", text: "\"Things look tidy, but I do not know what you found...\"", end: "meh" },
       endLose: { who: "Pak Hendra", text: "\"This is not how a professional works. The contract is cancelled.\"", end: "lose" }
     }
@@ -293,10 +293,10 @@
     links: [["c", "s"]],
     start: "Two hosts, one connection to build. Flags are single bits.",
     steps: [
-      { from: "c", to: "s", label: "SYN", color: "blue", note: "<b>SYN</b> (Synchronize) is set to 1 when a host wants to establish a connection.", set: { c: "SYN sent" } },
+      { from: "c", to: "s", label: "SYN", color: "blue", note: "<b>SYN</b> opens the conversation: one side asks to connect.", set: { c: "SYN sent" } },
       { from: "s", to: "c", label: "SYN-ACK", color: "green", note: "The server acknowledges the SYN with <b>ACK</b> and sends its own SYN.", set: { s: "SYN received" } },
       { from: "c", to: "s", label: "ACK", color: "blue", note: "The client acknowledges. The connection is established.", set: { c: "connected", s: "connected" }, mark: { c: "good", s: "good" } },
-      { from: "c", to: "s", label: "PSH data", color: "purple", note: "<b>PSH</b> tells the receiver to push data to the application without waiting for the buffer to fill. <b>URG</b> marks data to process immediately." },
+      { from: "c", to: "s", label: "PSH data", color: "purple", note: "<b>PSH</b> asks for delivery to the application at once. <b>URG</b> marks data that goes first." },
       { from: "c", to: "s", label: "FIN", color: "amber", note: "To close politely, one side sends <b>FIN</b>; both sides exchange FIN." },
       { from: "s", to: "c", label: "FIN", color: "amber", note: "<b>RST</b> would reset the connection instantly (port closed or communication not allowed).", set: { c: "closed", s: "closed" }, mark: { c: "", s: "" } }
     ]
@@ -313,12 +313,12 @@
     links: [["a", "t"]],
     variants: [
       {
-        name: "Open port (3389)",
-        start: "The attacker sends SYN packets to many ports. First: 3389.",
+        name: "Open port (22)",
+        start: "The attacker sends SYN packets to many ports. First: 22.",
         steps: [
-          { from: "a", to: "t", label: "SYN :3389", color: "blue", note: "The scanner sends a <b>SYN</b> to port 3389." },
-          { from: "t", to: "a", label: "SYN-ACK", color: "green", note: "A <b>SYN-ACK</b> comes back: the port is <b>open</b>.", set: { t: "3389 open" }, mark: { t: "warn" } },
-          { note: "The scan does not fully establish a connection (that is why it is called half-open), which keeps detection risk low. Next step: vulnerability scanning with OpenVAS.", set: { a: "RDP found" } }
+          { from: "a", to: "t", label: "SYN :22", color: "blue", note: "The scanner sends a <b>SYN</b> to port 22." },
+          { from: "t", to: "a", label: "SYN-ACK", color: "green", note: "A <b>SYN-ACK</b> comes back: the port is <b>open</b>.", set: { t: "22 open" }, mark: { t: "warn" } },
+          { note: "The scan does not fully establish a connection (that is why it is called half-open), which keeps detection risk low. Next step: a vulnerability scan.", set: { a: "SSH found" } }
         ]
       },
       {
@@ -345,7 +345,7 @@
       { id: "intel", label: "Intel notebook", icon: "📓", x: 650, y: 160, sub: "empty" }
     ],
     links: [["you", "whois"], ["you", "dns"], ["you", "wb"], ["whois", "intel"], ["dns", "intel"], ["wb", "intel"]],
-    start: "Passive recon: gather info without direct interaction with the target.",
+    start: "Passive recon: read what is public and leave the target alone.",
     steps: [
       { from: "you", to: "whois", label: "whois", color: "blue", note: "Whois (TCP port 43, data from the Regional Internet Registries) returns registrar, owner contact, name servers, NetRange and dates." },
       { from: "whois", to: "intel", label: "registrar+NS", color: "green", note: "Organization and network details go into the notebook.", set: { intel: "owner, NS, NetRange" } },
@@ -360,24 +360,24 @@
 
   D["m04-rdp-story"] = {
     title: "Flow: One Story, Five Phases", icon: "🎭",
-    intro: "The module's running example, end to end: an attacker versus a company's remote desktop service.",
+    intro: "A shop forgot about its stockroom server. One attacker, five phases.",
     w: 760, h: 320, xp: 30,
     nodes: [
       { id: "atk", label: "Attacker", icon: "🥷", x: 100, y: 160, sub: "plans" },
-      { id: "rdp", label: "RDP server", icon: "🖥️", x: 380, y: 160, sub: "port 3389" },
+      { id: "rdp", label: "Stockroom server", icon: "🖥️", x: 380, y: 160, sub: "port 22" },
       { id: "net", label: "Internal network", icon: "🏢", x: 660, y: 80, sub: "" },
-      { id: "log", label: "Event logs", icon: "📜", x: 660, y: 250, sub: "auditing on" }
+      { id: "log", label: "Event logs", icon: "📜", x: 660, y: 250, sub: "login lines" }
     ],
     links: [["atk", "rdp"], ["rdp", "net"], ["rdp", "log"]],
-    start: "A company exposes web, email, cloud and remote-access services. Watch the five phases.",
+    start: "The server was set up for a supplier four years ago. Nobody looks after it.",
     steps: [
-      { from: "atk", to: "rdp", label: "Nmap", color: "blue", note: "<b>1 Reconnaissance.</b> Nmap finds RDP open on port 3389.", set: { rdp: "3389 open" }, mark: { rdp: "warn" } },
-      { from: "atk", to: "rdp", label: "OpenVAS", color: "cyan", note: "<b>2 Vulnerability scanning.</b> OpenVAS flags the RDP service as potentially insecure.", set: { rdp: "weak config" } },
-      { from: "atk", to: "rdp", label: "Metasploit", color: "red", note: "<b>3 Gaining access.</b> Brute force with leaked credentials.", set: { rdp: "logged in" }, mark: { rdp: "bad" } },
-      { from: "rdp", to: "net", label: "explore", color: "red", note: "With a foothold, the attacker explores the internal system.", set: { net: "exposed" }, mark: { net: "bad" } },
-      { from: "atk", to: "rdp", label: "RAT + admin", color: "purple", note: "<b>4 Maintaining access.</b> A remote access trojan or a persistent admin account survives reboot and logout.", set: { atk: "foothold kept" } },
-      { from: "atk", to: "log", label: "auditpol", color: "amber", note: "<b>5 Covering tracks.</b> Tamper with logs and turn off auditing.", set: { log: "auditing off" }, mark: { log: "warn" } },
-      { note: "Defense lesson: restrict access, strong passwords, two-factor authentication, and logs that cannot be quietly rewritten.", mark: { log: "good" } }
+      { from: "atk", to: "rdp", label: "Nmap", color: "blue", note: "<b>1 Reconnaissance.</b> A scan of the shop's addresses finds SSH on port 22.", set: { rdp: "22 open" }, mark: { rdp: "warn" } },
+      { from: "atk", to: "rdp", label: "vuln scan", color: "cyan", note: "<b>2 Vulnerability scanning.</b> The SSH version is four years old, and passwords are accepted.", set: { rdp: "weak config" } },
+      { from: "atk", to: "rdp", label: "leaked password", color: "red", note: "<b>3 Gaining access.</b> A former employee's password leaked from another site. It still works here.", set: { rdp: "logged in" }, mark: { rdp: "bad" } },
+      { from: "rdp", to: "net", label: "explore", color: "red", note: "From the stockroom the attacker can see the cash registers.", set: { net: "exposed" }, mark: { net: "bad" } },
+      { from: "atk", to: "rdp", label: "new account", color: "purple", note: "<b>4 Maintaining access.</b> The attacker adds a second account, so a changed password does not matter.", set: { atk: "foothold kept" } },
+      { from: "atk", to: "log", label: "clean the log", color: "amber", note: "<b>5 Covering tracks.</b> The login lines disappear from the log.", set: { log: "lines missing" }, mark: { log: "warn" } },
+      { note: "Four chances to stop it: switch off servers nobody needs, close old accounts, accept keys only, and keep a copy of the logs elsewhere.", mark: { log: "good" } }
     ]
   };
 
@@ -395,14 +395,14 @@
     { t: "OSINT Framework", d: "A tree of free tools organised by category for open-source intelligence work.", g: "M04" },
     { t: "NetBIOS", d: "A Windows naming service (16-character names; UDP 137/138, TCP 139) used in enumeration.", g: "M04" },
     { t: "SNMP", d: "A UDP protocol for managing network devices; agents, a management station and traps for abnormal events.", g: "M04" },
-    { t: "Vulnerability scanning", d: "Checking whether a system is exploitable by identifying and classifying its weaknesses.", g: "M04" },
+    { t: "Vulnerability scanning", d: "Looking for known weaknesses in a system and sorting them by severity.", g: "M04" },
     { t: "CVSS", d: "An open scoring framework managed by FIRST.Org with Base, Threat, Environmental and Supplemental metric groups; None 0.0, Low 0.1-3.9, Medium 4.0-6.9, High 7.0-8.9, Critical 9.0-10.0.", g: "M04" },
     { t: "CVE", d: "A dictionary of standardized vulnerability identifiers assigned by CVE Numbering Authorities.", g: "M04" },
     { t: "NVD", d: "The U.S. government vulnerability repository built on SCAP; it adds CVSS, CWE and CPE data to CVEs.", g: "M04" },
     { t: "CWE", d: "A MITRE catalog of software weakness types.", g: "M04" },
     { t: "Credentialed scan", d: "A vulnerability scan that logs in with valid credentials for a deeper look inside the system.", g: "M04" },
     { t: "Privilege escalation", d: "Gaining more privileges than first acquired: horizontal (same level, another user) or vertical (higher privilege).", g: "M04" },
-    { t: "Metasploit", d: "A penetration-testing framework with many exploits, used in the book to brute force RDP.", g: "M04" },
+    { t: "Metasploit", d: "A framework with many ready-made exploits, used by penetration testers.", g: "M04" },
     { t: "Rootkit", d: "Malware that gains root privileges and hides evidence by changing drivers, kernel modules and system calls.", g: "M04" },
     { t: "Steganography", d: "Hiding the existence of a message inside another file such as an image; Snow hides data in whitespace.", g: "M04" },
     { t: "AuditPol", d: "A Windows tool that changes security auditing settings; attackers use it to disable auditing.", g: "M04" },
